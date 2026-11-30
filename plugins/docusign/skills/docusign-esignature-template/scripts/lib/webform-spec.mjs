@@ -348,6 +348,8 @@ const MEASURED = {
     /** The builder's own Currency Type list (captures/recon-webform-properties.ts, 2026-10-24). */
     currency: ['aud', 'brl', 'cad', 'chf', 'cny', 'cop', 'eur', 'gbp', 'inr', 'jpy', 'krw', 'mxn', 'sgd', 'usd', 'vnd'],
 };
+/** The currency codes the builder offers, lower case. */
+export const CURRENCY_CODES = MEASURED.currency;
 /** A date default is written in the field's own display format; yyyy_MM_dd's was never measured. */
 const DATE_DEFAULT = { MM_dd_yyyy: /^\d{2}\/\d{2}\/\d{4}$/, dd_MM_yyyy: /^\d{2}\/\d{2}\/\d{4}$/ };
 /**

@@ -86,6 +86,8 @@ and Limitation of Liability Cap (`financial/LiabilityCap/fixedAmount`). The help
 field with `money: true`. (One a second lab account template binds TotalValue —
 made in the editor, perhaps under another type; not reproduced.)
 
+**A region** (a solution manifest's `region`, [SOLUTION-SPEC.md](SOLUTION-SPEC.md) *Region*): every date field takes its `dateFormat` (`dd/MM/yyyy`; a date with none prints the default format, not the region's) and every number its `numberFormat`; the solution check refuses a field that disagrees. `money` prints 1,234.56 only (a de-DE money format is not proven): in a 1.234,56 region an amount is a number with `"numberFormat": "1.234,56"`. Write the currency in the text ("600.000 €", "£480,000"): a template has no currency of its own.
+
 ## Blocks (`body`)
 
 | Block | Extra keys | Builder | Word | Proved |

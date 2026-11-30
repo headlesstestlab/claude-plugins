@@ -72,6 +72,7 @@ bundle and never written twice:
 | `integration` | strings | what a caller must send that the compile cannot see (a CSV header, a Flow's inputs). Each API-started workflow's trigger call and an example `trigger_inputs` payload are derived and printed anyway (README "Integration notes") |
 | `notBuildable` | string | why nothing is built as asked; required when the bundle has no assets |
 | `basedOnStory` | string | the demo story the bundle adapts: the `id` in the story files' `story.json`. Written to solution.json and the README; Load a bundle records it as the story the load is based on |
+| `region` | `{ country, currency, dateFormat, numberFormat? }` | the customer's region, when the prompt names one: `currency` an upper-case code the web-form builder offers (`EUR`), `dateFormat` `MM/dd/yyyy` / `dd/MM/yyyy` / `yyyy/MM/dd` (Docusign has no dd.MM.yyyy), `numberFormat` `1,234.56` / `1.234,56`. See *Region* below |
 | `gaps` | `[{ need, capability?, instead? }]` | what the customer asked for that no compiler builds: the need in their words, the `docs/capabilities.json` id, and what the bundle does instead. The check refuses a gap whose capability is unknown or `proven` (build it instead), and warns on `compiled-unproven`. The README lists them under "Not built"; a gap whose `instead` starts with "built" ("built: …", a `compiled-unproven` setting that was used) is listed under "Built, not yet proven live" instead, beside every capability the bundle's specs use that is `compiled-unproven` (one line each, with the asset; the check's warning names the same ones). The check warns when a step's wording states a not-built gap as done. |
 
 A **ref** is a library spec id (`"third-party-paper-triage"`) or an inline spec: `{ "id": "my-triage", "spec": { … } }`.
@@ -137,6 +138,20 @@ listed option for a dropdown and rows for each line-item table: the generate gat
 (default: this repo's `assets/`); an id in two roots is refused. The corpus eval
 (`npx tsx scripts/eval-corpus.ts`, [assets/prompt-corpus/expected/](../assets/prompt-corpus/expected/README.md))
 and the `docusign-solution` skill both use it. How a prompt becomes a manifest: [SOLUTION-PLANNING.md](SOLUTION-PLANNING.md).
+
+**Region.** With a `region`, the check refuses every field that disagrees with it, by name: a request-type or web-form
+currency field not in its currency (`currency`, provision-bound fields too), a date field not in its format
+(`dateFormat`: `dd_MM_yyyy` for dd/MM/yyyy), a number not in its number format (`numberFormat`: `commaSeparatedNumber`
+for 1.234,56), a document-template date (`dateFormat` `dd/MM/yyyy`; an unset one is refused outside the US formats) or number (`numberFormat`), and a
+document template's `money` in a 1.234,56 region (it prints 1,234.56 only: use a number with `numberFormat` `1.234,56`).
+Without a region, a currency field whose label or help names one other currency ("Gesamtauftragswert in EUR" on a USD
+field) is refused too. solution.json carries the region; the README states it and, for a region other than the US
+formats, what Docusign keeps as it is (shared dropdown options and status names in English, the web form's controls in
+each person's Docusign language, Agent Studio documented for North America and English, Docusign's own screens by the
+user's Regional Settings). The German bundle of 2026-11-30 (`test/fixtures/region-de`) is the regression case.
+
+**Approvers.** An approval's approver at `@example.com` is refused: Load a bundle cannot match it to anyone, and the
+approval waited on nobody. Use a real address, `{ "user": "presenter" }` (whoever loads the bundle) or a `{ "group" }`.
 
 `solution.json` is the resolved manifest: the upload order with each file's sha256, each workflow's carried
 and named components, statuses, Salesforce fields, connected apps, custom fields, the prerequisites and the gaps.

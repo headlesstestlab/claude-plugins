@@ -3468,7 +3468,7 @@ export function buildWorkflow(spec, o = {}) {
                             throw new Error(`${spec.id}: createRequest map ${intakeKey} <- ${from}: read "${from.split('.')[0]}" has no field "${from.slice(from.indexOf('.') + 1)}" (it reads ${[...rd0.outputs.keys()].join(', ')})`);
                         // The intake's Currency holds { currency, amount }: a run delivered Amount (5300000, and "5300000") in the
                         // step's input and the intake page left TCV empty both times (ZZ Lab runs, 2026-10-28).
-                        ref = comp.componentType === 'Currency' ? { currency: 'usd', amount: { ...out } } : { ...out };
+                        ref = comp.componentType === 'Currency' ? { currency: String(comp.defaultValue?.currency ?? 'usd'), amount: { ...out } } : { ...out };
                         varKey = `${out.propertyName}_${rd0.stepId}`;
                     }
                     else if (agents.has(from.split('.')[0])) {

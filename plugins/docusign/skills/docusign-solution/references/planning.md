@@ -284,9 +284,14 @@ Number or Currency (a custom field, or the `TotalValue` provision).
   texts work, the buttons and page chrome stay English (say so). A document template prints any language.
 
 **Approval workflows on a request (acceptance 3, 2026-10-30):**
-- Approvers, followers and owners are users or groups of the customer's account: write them as `{ "user": "<role>@example.com" }`
-  or `{ "group": "<name>" }` placeholders. The README tells the customer to pick the real one (Approvers ▸ Pick a user or
-  group); it cannot be typed as an address. With `account.json` (the account's own directory, read from the account) they compile to the real people; never write one.
+- Approvers, followers and owners are users or groups of the customer's account. Followers and owners may be
+  `{ "user": "<role>@example.com" }` placeholders; an **approver never is** (the compile refuses it): Load a bundle cannot
+  match a placeholder to anyone, so the approval waited on nobody (customize-localization, 2026-11-30). An approver is the
+  person's real address (ask), `{ "user": "presenter" }` (whoever loads the bundle, the SC, approves live: the default for
+  a demo) or a `{ "group": "<role>" }` (Load a bundle fills it with the account's group of that name). Mode `all` takes
+  users only, so with unknown people use one approval per group in a `parallel` and join with `if` `all` `approved` (at most 5 conditions in one `if`: nest them). The
+  README tells the customer to pick each placeholder (Approvers ▸ Pick a user or group); it cannot be typed as an address.
+  With `account.json` (the account's own directory, read from the account) they compile to the real people; never write one.
 - A request **message** (`message.to` / `cc`) goes to a person, never a `{ "group" }`: a Send Message from a Request to a
   group fails to open in Workflow Builder: the step takes users and email addresses only, a product limit (acceptance 6,
   bug 19; the compiler refuses it). When a team should be told, message one person of it (`{ "user": "<team>@example.com" }`, picked after import),
@@ -344,6 +349,23 @@ Both bulk lists are proven (`esign-template.setting.powerforms-bulk`, `doc-templ
 ## 8. Defaults (use them; ask only when the answer changes a file)
 
 - No name prefix unless the customer has one.
+- **Region** (a prompt that names a country, currency, date format or language: "Region: Germany — currency EUR, dates
+  DD.MM.YYYY, documents in German", or "Use Germany, EUR for the region and currency"): write the manifest's `region`
+  (the solution spec, *Region*) and give every field its formats; the compile refuses a field that disagrees, naming it.
+  - every currency field (request type, provision-bound too; web form): `"currency": "<code>"` (lower case);
+  - every date field: request type and web form `"dateFormat": "dd_MM_yyyy"` (or `yyyy_MM_dd`); document template
+    `"dateFormat": "dd/MM/yyyy"`. Docusign has no dd.MM.yyyy: a German date is dd/MM/yyyy;
+  - numbers, where the region writes 1.234,56: web-form and request-type numbers `"numberFormat": "commaSeparatedNumber"`,
+    document-template numbers `"numberFormat": "1.234,56"`. A document template's `money` prints 1,234.56 only (a de-DE
+    money format is not proven), so there an amount is a number with `"numberFormat": "1.234,56"` (grouping, up to two decimals);
+  - formats by country, when the prompt names only the country: United States MM/dd/yyyy, 1,234.56; United Kingdom,
+    Ireland, Australia, New Zealand, India dd/MM/yyyy, 1,234.56; Germany, Austria, the Netherlands, Spain, Italy, Brazil
+    and most of continental Europe dd/MM/yyyy, 1.234,56 (France and Switzerland group with a space, which Docusign's
+    templates do not offer: use 1.234,56); Japan, China, Korea yyyy/MM/dd, 1,234.56;
+  - the texts (labels, help, documents, agent instructions, emails) in the region's language and with its amounts
+    ("600.000 €"). The README says what Docusign keeps in English or US format: shared dropdown options and status
+    names, the web form's own controls (each person's Docusign language), Agent Studio (documented for North America and
+    English), and Docusign's own screens (the user's My Preferences ▸ Regional Settings). Pass that on in the hand-off.
 - **Name objects for what they are, not for the company**: folders (`/Contracts`), attributes (`Legal Entity`),
   groups and signing groups (`Legal`, `Finance Approvers`), permission profiles, web forms (`NDA Request`), workflows,
   rules and reports. The company's name goes only in content: document text, email wording, field values. A bundle
@@ -372,7 +394,7 @@ Both bulk lists are proven (`esign-template.setting.powerforms-bulk`, `doc-templ
   - the lifetime cap of 1,000 documents refuses only the bulk upload (`upload/jobs`, the route that sets field
     values). The document uploader counts but is not refused; eSignature envelopes and CLM documents do not count.
     Deleting never lowers the count, so budget bulk jobs (lab, 2026-11-21).
-- Unknown people: ask first (section 9). Build with `<role>@example.com` placeholders only when the user says to, or answers that they do not know yet. The bundle README lists every place each one sits (workflow, step, field), derived from the packages: do not write a "replace …" prerequisite by hand.
+- Unknown people: ask first (section 9). Build with `<role>@example.com` placeholders only when the user says to, or answers that they do not know yet; an approver then is `{ "user": "presenter" }` or a `{ "group": "<role>" }`, never a placeholder (section 5). The bundle README lists every place each one sits (workflow, step, field), derived from the packages: do not write a "replace …" prerequisite by hand.
 - Account values (Workflow Builder user and group ids, status ids, agent keys, template ids, CLM user GUIDs, attribute ids, folder uids) come from the account, never from the planner: an unknown one stays out of `account.json`, and the compiler leaves the placeholder it supports (a `{ user }` / `{ group }` placeholder to pick, an empty CLM assignee, a CLM folder `{ name }` left empty, a `REPLACE:` attribute id) and the README says where to fill it. No worked example ships an `account.json`. Never write a made-up value to pass a compile: the compiler refuses ids such as `00000000-…`, `…-111111111111`, `12345678-…`, `placeholder…` and directory users at `@example.com`.
 - A lab or test copy changes `namePrefix` only (object names). Never swap addresses or rename people for it: the placeholders are replaced in the account, as the customer would.
 - Signing order: the template's signer order.

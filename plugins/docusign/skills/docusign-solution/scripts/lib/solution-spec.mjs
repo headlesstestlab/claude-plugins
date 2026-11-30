@@ -20,7 +20,7 @@ import { DEMO_SERVICES_HOST, STARTER_ROLE, setSpecRoot, triggerKind } from './wo
 import { agentUsesObligations, preflightNeeds, SALESFORCE_REFRESH } from './deploy-preflight.mjs';
 import { CAPABILITIES, compileAgent, instructionsOf } from './agent-spec.mjs';
 import { buildRequestType, requestTypeZip } from './request-type-spec.mjs';
-import { buildWebformConfig } from './webform-spec.mjs';
+import { buildWebformConfig, CURRENCY_CODES } from './webform-spec.mjs';
 import { buildDocumentTemplate, documentTemplateBulkCsv, documentTemplateZip, SF_CONNECTOR } from './document-template-spec.mjs';
 import { buildEsignTemplate, compileEsignTemplate, esignPdfPath, setEsignRoots } from './esign-template-spec.mjs';
 import { clmWorkflowNeeds, compileClmWorkflow } from './clm-workflow-spec.mjs';
@@ -43,11 +43,41 @@ export function libraryRequestTypes() {
 export function libraryCompany() {
     return JSON.parse(fs.readFileSync(path.join(ASSETS, 'company.json'), 'utf8'));
 }
+/** What is wrong with a manifest's `region`, one line each. */
+export function regionProblems(r) {
+    const p = [];
+    const extra = Object.keys(r).filter((k) => !['country', 'currency', 'dateFormat', 'numberFormat'].includes(k));
+    if (extra.length)
+        p.push(`unknown key(s) ${extra.join(', ')} (country, currency, dateFormat, numberFormat)`);
+    if (!r.country?.trim())
+        p.push('"country" is empty');
+    if (!CURRENCY_CODES.includes(String(r.currency).toLowerCase()) || r.currency !== String(r.currency).toUpperCase())
+        p.push(`"currency" "${r.currency}" is not an upper-case code the web-form builder offers (${CURRENCY_CODES.map((c) => c.toUpperCase()).join(', ')})`);
+    if (!['MM/dd/yyyy', 'dd/MM/yyyy', 'yyyy/MM/dd'].includes(r.dateFormat))
+        p.push(`"dateFormat" "${r.dateFormat}" is not MM/dd/yyyy, dd/MM/yyyy or yyyy/MM/dd (Docusign has no dd.MM.yyyy: a German date is dd/MM/yyyy)`);
+    if (r.numberFormat !== undefined && !['1,234.56', '1.234,56'].includes(r.numberFormat))
+        p.push(`"numberFormat" "${r.numberFormat}" is not 1,234.56 or 1.234,56`);
+    return p.map((x) => `region: ${x}`);
+}
+/**
+ * What Docusign keeps in English or in the US format whatever a bundle for another region says (customize-localization,
+ * Test 8, 2026-11-30: a UK and a German bundle loaded, filed and screenshotted).
+ */
+const REGION_LIMITS = [
+    '- **Dropdown options of shared fields stay in English.** A dropdown bound to an account custom field (Country, Urgency, Yes/No, …) has one option list for the whole account, so the bundle keeps the list the account has. Labels and help texts are in your language.',
+    '- **Request status names stay in English.** Statuses are account-wide and reused by name ("Ready to Finalize").',
+    '- **Web-form controls follow each person\'s Docusign language,** not the form: Select, Submit, Add another party and the date hint are in the language of whoever fills in the form.',
+    '- **Agent Studio** is documented for North America with English-language agreements only. An agent with German instructions read German agreements and answered in German in our tests (2026-11-30), but that is outside what Docusign documents: say so to a customer outside North America.',
+    '- **Docusign\'s own screens** (Created dates, timelines, lists, the time zone, amounts on a request) follow the signed-in person\'s profile, not the browser: set **My Preferences ▸ Regional Settings** (language, date and time format, time zone, currency format) on the demo user before the demo (newer profiles: Manage Profile ▸ Language & Region; [Docusign help: Preferences and Settings](https://support.docusign.com/s/document-item?language=en_US&bundleId=jux1643235969954&topicId=kde1578456454912.html)).',
+    '- **Dates** are written with slashes (dd/MM/yyyy): Docusign\'s forms and templates offer no dd.MM.yyyy format.',
+];
+/** A region whose fields differ from the US defaults: its README says what Docusign keeps as it is. */
+export const nonUsRegion = (r) => !!r && (r.currency !== 'USD' || r.dateFormat !== 'MM/dd/yyyy' || (r.numberFormat ?? '1,234.56') !== '1,234.56');
 /** Fixed, so a rebuild writes the same bytes (the gallery's date). */
 export const BUNDLE_AT = new Date('2026-10-21T00:00:00Z');
 const OWNER = { userId: '00000000-0000-0000-0000-000000000000', userName: 'Docusign screen gallery' };
 const APPS = { [SF_CONNECTOR]: 'Salesforce' };
-const KEYS = ['id', 'name', 'description', 'namePrefix', 'environment', 'agents', 'workflows', 'sharedRequestTypes', 'templateNames', 'namedTemplates', 'requestTypes', 'webforms', 'documentTemplates', 'esignTemplates', 'clmWorkflows', 'webformTemplates', 'clmDocgenForms', 'clmDocgenConfigs', 'clmEforms', 'deskSettings', 'prerequisites', 'gaps', 'integration', 'notBuildable', 'basedOnStory'];
+const KEYS = ['id', 'name', 'description', 'namePrefix', 'environment', 'agents', 'workflows', 'sharedRequestTypes', 'templateNames', 'namedTemplates', 'requestTypes', 'webforms', 'documentTemplates', 'esignTemplates', 'clmWorkflows', 'webformTemplates', 'clmDocgenForms', 'clmDocgenConfigs', 'clmEforms', 'deskSettings', 'prerequisites', 'gaps', 'integration', 'notBuildable', 'basedOnStory', 'region'];
 export const HOW = {
     agent: 'Agent Studio ▸ Create agent: fill it in from the build sheet (.md), then Publish. After the workflow import, pick it again in each Execute AI Agent step (a hand-made agent gets a new key).',
     workflow: 'Agreements ▸ Workflows ▸ Create Workflow ▸ Import Workflow, choose the .zip; pick the account\'s connection for each connected app it asks about, then Next. It lands as a draft: review every step, then Review & Publish.',
@@ -488,6 +518,11 @@ export function compileSolution(s, v = {}, o = {}) {
         throw new Error(`${s.id}: unknown key(s) ${unknown.join(', ')} (known: ${KEYS.join(', ')})`);
     if (!/^[a-z0-9][a-z0-9-]*$/.test(s.id ?? ''))
         throw new Error(`solution id "${s.id}": kebab-case`);
+    if (s.region) {
+        const p = regionProblems(s.region);
+        if (p.length)
+            throw new Error(`${s.id}: ${p.join('; ')}`);
+    }
     refuseMadeUpValues(s.id, v);
     const { root, temp } = specRootFor(s, o.roots ?? [ASSETS]);
     setSpecRoot(root);
@@ -938,7 +973,7 @@ function resolved(s, steps, wfs, specs, files, accountBound, { agreementSearch, 
         ...(s.prerequisites ?? []).filter((text) => !(placeholders.length && /@example\.(com|org|net)\b/i.test(text) && /\breplace\b/i.test(text)) && !(folders && /\bfolders?\b/i.test(text) && folders.names.some((x) => text.includes(x)))).map((text, i) => ({ id: `manifest-${i + 1}`, text, how: '', capabilities: [], check: 'manifest', for: [] })),
     ];
     return {
-        id: s.id, name: s.name, ...(s.description ? { description: s.description } : {}), ...(s.basedOnStory ? { basedOnStory: s.basedOnStory } : {}), builtAt: BUNDLE_AT.toISOString(), accountBound,
+        id: s.id, name: s.name, ...(s.description ? { description: s.description } : {}), ...(s.basedOnStory ? { basedOnStory: s.basedOnStory } : {}), ...(s.region ? { region: s.region } : {}), builtAt: BUNDLE_AT.toISOString(), accountBound,
         order: steps.map((x) => ({ step: x.n, kind: x.kind, name: x.name, files: x.files.map((f) => ({ path: f, sha256: sha(files.find((y) => y.path === f).data) })) })),
         workflows: wfs,
         salesforce, customFields: [...new Set(wfs.flatMap((w) => w.customFields))].sort(), connectedApps: apps,
@@ -1051,6 +1086,8 @@ function renderReadme(s, sol, steps, builtBy, unprovenUsed = []) {
         L.push(s.description, '');
     if (s.basedOnStory)
         L.push(`basedOnStory: ${s.basedOnStory} (the Docusign demo story it adapts)`, '');
+    if (s.region)
+        L.push(`Region: ${s.region.country}. Amounts in ${s.region.currency}, dates ${s.region.dateFormat}, numbers ${s.region.numberFormat ?? '1,234.56'}.`, '');
     L.push(`Built offline from the solution manifest \`${s.id}\` by ${builtBy ?? 'the solution compiler'}. Every file passed its schema. Upload in the order below.`, '');
     L.push('Or load them all at once: **Demo Hydrator ▸ Asset exchange ▸ Load a bundle**, drop this .zip. It shows what each upload creates on the connected account first, loads them in this order, and Undo deletes them.', '');
     if (s.notBuildable)
@@ -1086,6 +1123,8 @@ function renderReadme(s, sol, steps, builtBy, unprovenUsed = []) {
         L.push('', '### Salesforce fields', '', ...sol.salesforce.map((f) => `- \`${f}\``), '', `After you add any of these fields in Salesforce, refresh the connection before the uploads: ${SALESFORCE_REFRESH}.`);
     if (sol.integration?.length)
         L.push('', '## Integration notes', '', ...sol.integration.map((x) => `- ${x}`));
+    if (nonUsRegion(s.region))
+        L.push('', `## Region: what Docusign keeps as it is`, '', ...REGION_LIMITS);
     L.push('', '## Test copies', '', ...testCopies(steps, sol));
     L.push('', '## Upload order', '');
     for (const st of steps) {

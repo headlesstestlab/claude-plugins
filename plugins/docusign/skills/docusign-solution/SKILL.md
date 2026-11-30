@@ -2,7 +2,7 @@
 name: docusign-solution
 description: Plans and builds a complete Docusign solution from a short business-process description - the full set of uploadable files (Workflow Builder workflows, web forms, Agreement Desk request types, document templates, eSignature templates, AI agents, CLM workflows, CLM doc-gen forms and eForms) with the upload order, the upload path per file, the account prerequisites and an honest list of what cannot be built. Use it when the request needs more than one kind of asset, which is most business processes - a document filled with per-deal data (names, amounts, terms) and sent for signature, anything started from Salesforce, HubSpot, an ERP, a form, a request, a schedule or an event that also needs its document or form built, approvals plus an agreement, an AI step in a process - or a demo build. When unsure whether one asset is enough, use this skill; it hands single assets to the per-asset skills. Not for a request that clearly asks for one asset only - use that docusign-* skill.
 metadata:
-  version: "v2026.11.30"
+  version: "v2026.11.30.2"
 ---
 
 # Docusign solution builder
@@ -23,6 +23,15 @@ with docusign-gen-salesforce (`references/planning.md` §1).
 ### 1. Read the prompt
 Pin down: how it starts, who fills in what, which documents, who approves and in what order, who signs, where AI
 is wanted, who is told at the end, the platform (IAM or CLM), languages and currencies.
+
+**A region** ("Region: Germany — currency EUR, dates DD.MM.YYYY, documents in German", or "Use Germany, EUR for the region
+and currency"): write the manifest's `region` (`{ "country": "Germany", "currency": "EUR", "dateFormat": "dd/MM/yyyy",
+"numberFormat": "1.234,56" }`; a prompt that names only the country takes its formats from `references/planning.md` §8
+*Region*; Docusign has no dd.MM.yyyy). Then give EVERY field its formats: each currency field (request type, provision-bound
+ones too, and web form) `"currency": "eur"`; each date `"dateFormat": "dd_MM_yyyy"` (request type, web form) or
+`"dd/MM/yyyy"` (document template); each number its `numberFormat`; a document template's amount in a 1.234,56 region is a
+number with `"numberFormat": "1.234,56"`, not `money` (money prints 1,234.56 only). The compile refuses a field that
+disagrees with the region, naming it, and a currency field whose label names another currency than its own.
 
 ### 2. Plan the asset set
 Follow `references/planning.md` table by table: platform → start → data source → documents → approvals → AI →
@@ -79,6 +88,10 @@ The rules that break solutions most often (the compiler refuses most of them):
   Create a Request carries it.
 - A request number cannot be branched on: give the intake a band dropdown.
 - Approval steps exist only under a request start; elsewhere use a decision web form for the approver.
+- **An approver is never a placeholder** (`@example.com`; the compiler refuses it: Load a bundle cannot match it, and the
+  approval waited on nobody). Ask for the real person; when the user says to build anyway, an approver is
+  `{ "user": "presenter" }` (whoever loads the bundle approves live: the demo default) or a `{ "group": "<role>" }`. Mode
+  `all` takes users only: with unknown people, one approval per group in a `parallel`, joined by `if` `all` `approved`.
 - Named users and groups are `{ "user": "<email>" }` / `{ "group": "<name>" }`. Without `account.json` they compile to
   placeholders and the README tells the customer to pick each one; only the account's own directory goes in `account.json`.
   The README says where a group is made; do not add your own "the group exists" prerequisite.
@@ -87,7 +100,8 @@ The rules that break solutions most often (the compiler refuses most of them):
   `owner`, `submitter` or a team mailbox (`{ "email": "…" }`); an approval may still go to the group.
 - An agent's instructions name only tools its capabilities hold (the check refuses others, and names the
   capability to add: reading a document with `system_dms_get_documents` needs Find Agreements).
-- Unknown people (after you asked, and only when the user agrees): `<role>@example.com` placeholders.
+- Unknown people (after you asked, and only when the user agrees): `<role>@example.com` placeholders for owners,
+  followers and messages; approvers as above.
 - **Never invent account values** (user GUIDs, ids, keys) to pass a compile. If the compiler wants one, stop and
   ask for it, or leave it out of `account.json`: without it a user or group stays a placeholder, a CLM assignee or a
   CLM folder (`{ "name" }`) compiles empty and the README says where to pick it, and an eForm attribute id stays
@@ -148,7 +162,10 @@ Hand over the bundle `.zip` as **Hand-off** below says, name the project folder,
 what each upload creates, and the **Not built** list with its alternatives. **Copy the "Not built" and "not yet
 proven" lists from this compile's README** (its "Not built" and "Built, not yet proven live" sections) and its
 WARNING lines, never from memory or the references: a capability proven since is not listed there, and saying it
-is unproven misleads the customer. Point them at the bundle's
+is unproven misleads the customer. For a region, also pass on the README's
+"Region: what Docusign keeps as it is" list (shared dropdown options and status names stay English; web-form controls
+follow each person's Docusign language; Agent Studio is documented for North America and English only; Docusign's own
+screens follow the presenter's My Preferences ▸ Regional Settings). Point them at the bundle's
 `README.md` for the upload order, the upload path of each file and the prerequisites to confirm first.
 **Demo Hydrator** (Asset exchange ▸ Load a bundle) takes this `.zip` as it is: it previews what each upload creates
 on the connected account, loads them in the README's order, and Undo deletes them; its "Load as test copies" prefixes
