@@ -71,7 +71,7 @@ Three facts shape the compiler:
 | Key | Meaning |
 |---|---|
 | `sourceObject` | The root object: the record the Flow action or button generates from. |
-| `fields` | A format per field path (dates: `MMMM D, YYYY`, `dddd, MMMM D, YYYY`; currency: `symbol`; numbers: `integer` or `decimal`, applied in the tag because Gen has no number format: a count-like field with decimals in the org (quantity, seats, users, licenses) defaults to `integer`, `4,000` not `4,000.00`, and the lint warns when a hand-made file prints one raw), and fields to map that the body does not print. Dates default to `MMMM D, YYYY`, currency to `symbol`. A DATETIME needs a format: with none, generation fails. |
+| `fields` | A format per field path (dates: `MMMM D, YYYY`, `dddd, MMMM D, YYYY`; currency: `symbol`; numbers: `integer` or `decimal`, applied in the tag because Gen has no number format: a count-like field with decimals in the org (quantity, seats, users, licenses) defaults to `integer`, `4,000` not `4,000.00`, and the lint warns when a hand-made file prints one raw), and fields to map that the body does not print. Dates default to `MMMM D, YYYY`, currency to `symbol`. A DATETIME is mapped as a DATE (see the table below); a date-and-time format such as `MMMM D, YYYY h:mm tt` prints the time **in GMT**, not in the generating user's time zone, and AM/PM is `tt` (`A` prints the letter A). |
 | `lists` | Per related list: SOQL `orderBy`, `max` (LIMIT 1–2000) and `filter` (WHERE), `fields` (a format per row field), and `lists`: the related lists of each row, with the same keys (two levels at most, as Gen allows: `"SBQQ__Quotes2__r": { "filter": "SBQQ__Primary__c = true", "lists": { "SBQQ__LineItems__r": { "orderBy": "SBQQ__NetTotal__c DESC" } } }`). A filter naming a field the org lacks fails the whole run. |
 | `partyName` | The party name for Agreement Manager (`AgreementMetadata__c`). |
 | `button` | `{ "label" }`: a custom button (WebLink) on the source object that opens the Gen generator with this template (`sf-gen-deploy --buttons`; with `--on` the deploy presses it on that record). A person adds it to the page layout. |
@@ -134,7 +134,11 @@ prints the third element's name (`SBQQ__Quotes2__r_Container`), and `name(./*[n]
 XPath 1.0 expression in `Select`, so this is how the 2nd-level shape above was read.
 
 The template record also carries the locale fields (`templateLocale__c` "Generator's Locale" and the
-`USER` currency fields). **Without them generation fails: "No user Locale info passed in payload".**
+`USER` currency fields). **Without them generation fails: "No user Locale info passed in payload".** So dates and
+currency follow the generating user's Salesforce locale: for an `en_US` user, `D. MMMM YYYY` printed `5. March 2027` and
+currency `$11,572,100.00` (lab, 2026-11-30). A document in another language whose readers may have another locale spells
+out month names and number separators in `{{= …}}` XPath instead (a German quote did so and printed `5. März 2027`,
+`11.572.100,00 €`); a user locale other than `en_US` is not measured.
 
 ### Tag text Gen parses as XML
 
@@ -164,9 +168,10 @@ describe before it writes.
 | `format-number()` | XSLT, fails |
 | A bare `&` in a tag | the tag fails to parse |
 | Every mapped field exists in the org with its type; lists and lookups exist; `orderBy`/`filterBy` name real fields | a missing field fails the whole run with a SOQL error |
-| DATETIME with no format | generation fails ("Object reference not set…") |
+| A DATETIME mapped as DATETIME | generation fails: with no format "Object reference not set…", with each of seven formats tried (`MMMM D, YYYY`, `MM/DD/YYYY`, `YYYY-MM-DD`, with and without a time) "Index was outside the bounds of the array" (lab, 2026-11-30). Mapped as DATE it prints: `November 30, 2026`, `… 1:40 PM` with `h:mm tt` (13:40 GMT, for a user in Los Angeles) |
 | Lookup blocks keyed by their dotted path; a 2nd-level list block keyed by its chain | see above |
 | At most two levels of related lists | Gen's limit |
+| `max` on a list inside a list (lint warning unless the outer list has `max` 1) | one limit for the rows of every outer row together, not per row: max 3 on the line items of two Opportunities printed 3 rows under the first and none under the second (lab, 2026-11-30) |
 | Signature anchors ≤ the SignerMappings count | |
 
 ## The envelope template spec

@@ -2,7 +2,7 @@
 name: docusign-gen-salesforce
 description: Builds Docusign Gen for Salesforce templates (Docusign Apps Launcher, namespace dfsle) as files - the Word document with every Gen merge tag (Content, TableRow, Repeat, Conditional, Signature anchors), the Object Mappings JSON (fields, lookups, related lists with SOQL filters) and the dfsle__GenTemplate__c record - and lints a Gen Word file against its mapping. Use it when someone wants to create, fix or check a Gen template, or a quote, order form, SOW or contract generated from a Salesforce record with Gen. Not for IAM document templates fed by Salesforce (docusign-document-template), CLM Doc Gen (docusign-clm), or a Salesforce process with a workflow (docusign-solution).
 metadata:
-  version: "v2026.11.24"
+  version: "v2026.11.30"
 ---
 
 # Docusign Gen for Salesforce builder
@@ -50,7 +50,8 @@ never their names or values):
 The full format, every block and condition, and the measured facts behind them: `references/format.md`.
 
 The essentials:
-- `sourceObject`, `fields` (formats: dates `MMMM D, YYYY`; currency `symbol`; **a DATETIME needs a format**),
+- `sourceObject`, `fields` (formats: dates `MMMM D, YYYY`; currency `symbol`; a DATETIME prints as a date, or with
+  `h:mm tt` also the time **in GMT**, not the user's time zone; AM/PM is `tt`),
   `lists` (`orderBy`, `max` 1–2000, `filter`, `fields`, and `lists` for the 2nd level), `documents[]` (`file`,
   `output` name/suffix/Word|PDF, optional `rule`, `header`, `footer`, `body`).
 - Text: `{{Path}}` (`Amount`, `Account.Name`, `Account.Owner.Name`; in a row `Quantity`, `Product2.Name`),
@@ -66,7 +67,8 @@ The essentials:
   `format-number()` fails.
 - Lookups are flat elements named by path (`/Opportunity/Account.Owner.Name`); a related list is
   `<Rel>_Container/<Rel>` rows (`/Opportunity//OpportunityLineItems`); a list of each row is read `.//<Rel>`.
-- Gen allows lookups four levels deep and two levels of related lists; one lookup from a row is proven.
+- Gen allows lookups four levels deep and two levels of related lists; one lookup from a row is proven. A `max` on
+  the inner list is one limit for all outer rows together (the compiler warns), so set it for the total.
 - A tag is parsed as XML: `&` must be `&amp;` (the compiler does it). Tag names are case-sensitive (`Html`).
 - Signature fields are anchor text in white (`\s1\`, `\n1\`, `\d1\` …). They place tabs only for envelope
   template roles named **`Signer 1`**, **`Signer 2`** … (AutoPlace).
@@ -80,6 +82,9 @@ node <skill-dir>/scripts/compile.mjs <spec.json> [more …] [--out-dir <dir>] [-
   one per object the spec reads): a field, picklist value or related list the org lacks is then an ERROR here,
   not a failed generation there.
 - **ERROR** means nothing was written for that spec. Pass every **WARNING** to the user.
+- A field the bundled describe lacks (any `__c` field, or a standard one not every org has, such as
+  `OpportunityLineItem.Discount`): compile against the org's describe. If you have none and add the field to a describe
+  yourself, tell the user it is a guess, its type, and that a missing field fails the whole generation.
 
 ### 4. Lint a Word file made or edited by hand
 ```bash
@@ -118,3 +123,7 @@ Do this every time you finish, without being asked: the user must never have to 
 - `Group`, `TableColumn` and `RichText` have no spec block yet (the tags work; a hand-written file lints).
 - Gen for Salesforce is a paid add-on (or Salesforce CPQ Plus); the user needs the Document Generator permission.
 - Gen & Send (a linked envelope template that sends after generating) is sent by a scheduled job, minutes later.
+- The spec has no "today's date": print a Date formula field (`TODAY()`) on the object, which the user creates first.
+- Dates, numbers and currency follow the generating user's Salesforce locale (an `en_US` user gets English month names
+  whatever the format). For another language, spell months and separators out in `{{= …}}` XPath and say that a
+  user locale other than `en_US` is untested.

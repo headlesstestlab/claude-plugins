@@ -46,6 +46,33 @@ export function slimDescribe(raw) {
             children[c.relationshipName] = { object: c.childSObject, field: c.field };
     return { label: raw.label, fields, children };
 }
+/**
+ * Body blocks. Text takes `{{Path}}` (a field from the root: `Amount`, `Account.Name`, `Account.Owner.Name`;
+ * in a table row, a field of the row: `Quantity`, `Product2.Name`), `{{Path?}}` (prints nothing, no error, when
+ * the value is missing) and `**bold**`.
+ */
+/** Each block's key and the keys its value needs (a missing one is an error, not a crash). */
+const BLOCK_NEEDS = {
+    title: [], h: [], p: [], bullets: [], fields: [], pageBreak: [], if: [], image: ['url', 'width', 'height'],
+    table: ['rows', 'columns'], repeat: ['rows', 'body'], signature: ['signer', 'label', 'fields'],
+};
+/** A block the format has, with what it needs; Group, TableColumn and RichText have no block (the limits in docs/SALESFORCE-GEN.md). */
+function blockShape(b) {
+    const o = (b && typeof b === 'object' && !Array.isArray(b) ? b : {});
+    const k = Object.keys(BLOCK_NEEDS).find((x) => x in o);
+    if (!k)
+        throw new Error(`${JSON.stringify(b).slice(0, 60)} is not a block: use ${Object.keys(BLOCK_NEEDS).join(', ')}. Group, TableColumn and RichText have no spec block (write those tags in Word by hand and lint the file)`);
+    const missing = BLOCK_NEEDS[k].filter((x) => o[k]?.[x] === undefined);
+    if (missing.length)
+        throw new Error(`${k} block: needs ${missing.join(', ')}`);
+    if (k === 'if' && !Array.isArray(o.then))
+        throw new Error('if block: needs then (a list of blocks)');
+    for (const x of ['bullets', 'fields'])
+        if (k === x && !Array.isArray(o[x]))
+            throw new Error(`${x} block: a list`);
+    if (k === 'table' && !(Array.isArray(o.table.columns) && o.table.columns.length))
+        throw new Error('table block: columns is a list of at least one column');
+}
 /** Docusign AutoPlace codes Gen prints as anchor text: Signature, Initial, Date Signed, Name, Company, Title. */
 export const SIGNER_FIELDS = { s: 'Signature', i: 'Initials', d: 'Date', n: 'Name', c: 'Company', t: 'Title' };
 const API = /^[A-Za-z][A-Za-z0-9_]*$/;
@@ -98,7 +125,7 @@ export function listObject(d, root, chain) {
     return obj;
 }
 const listOptions = (spec, chain) => chain.split('.').reduce((o, rel, i) => (i === 0 ? spec.lists?.[rel] : o?.lists?.[rel]), undefined);
-/** The default format the Gen wizard gives a type; DATETIME has none that is safe, so the spec must say one. */
+/** The default format the Gen wizard gives a type (a DATETIME is mapped as a DATE). */
 const DEFAULT_FORMAT = { DATE: 'MMMM D, YYYY', CURRENCY: 'symbol' };
 /**
  * Number formats the TAG applies (Gen has none for numbers: a DOUBLE of scale 2 prints `4,000.00`). `integer` prints
@@ -185,11 +212,13 @@ export function buildMappings(spec, uses, d) {
             parent = block(u.list ? `${u.list}.${hopPath.join('.')}` : hopPath.join('.'), { type: 'REFERENCE', path: hopPath, depth: listDepth + hopPath.length });
         });
         const asked = formatOf(u);
-        const format = (asked && NUMBER_FORMATS.includes(asked) ? undefined : asked) ?? DEFAULT_FORMAT[r.type] ?? null;
+        // A DATETIME is mapped as a DATE: mapped as DATETIME, Gen failed with every format (lintMappings says how).
+        const type = r.type === 'DATETIME' ? 'DATE' : r.type;
+        const format = (asked && NUMBER_FORMATS.includes(asked) ? undefined : asked) ?? DEFAULT_FORMAT[type] ?? null;
         const prev = parent.fields.get(`f:${r.name}`);
         if (prev && prev.format !== format)
             throw new Error(`"${u.path}" is mapped twice with different formats`);
-        parent.fields.set(`f:${r.name}`, entry({ type: r.type, name: r.name, label: r.label, scale: r.scale, format }));
+        parent.fields.set(`f:${r.name}`, entry({ type, name: r.name, label: r.label, scale: r.scale, format }));
     }
     const order = (k) => (k.startsWith('f:') ? 0 : k.startsWith('ref:') ? 1 : 2);
     return {
@@ -310,6 +339,8 @@ class Renderer {
             return `count(${this.listSelect(c.count, undefined, scope)}) ${o[0]} ${o[1]}`;
         }
         const f = c.field;
+        if (typeof f !== 'string')
+            throw new Error(`condition ${JSON.stringify(c).slice(0, 60)}: name a field, or use count, test, all, any or not`);
         if ('equals' in c || 'notEquals' in c || 'in' in c) {
             const { xpath, field } = this.ref(scope, f);
             if (field.type === 'BOOLEAN')
@@ -368,6 +399,9 @@ class Renderer {
                     continue;
                 const x = /^\{\{=\s*([^]+?)\s*\}\}$/.exec(piece);
                 const m = /^\{\{\s*([^}?]+?)(\?)?\s*\}\}$/.exec(piece);
+                // An empty or unclosed {{ }} would print as it stands.
+                if (!x && !m && /\{\{|\}\}/.test(piece))
+                    throw new Error(`"${text.slice(0, 80)}": an empty or unclosed {{ }}`);
                 out.push(run(x ? this.expr(scope, x[1]) : m ? this.content(scope, m[1], !!m[2]) : piece, { bold, size: base.size }));
             }
         }
@@ -411,9 +445,12 @@ class Renderer {
         return text.replace(/\{\{=\s*([^}]+?)\s*\}\}/g, (_m, x) => this.expr(scope, x)).replace(/\{\{\s*([^}?=][^}?]*?)(\?)?\s*\}\}/g, (_m, p, q) => this.content(scope, p, !!q));
     }
     blocks(bs, scope = {}) {
+        if (!Array.isArray(bs))
+            throw new Error(`${String(JSON.stringify(bs)).slice(0, 60)}: a body, then, else or repeat body is a list of blocks`);
         return bs.map((b) => this.block(b, scope)).join('');
     }
     block(b, scope) {
+        blockShape(b);
         if ('title' in b)
             return para(this.runs(scope, b.title, { bold: true, size: 32 }), '<w:jc w:val="center"/><w:spacing w:after="240"/>');
         if ('h' in b)
@@ -528,6 +565,8 @@ export function compileSfGenTemplate(spec, d = loadDescribe(), o = {}) {
         for (const k of Object.keys(doc))
             if (!DOC_KEYS.has(k))
                 err(`documents[${doc.file}]: unknown key "${k}"`);
+        if (spec.documents.filter((x) => x.file === doc.file).length > 1)
+            err(`documents[${doc.file}]: two documents with one file name`);
         if (!/\.docx$/.test(doc.file))
             err(`documents[${doc.file}]: file is a .docx name`);
         if (!['Word', 'PDF'].includes(doc.output?.format))
@@ -674,6 +713,10 @@ export function lintMappings(m, d) {
                     errors.push(`${where}: ${obj} has no related list ${f.relationship}`);
                 if (f.maximumRecords !== null && !(f.maximumRecords >= 1 && f.maximumRecords <= 2000))
                     errors.push(`${where}: ${f.relationship} maximumRecords 1–2000`);
+                // Measured 2026-11-30: max 3 on the line items of two Opportunities printed 3 rows under the first and none under the second.
+                const parentMax = b.type === 'CHILD_RELATIONSHIP' ? (rootBlock?.fields ?? []).find((x) => x.relationship === b.key)?.maximumRecords : 1;
+                if (f.maximumRecords !== null && parentMax !== 1)
+                    warnings.push(`${where}: ${b.key}.${f.relationship} max ${f.maximumRecords} is one limit for the rows of every ${b.key} row together, not per row`);
                 for (const clause of [f.orderBy, f.filterBy])
                     for (const id of soqlFields(clause))
                         if (!fieldExists(d, f.relatesTo, id))
@@ -693,10 +736,17 @@ export function lintMappings(m, d) {
                 errors.push(`${where}: ${obj} has no field ${f.name} (Gen fails the whole run with a SOQL error)`);
                 continue;
             }
-            if (df.type.toUpperCase() !== f.type)
+            const dt = df.type.toUpperCase() === 'DATETIME';
+            if (df.type.toUpperCase() !== f.type && !(dt && f.type === 'DATE'))
                 errors.push(`${where}: ${obj}.${f.name} is ${df.type.toUpperCase()}, mapped as ${f.type}`);
-            if (f.type === 'DATETIME' && !f.format)
-                errors.push(`${where}: ${obj}.${f.name} is a DATETIME with no format — generation fails ("Object reference not set…"); give it one`);
+            // Measured 2026-11-30: mapped as DATETIME, generation failed with no format ("Object reference not set…") and with each of
+            // seven formats ("Index was outside the bounds of the array"); mapped as DATE it prints, the time too, in GMT.
+            if (f.type === 'DATETIME')
+                errors.push(`${where}: ${obj}.${f.name} is mapped as DATETIME — generation fails with any format; map it as DATE (a date-and-time format prints the time)`);
+            if (dt && /[hH]/.test(f.format ?? ''))
+                warnings.push(`${where}: ${obj}.${f.name}: the time prints in GMT, not in the generating user's time zone`);
+            if (/(^|[^A-Za-z])[Aa]($|[^A-Za-z])/.test(f.format ?? ''))
+                errors.push(`${where}: ${obj}.${f.name} format "${f.format}": AM/PM is tt (A prints the letter A)`);
             if (f.type === 'DATE' && !f.format)
                 warnings.push(`${where}: ${obj}.${f.name} is a DATE with no format`);
             if (f.type === 'CURRENCY' && !f.format)
