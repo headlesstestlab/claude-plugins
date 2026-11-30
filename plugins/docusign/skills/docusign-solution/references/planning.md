@@ -379,6 +379,13 @@ Both bulk lists are proven (`esign-template.setting.powerforms-bulk`, `doc-templ
 - Schedules: 09:00 local, the next 1st of the month, ends after a year.
 - Statuses: reuse the account's by name (account values), else created under the prefix; at most 30 live on an account.
 - One request type per intake; one workflow per start.
+- **A request whose paper gets reviewed** (the counterparty's or sponsor's agreement, read by an agent or a reviewer):
+  its intake form has a required file upload for it ("Attach the clinical trial agreement"). A file upload is unbound,
+  and its files are the request's documents from the start, so the review step finds them. Never "attach it on the
+  Documents tab after you submit": the workflow has started by then (three CTA bundles, 2026-11-30).
+- **Status colours by meaning** (the workflow spec, *Status colours by meaning*): a review or check is blue, an approval
+  orange, waiting on someone outside purple, ready or done green, sent back or on hold red. The compile refuses a colour
+  the name contradicts.
 - Sends in a bundle go out automatically, as the workflow's creator: the compile writes every send that way, because a
   hand import needs each send step's roles re-picked and the drawer then keeps only that shape (live-sample harvest
   2026-10-30). "The starter reviews the envelope before it goes" is possible only with a deploy by the gallery's tool

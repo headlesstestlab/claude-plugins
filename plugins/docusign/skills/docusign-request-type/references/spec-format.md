@@ -79,7 +79,7 @@ Every field has a `key`: letters, digits and `_`, unique across the form, includ
 | `dropdown` | `options` | yes |
 | `radio` | `options` | yes, labs `zz-widgets`, `zz-props-submit` (stored as the option value in a Text field) |
 | `checkbox` | `options` `select` (`atLeast`/`atMost`/`exactly`) | yes (renders; `select` web form only) |
-| `file` | `formats` `maxFileSizeInMB` (default 25) | renders, and a required upload submits (signature-request, marketing-review). Unbound. **The upload stays in the intake data and does NOT become a request document**: at Submit it is stored under `documents` as the file name, and the request's Documents tab (`GET …/tickets/{id}/documents`) stays empty (`--submit` on the lab account, 2026-10-28). Agents and workflow steps that read a request's documents never see it, so tell requesters to attach paper on the Documents tab after submitting |
+| `file` | `formats` `maxFileSizeInMB` (default 25) | renders, and a required upload submits (signature-request, marketing-review). Unbound. Compiled with `enableDMS` (the builder's default), **the upload is a request document**: on the Documents tab from Submit, so an agent or workflow step that reads the request's documents sees it, and a workflow that starts on the new request finds it (Demo Hydrator's File them for me, Test 4, 2026-11-25). Use one for any paper the request is about (a counterparty's agreement, a sponsor's CTA); never tell requesters to attach it after submitting. (Before `enableDMS`, 2026-10-28, it stayed in the intake data only.) |
 | `description` | `text` (Markdown) | yes (builder; not checked in Create Request) |
 | `section` | `label` `text` `fields` | yes, lab `zz-widgets` |
 

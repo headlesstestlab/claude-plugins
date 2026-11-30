@@ -53,6 +53,7 @@ import { buildDocumentTemplate, sfNamespace, sfPath, SF_CONNECTIONS } from './do
 import { ACCOUNT_ID, CLM_CONNECTION, SALESFORCE } from './account-binding.mjs';
 import { CAPABILITIES, compileAgent } from './agent-spec.mjs';
 import { refuseMadeUpId } from './made-up-id.mjs';
+import { statusMeaning } from './status-meaning.mjs';
 import { compileEsignTemplate, readTabPositions } from './esign-template-spec.mjs';
 import { IDV_CONFIGURATIONS, IDV_PHONE } from './idv-configurations.mjs';
 import { SIZE_BUDGET, workflowSize } from './workflow-checks.mjs';
@@ -2528,6 +2529,9 @@ export function buildWorkflow(spec, o = {}) {
                 needRequest('status');
                 if (s.color !== undefined && !STATUS_COLORS.includes(s.color))
                     throw new Error(`${spec.id}: status "${s.status}": color ${s.color} — one of ${STATUS_COLORS.join(', ')} (any other shows as success)`);
+                const meant = statusMeaning(s.status);
+                if (meant && s.color !== undefined && s.color !== meant.color)
+                    throw new Error(`${spec.id}: status "${s.status}": color ${s.color} — its name says ${meant.why} ("color": "${meant.color}"; a status names a stage, not a verdict: the workflow spec, Status colours by meaning)`);
                 // A status that already EXISTS in the account (o.existingStatuses, by the spec's status name): its live id and name.
                 // Status type: Open (default) or Closed, the request status's `state` (the account's own "Closed" and
                 // "Complete" are state Closed, statuses list 2026-10-28). Reports count only Closed requests as finished.

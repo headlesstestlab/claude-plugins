@@ -10,6 +10,9 @@
 - Using an agent in a workflow
 - Spec fields
 - Writing instructions
+- Instructions are markdown
+- What the product offers that a spec cannot express
+- What instructions did not fix
 
 ## Capabilities
 
@@ -155,6 +158,34 @@ Library agents follow the shape Agent Studio's own AI-assisted builder writes (m
 ```text
 You are the <Name> for Fontara. You <job> (one or two sentences).
 <Invocation rule: when to use the tools, and when to answer directly.>
+## Core workflow
+1. <one imperative sentence per step> …
+N. <what to do when the thing is not found or a value is missing>
+## Rules
+- <output and format rules; "Never invent …"; "Always set every output" for workflow agents>
+## Voice and tone
+- <audience, wording, "review support, not legal advice">
+```
+
+**An output that counts or sums up other outputs** (a flag count, an overall verdict, a colour): tell the agent to
+write the itemised results FIRST and derive the summary from them, in those words: "Write findings first. Then set
+flagged_count by counting the FLAG and MISSING results you wrote in findings." A count set before the items, or from
+memory, drifts: a CTA reviewer wrote 4 FLAG lines and reported "5 of 5" (Test 8, 2026-11-30). third-party-paper-triage
+does the same for its verdict ("colour every term FIRST, then write the verdict line from them").
+
+Write it as an array, one item per line. The compiler puts blank lines between items but keeps list
+items together, so headings render and a hand save keeps the structure. Name a tool inline only where
+the ORDER of calls matters (deal-desk-crm-check, nda-quick-check, third-party-paper-triage); otherwise
+the capability's tools are enough, as the builder assumes.
+
+**The builder** (the **✦ Create Agent** button after Create New) is one call: `POST
+aow-agent-studio/v1.0/execution/accounts/{acct}/agents/system_astudio_nlp_agent_builder_agent/run`
+`{ prompt }` → `{ displayName, description, trigger, instructions, tools }`. It creates nothing and uses
+no quota; the editor opens the result unsaved at `/send/agents/edit`. It never sets starter prompts,
+outputs, an icon or knowledge, and it returned `trigger: "From a Chat"` even for a workflow-step prompt.
+`npx tsx captures/agent-draft.ts "<prompt>" --out=assets/agents/specs/<id>.json` makes the same call and
+writes a spec that validateAgent accepts. Its `summary` lists the TODOs: outputs, starter prompts,
+testPrompt/testExpect and the Rules section.
 
 ## Instructions are markdown
 
