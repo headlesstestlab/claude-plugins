@@ -1267,6 +1267,18 @@ export function buildWorkflow(spec, o = {}) {
         return { left: { stepId: TRIGGER, ...prop }, label, options, values, origin: fromTrigger, ...(provision ? { noCase: true } : {}) };
     };
     /**
+     * A rule (if / switch) on a Dropdown custom field reads its KEY ("(API value)"), not its text: the text is account-wide and a
+     * load may rename it (the demo company), and a rule on the old text then silently takes the wrong branch (Test 8,
+     * company-names-probe run 3; the key rule held, run 4, 2026-11-30). Fills and merges keep the text.
+     */
+    const ruleOperand = (field, where) => {
+        const f = fieldOperand(field, where);
+        const p = String(f.left.propertyName ?? '');
+        if (f.left.stepId !== TRIGGER || !p.startsWith('C_') || !p.endsWith('_selected.label'))
+            return f;
+        return { ...f, left: { ...f.left, propertyName: p.replace(/label$/, 'value'), type: 'Enum', displayName: `${f.label} (API value)` }, byKey: f.values };
+    };
+    /**
      * A request due date, as Set Request Due Date and an approval's "Set due date" store it (harvested 2026-10-29, lab
      * acaf972c): On / Before / After N days of a date. The date is the request's creation (default), a request DATE
      * field (C_…), or a typed day YYYY-MM-DD ("Manual entry"). Stored as config.ticketDueDateOffset (−N before, +N
@@ -1444,7 +1456,7 @@ export function buildWorkflow(spec, o = {}) {
                 throw new Error(`${spec.id}: if ${cond.field} ${sym}: compare with a number — ${JSON.stringify(cond[k])}`);
             return { name, cmp: compares(left, op, Number(cond[k])).expressions[0].expressions[0] };
         }
-        const { left, label, options, values, origin, noCase } = fieldOperand(cond.field, where);
+        const { left, label, options, values, origin, noCase, byKey } = ruleOperand(cond.field, where);
         // A request provision dropdown or the Request Status: Equal / NotEqual with no caseSensitive, as the
         // builder stored them. A status the workflow itself sets is compared with its compiled name.
         if (noCase) {
@@ -1455,7 +1467,7 @@ export function buildWorkflow(spec, o = {}) {
             const want = String(cond[k]);
             if (options && !options.includes(want))
                 throw new Error(`${spec.id}: if ${cond.field} ${k} "${want}" — not an option (${options.join(' | ')})`);
-            const right = left.type === 'RequestStatusEnum' && JSON.stringify(spec.steps).includes(JSON.stringify({ status: want }).slice(1, -1)) ? statusNameOf(want) : want;
+            const right = left.type === 'RequestStatusEnum' && JSON.stringify(spec.steps).includes(JSON.stringify({ status: want }).slice(1, -1)) ? statusNameOf(want) : byKey?.[want] ?? want;
             return { name: `${label} ${k === 'is' ? 'is' : 'is not'} ${want}`, cmp: { type: 'ComparisonExpression', comparisonOperator: k === 'is' ? 'Equal' : 'NotEqual', leftOperand: { source: 'step', ...left }, rightOperand: right } };
         }
         if (k === 'is') {
@@ -2668,7 +2680,8 @@ export function buildWorkflow(spec, o = {}) {
                     throw new Error(`${spec.id}: switch ${sw.field} has no cases`);
                 if (sw.cases.length > 15)
                     throw new Error(`${spec.id}: switch ${sw.field} has ${sw.cases.length} cases — a Multi Branch rule takes at most 15`);
-                const { left, label, options, origin } = fieldOperand(sw.field, `switch ${sw.field}`);
+                // A Dropdown custom field switches on its keys (ruleOperand); the cases keep their text in the spec and the path names.
+                const { left, label, options, origin, byKey } = ruleOperand(sw.field, `switch ${sw.field}`);
                 // A Multi Branch on a send's Envelope Status: its values are the three end states (builder harvest 2026-11-02, lab
                 // zz-wb-builder-harvest). Its picker lists only EARLIER steps' outputs; an identity step's output there is not harvested.
                 const swSend = sends.get(sw.field.split('.')[0]);
@@ -2690,7 +2703,7 @@ export function buildWorkflow(spec, o = {}) {
                     throw new Error(`${spec.id}: switch ${sw.field}: no default — the builder will not publish an empty "No Conditions Met" path; give it a step (a message, a status)`);
                 const stepId = sid(`${spec.id}:step:${i}`);
                 const where = `a branch of "${s.name ?? `Route by ${label}`}"`;
-                const cases = sw.cases.map((c, k) => ({ steps: branch(c.steps, `${i}c${k}`, where), caseValue: c.is, branchName: c.name ?? c.is, id: sid(`${spec.id}:case:${i}:${k}`) }));
+                const cases = sw.cases.map((c, k) => ({ steps: branch(c.steps, `${i}c${k}`, where), caseValue: byKey?.[c.is] ?? c.is, branchName: c.name ?? c.is, id: sid(`${spec.id}:case:${i}:${k}`) }));
                 const defaultCase = { steps: branch(sw.default ?? [], `${i}d`, where), id: sid(`${spec.id}:case:${i}:default`) };
                 // A path can stay apart (`merge: false` on its case): the drawer has a merge box per path; the builder stores only the
                 // merged paths in casesToMerge and adds no Path End (harvest 2026-11-02, lab zz-wb-builder-harvest). At least two
@@ -2701,7 +2714,7 @@ export function buildWorkflow(spec, o = {}) {
                 const casesToMerge = [...cases.filter((_, k) => sw.cases[k].merge !== false).map((c) => c.id), defaultCase.id];
                 if (casesToMerge.length < 2)
                     throw new Error(`${spec.id}: switch ${sw.field}: at least two paths must merge (the drawer asks to select at least two)`);
-                const switchValue = { source: 'step', ...left, ...(options ? { enumOptions: options } : {}), ...origin };
+                const switchValue = { source: 'step', ...left, ...(options ? { enumOptions: byKey ? options.map((o) => byKey[o] ?? o) : options } : {}), ...origin };
                 saved.set(stepId, { switchKey: `${left.propertyName ?? left.path?.[0]}_${left.stepId}`, casesToMerge });
                 steps.push({ id: stepId, name: s.name ?? `Route by ${label}`, moduleName: 'SwitchCase', configurationProgress: 'Completed', type: 'DS-SwitchCase', switchValue, cases, defaultCase, casesToMerge });
             }
