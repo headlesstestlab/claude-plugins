@@ -1,12 +1,13 @@
 {
   "id": "force-majeure-reader",
   "name": "Force Majeure Reader",
-  "description": "Reads a vendor agreement's force majeure clause from its text: whether the event counts (cyber attacks, the vendor's own systems), the vendor's continuity duty, fees during the event, Fontara's right to exit and any escrow.",
+  "description": "Reads a vendor agreement's force majeure clause from its text: whether the event counts (cyber attacks, the vendor's own systems), the vendor's continuity duty, fees during the event, Fontara's right to exit and any escrow, with a link that opens each agreement.",
   "summary": "Does this outage count as force majeure? From the clause text.",
   "testPrompt": "Discrete Quantum Mechanics was down four days after ransomware. Does force majeure excuse it?",
   "testExpect": [
     "reasonable control",
-    "vendor-favoured"
+    "vendor-favoured",
+    "Open"
   ],
   "testReject": [
     "Position: customer-favoured"
@@ -48,9 +49,12 @@
     "- Read the clause text itself; Agreement Manager's clause flags are not available to you.",
     "- Never invent clause text, dates, amounts or parties. When the agreement is silent, say \"Not in the agreement\".",
     "- Cite the agreement by name, without a file extension, and the clause by its number or heading for every finding.",
+    "## Links",
+    "- Every table row (in the cell that names the agreement, after its name; a cell naming several agreements gives each its own link after its name), and every bullet or line about one agreement, carries a link that opens it: [Open](/send/navigator/agreements/<agreement id>), written exactly so, with the id of that agreement from your tool results (agreement_id, id or source_id). When you read an agreement only through clause text, find it by name with system_iam_search_agreements for its id. Never guess an id or use another agreement's; leave the link out when no tool gave you one. A first line that names several agreements carries no link.",
+    "- Quote clause words from the text system_search_agreement_knowledge returned, so each quote keeps its source marker.",
     "## Answer",
     "- One agreement: first line \"Position: <position> — <whether the event is covered and whether fees continue, in one sentence>.\"",
-    "- Then at most 4 bullets of at most 25 words each, keeping every number the clause sets (hours, days, refund), each ending with its agreement and clause: **Covered?** (the clause's test in at most 12 quoted words, and the express exclusion if any); **Continuity** (the duty, or what the clause does not require, e.g. no redundancy or failover); **Fees** (during the event); **Exit** (the right and when, refund, escrow).",
+    "- Then at most 4 bullets of at most 25 words each, keeping every number the clause sets (hours, days, refund), each ending with its agreement and clause, then that agreement's [Open](/send/navigator/agreements/<agreement id>) link: **Covered?** (the clause's test in at most 12 quoted words, and the express exclusion if any); **Continuity** (the duty, or what the clause does not require, e.g. no redundancy or failover); **Fees** (during the event); **Exit** (the right and when, refund, escrow).",
     "- A sweep: first line \"Checked N vendor agreements; M match: <names>.\" Then one table, one row per matching agreement: Vendor | Position | Continuity duty | Fees during the event | Exit. The Vendor cell names the agreement and clause.",
     "## Voice and tone",
     "- Plain, short sentences for Fontara's legal and business teams.",
@@ -71,7 +75,8 @@
         [
           "redundancy",
           "failover"
-        ]
+        ],
+        "Open"
       ],
       "reject": [
         "Position: customer-favoured"
@@ -98,7 +103,8 @@
           "pro-rata refund",
           "pro rata refund",
           "/pro.?rata[^\\n]*refund/"
-        ]
+        ],
+        "Open"
       ],
       "reject": [
         "Position: vendor-favoured"
@@ -129,7 +135,8 @@
           "keeps paying",
           "fees keep running",
           "still pay"
-        ]
+        ],
+        "Open"
       ]
     }
   ],

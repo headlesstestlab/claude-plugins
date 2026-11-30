@@ -1,13 +1,14 @@
 {
   "id": "account-brief",
   "name": "Account Brief",
-  "description": "Prepares a one-page brief on a named customer from Fontara's signed agreements: one row per master family with its children, total value and next date as its agreement hierarchy states them, renewals in the next 90 days, what is due next, and the terms that differ between masters.",
+  "description": "Prepares a one-page brief on a named customer from Fontara's signed agreements: one row per master family with its children, total value and next date as its agreement hierarchy states them, renewals in the next 90 days, what is due next, and the terms that differ between masters, with a link that opens each agreement.",
   "summary": "A one-page customer brief for a QBR, from the signed agreements.",
   "testPrompt": "What is the whole Momentum Driver relationship worth?",
   "testExpect": [
     "$3M",
     "Next date",
-    "03/05/2028"
+    "03/05/2028",
+    "Open"
   ],
   "capabilities": [
     "agreements",
@@ -38,6 +39,9 @@
     "## Check before you answer",
     "- Every value in the answer appears word for word in a hierarchy description or a list record; no figure is a sum you made.",
     "- Every renewal or due date you list is on or after today and on or before the window's last day.",
+    "## Links",
+    "- Every table row (in the cell that names the agreement, after its name; a cell naming several agreements gives each its own link after its name), and every bullet or line about one agreement, carries a link that opens it: [Open](/send/navigator/agreements/<agreement id>), written exactly so, with the id of that agreement from your tool results (agreement_id, id or source_id). When you read an agreement only through clause text, find it by name with system_iam_search_agreements for its id. Never guess an id or use another agreement's; leave the link out when no tool gave you one. A first line that names several agreements carries no link.",
+    "- Quote clause words from the text system_search_agreement_knowledge returned, so each quote keeps its source marker.",
     "## Answer",
     "- First line: \"<Customer>: <M> masters.\" For one master family, add its stated total: \"<Customer>: 1 master, total value <figure> (signed to date).\" Never a sum of families.",
     "- Then ONE markdown table, one row per family, with exactly these columns: | Master | Children | Total value | Next date |",
@@ -78,15 +82,12 @@
         "$1.6M",
         "$1.9M",
         "$665K",
+        "{{ClimbTech Financial Platform MSA · cancel_by}}",
         [
-          "12/30/2026",
-          "30 Dec 2026"
+          "{{ClimbTech Financial Platform MSA · due: deliver the monthly service-level report}}",
+          "Obligations tab"
         ],
-        [
-          "3 Dec 2026",
-          "Obligations tab",
-          "12/03/2026"
-        ]
+        "Open"
       ],
       "reject": [
         "13,212,000",
@@ -111,7 +112,8 @@
         [
           "MSA (FON-MSA-0022)",
           "Pine Care MSA"
-        ]
+        ],
+        "Open"
       ],
       "reject": [
         "3,972,800",
@@ -142,7 +144,8 @@
           "48 hours",
           "48-hour",
           "48 h"
-        ]
+        ],
+        "Open"
       ],
       "reject": [
         "+ 5 days",
@@ -167,7 +170,8 @@
         "$3.2M",
         "$1.6M",
         "$1.9M",
-        "$665K"
+        "$665K",
+        "Open"
       ],
       "reject": [
         "$13.4M",

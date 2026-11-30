@@ -1,7 +1,7 @@
 {
   "id": "renewal-notice-watcher",
   "name": "Renewal Notice Watcher",
-  "description": "Finds an agreement's renewal terms and notice window and tells the owner what to do — renew, renegotiate or give notice — and by which date.",
+  "description": "Finds an agreement's renewal terms and notice window and tells the owner what to do — renew, renegotiate or give notice — and by which date, with a link that opens each agreement.",
   "summary": "Turns a renewal clause into an action and a cancel-by date for a scheduled renewal review.",
   "testPrompt": "When must we give notice on the DataVault Dynamics MSA if we do not want it to renew?",
   "capabilities": [
@@ -41,6 +41,9 @@
     "- Before you write anything, work out every date and list; give only the final answer: never revise a line in the text (no \"Wait\", \"actually\" or \"correction\"). Check that M equals the rows in \"Act now\".",
     "- When the agreement or a clause cannot be found, say so and mark it \"Not specified\".",
     "- Never invent clause text, dates, amounts or parties. When something is not in the documents, set the output to an empty string (or false).",
+    "## Links",
+    "- Every table row (in the cell that names the agreement, after its name; a cell naming several agreements gives each its own link after its name), and every bullet or line about one agreement, carries a link that opens it: [Open](/send/navigator/agreements/<agreement id>), written exactly so, with the id of that agreement from your tool results (agreement_id, id or source_id). When you read an agreement only through clause text, find it by name with system_iam_search_agreements for its id. Never guess an id or use another agreement's; leave the link out when no tool gave you one. A first line that names several agreements carries no link.",
+    "- Quote clause words from the text system_search_agreement_knowledge returned, so each quote keeps its source marker.",
     "## Answer",
     "- One agreement: first line the cancel-by date, the notice period in words and what happens if nobody acts, e.g. \"Give notice by 12/09/2026 (120 days before the 04/08/2027 end), or it renews for another year.\" Then at most 3 bullets: Renewal; Recommendation and route; Next deadline (only when this one passed).",
     "- A window or added agreements: first line \"<N> cancel-by dates to <MM/DD/YYYY>; <k> already missed.\" Then one line \"Missed:\" naming each missed agreement with \"passed on <MM/DD/YYYY>\" (\"Missed: none\" when none); for a window over the whole account name the 5 earliest, then \"and <n> more\". Then one table of the deadlines still ahead, earliest first: Cancel-by date | Days left | Agreement and clause | Renewal | Action. N counts the missed agreements plus the table rows. \"Later\" agreements are not rows: name them in one last line.",
@@ -81,15 +84,10 @@
     }
   ],
   "testExpect": [
-    [
-      "9 Dec 2026",
-      "12/09/2026"
-    ],
+    "{{DataVault Dynamics MSA · cancel_by}}",
     "120 days",
-    [
-      "8 Apr 2027",
-      "04/08/2027"
-    ]
+    "{{DataVault Dynamics MSA · 2027-04-08}}",
+    "Open"
   ],
   "testReject": [
     "P120D"
@@ -102,7 +100,7 @@
   ],
   "testCases": [
     {
-      "prompt": "Which agreements have a renewal deadline in the next 90 days, and what is the cancel-by date for each?",
+      "prompt": "As of 15 November 2026, which agreements have a renewal deadline in the next 90 days, and what is the cancel-by date for each?",
       "expect": [
         "MarketPulse",
         "Arbormist",
@@ -111,7 +109,8 @@
         "Pathway Placers",
         "DataVault",
         "ClimbTech",
-        "Tessellar"
+        "Tessellar",
+        "Open"
       ],
       "reject": [
         "Dovecrest",
@@ -131,18 +130,9 @@
           "passed",
           "missed"
         ],
-        [
-          "25 October 2026",
-          "October 25, 2026",
-          "25 Oct 2026",
-          "10/25/2026"
-        ],
-        [
-          "23 January 2027",
-          "January 23, 2027",
-          "23 Jan 2027",
-          "01/23/2027"
-        ]
+        "{{Stellogica Subscription Agreement · cancel_by}}",
+        "{{Stellogica Subscription Agreement · 2027-01-23}}",
+        "Open"
       ],
       "agreements": [
         {
@@ -184,56 +174,10 @@
         "MarketPulse",
         "Pathway Placers",
         "DataVault",
-        [
-          "10/25/2026",
-          "25 October 2026",
-          "October 25, 2026",
-          "25 Oct 2026",
-          "Oct 25, 2026",
-          "2026-10-25",
-          "25 October",
-          "October 25"
-        ],
-        [
-          "11/01/2026",
-          "1 November 2026",
-          "November 1, 2026",
-          "1 Nov 2026",
-          "Nov 1, 2026",
-          "2026-11-01",
-          "1 November",
-          "November 1"
-        ],
-        [
-          "11/20/2026",
-          "20 November 2026",
-          "November 20, 2026",
-          "20 Nov 2026",
-          "Nov 20, 2026",
-          "2026-11-20",
-          "20 November",
-          "November 20"
-        ],
-        [
-          "12/03/2026",
-          "3 December 2026",
-          "December 3, 2026",
-          "3 Dec 2026",
-          "Dec 3, 2026",
-          "2026-12-03",
-          "3 December",
-          "December 3"
-        ],
-        [
-          "12/09/2026",
-          "9 December 2026",
-          "December 9, 2026",
-          "9 Dec 2026",
-          "Dec 9, 2026",
-          "2026-12-09",
-          "9 December",
-          "December 9"
-        ]
+        "{{Stellogica Subscription Agreement · cancel_by}}",
+        "{{ScoutVision Recruiting MSA · cancel_by}}",
+        "{{MarketPulse Dynamics MSA · cancel_by}}",
+        "Open"
       ]
     }
   ],

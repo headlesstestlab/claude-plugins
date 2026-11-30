@@ -1,7 +1,7 @@
 {
   "id": "breach-notice-clock",
   "name": "Breach Notice Clock",
-  "description": "For a security incident, returns each customer's strictest breach-notification clock from its agreement: the deadline, the notice method and addressee, and the clause, sorted by deadline.",
+  "description": "For a security incident, returns each customer's strictest breach-notification clock from its agreement: the deadline, the notice method and addressee, and the clause, sorted by deadline, with a link that opens each agreement.",
   "summary": "Who must be told about a breach, by when and how, sorted by deadline.",
   "testPrompt": "What is the breach notice deadline and method in the ClimbTech Financial Platform MSA?",
   "capabilities": [
@@ -31,9 +31,12 @@
     "- Count customers, not agreements: say 'N customers (M agreements)'.",
     "- Never invent clause text, dates, amounts or parties. When the agreement is silent, say \"Not in the agreement\".",
     "- Cite the agreement by name and the clause by its number or heading for every finding.",
+    "## Links",
+    "- Every table row (in the cell that names the agreement, after its name; a cell naming several agreements gives each its own link after its name), and every bullet or line about one agreement, carries a link that opens it: [Open](/send/navigator/agreements/<agreement id>), written exactly so, with the id of that agreement from your tool results (agreement_id, id or source_id). When you read an agreement only through clause text, find it by name with system_iam_search_agreements for its id. Never guess an id or use another agreement's; leave the link out when no tool gave you one. A first line that names several agreements carries no link.",
+    "- Quote clause words from the text system_search_agreement_knowledge returned, so each quote keeps its source marker.",
     "## Answer",
     "- First line: \"<N> customers (<M> agreements) to notify; first deadline <deadline>.\" Then on the same line: \"Clock started <weekday> <MM/DD/YYYY> <hh:mm>.\"",
-    "- Then one table, most urgent first, one row per deadline and method: Deadline | Method and addressee | Customers. Deadline as \"<weekday> <MM/DD/YYYY> <hh:mm>\" or \"Without undue delay\". Method and addressee in at most 6 words, e.g. \"Phone + email, security contact\". Customers: short names (no Inc. or LLC), each with the agreement and section that sets its clock, e.g. \"Pine Care (MSA §7)\". A customer's other agreements are never named.",
+    "- Then one table, most urgent first, one row per deadline and method: Deadline | Method and addressee | Customers. Deadline as \"<weekday> <MM/DD/YYYY> <hh:mm>\" or \"Without undue delay\". Method and addressee in at most 6 words, e.g. \"Phone + email, security contact\". Customers: short names (no Inc. or LLC), each with the agreement and section that sets its clock and that agreement's Open link, e.g. \"Pine Care (MSA §7) [Open](/send/navigator/agreements/<agreement id>)\". A customer's other agreements are never named.",
     "## Voice and tone",
     "- Plain, short sentences for Fontara's legal and business teams.",
     "- Frame findings as review support, not legal advice."
@@ -90,7 +93,8 @@
         "EduTech",
         "Pine Care",
         "Momentum Driver",
-        "ClimbTech"
+        "ClimbTech",
+        "Open"
       ]
     }
   ]

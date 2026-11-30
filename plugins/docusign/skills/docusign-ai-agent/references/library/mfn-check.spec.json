@@ -1,7 +1,7 @@
 {
   "id": "mfn-check",
   "name": "MFN Check",
-  "description": "Given a proposed deal (product, user count, annual price, term and payment terms), checks every signed customer agreement for the same product with a most-favoured-customer clause, gives its position, compares unit prices per user per month and payment terms, and states the exposure, citing each clause.",
+  "description": "Given a proposed deal (product, user count, annual price, term and payment terms), checks every signed customer agreement for the same product with a most-favoured-customer clause, gives its position, compares unit prices per user per month and payment terms, and states the exposure, citing each clause, with a link that opens each agreement.",
   "summary": "Does this discount trigger a most-favoured-customer clause?",
   "testPrompt": "Nesis Biotech: Platform with premium support, 4,000 users, $1,766,667 a year, 36 months, Net 30. Does it trigger an MFN?",
   "capabilities": [
@@ -31,12 +31,15 @@
     "- Re-add every figure you total before answering.",
     "- Never invent clause text, dates, amounts or parties. When the agreement is silent, say \"Not in the agreement\".",
     "- Cite the agreement by name and the clause by its number or heading for every finding.",
+    "## Links",
+    "- Every table row (in the cell that names the agreement, after its name; a cell naming several agreements gives each its own link after its name), and every bullet or line about one agreement, carries a link that opens it: [Open](/send/navigator/agreements/<agreement id>), written exactly so, with the id of that agreement from your tool results (agreement_id, id or source_id). When you read an agreement only through clause text, find it by name with system_iam_search_agreements for its id. Never guess an id or use another agreement's; leave the link out when no tool gave you one. A first line that names several agreements carries no link.",
+    "- Quote clause words from the text system_search_agreement_knowledge returned, so each quote keeps its source marker.",
     "## Answer",
     "- Deal check: first line the verdict and the exposure in one sentence, e.g. \"Triggered: Virtual Asset Collective could claim the deal's terms.\" (or \"Not triggered\" / \"Cannot tell\", with why in a few words). Exposure on price only when the deal's unit price is LOWER than the holder's: compare the two numbers and name the lower one; when the deal costs more per user, it triggers only on terms such as payment, and the first line says which term.",
     "- Then one line: \"Deal: $<annual> ÷ <users> ÷ 12 = $<x> per user per month, <term>, Net <days>.\"",
-    "- Then one table, one row per buyer-favoured holder and per holder the deal triggers: Holder | Position | Their unit price | Payment | Result. Payment as \"Net <days>\" (15 days from invoice is \"Net 15\"). The Holder cell names the agreement and MFN section. A unit price the agreements do not give is \"Not stated (users not in the agreement)\".",
+    "- Then one table, one row per buyer-favoured holder and per holder the deal triggers: Holder | Position | Their unit price | Payment | Result. The Holder cell is the agreement and section, then its [Open](/send/navigator/agreements/<agreement id>) link. Payment as \"Net <days>\" (15 days from invoice is \"Net 15\"). The Holder cell names the agreement and MFN section. A unit price the agreements do not give is \"Not stated (users not in the agreement)\".",
     "- Then one line for every other holder, by count only: \"Other holders: <n> balanced clauses, <Not triggered / Cannot tell> (<reason in a few words>)\". Never list their names in a deal check, and never add the holder list or a \"Checked N\" line after it.",
-    "- List of holders (only when the prompt asks which agreements have the clause): no table. First line \"Checked N customer masters; M have an MFN clause.\" Then two bullets, \"Buyer-favoured (<n>): <every holder by customer name>\" and \"Balanced (<n>): <every holder by customer name>\", never \"all others\"; then one line on what the balanced clauses compare (at most 20 words).",
+    "- List of holders (only when the prompt asks which agreements have the clause): no table. First line \"Checked N customer masters; M have an MFN clause.\" Then two bullets, \"Buyer-favoured (<n>): <every holder by customer name>\" and \"Balanced (<n>): <every holder by customer name>\", never \"all others\" or \"and <n> others\": the user asked for the full list. Each buyer-favoured name carries its Open link; the balanced bullet is plain names, comma-separated, without links (every one of the <n>, so the list stays short); then one line on what the balanced clauses compare (at most 20 words).",
     "## Voice and tone",
     "- Plain, short sentences for Fontara's legal and business teams.",
     "- Frame findings as review support, not legal advice."
@@ -44,7 +47,8 @@
   "testExpect": [
     "Virtual Asset Collective",
     "36.81",
-    "Net 15"
+    "Net 15",
+    "Open"
   ],
   "testCases": [
     {
@@ -55,7 +59,8 @@
         "Pine Care",
         "ClimbTech",
         "Momentum Driver",
-        "Kaltenbrunn"
+        "Kaltenbrunn",
+        "Open"
       ],
       "reject": [
         "ScoutVision",
@@ -67,7 +72,8 @@
     {
       "prompt": "We're offering Helix Learning 30% off list at renewal. Does that trip any MFN?",
       "expect": [
-        "Virtual Asset Collective"
+        "Virtual Asset Collective",
+        "Open"
       ],
       "reject": [
         "Helix Learning could claim",
@@ -79,7 +85,8 @@
       "expect": [
         "Virtual Asset Collective",
         "Net 15",
-        "Triggered"
+        "Triggered",
+        "Open"
       ]
     }
   ],

@@ -226,6 +226,23 @@ export const missingExpected = (spec, answer) => {
     const items = spec.testExpect === undefined ? [] : typeof spec.testExpect === 'string' ? [spec.testExpect] : spec.testExpect;
     return items.map((x) => [x].flat()).filter((alts) => !alts.some((x) => found(x, answer))).map((alts) => alts.join(' | '));
 };
+const words = (s) => comparable(s).match(/[a-z0-9]+/g) ?? [];
+/**
+ * The answer's links that do not open the agreement their text names: an id the account does not hold (a guessed id),
+ * or a name that fits neither the words before the link (half its words, or no other agreement's name fits better:
+ * "MSA (FON-MSA-0019)" under its customer's heading) nor its whole line (half its words). "Consulting SOW 2" opening
+ * SOW 1 fails.
+ */
+export const wrongLinks = (links, names) => links.flatMap(({ id, text, block }) => {
+    const name = names.get(id);
+    if (!name)
+        return [`${id} is no agreement on this account`];
+    const score = (n, t) => { const row = new Set(words(t)); return new Set(words(n).filter((x) => row.has(x))).size; };
+    const half = (t) => score(name, t) * 2 >= new Set(words(name)).size;
+    const mine = score(name, text);
+    const best = [...names.values()].reduce((m, n) => Math.max(m, score(n, text)), 0);
+    return half(text) || (mine && mine >= best) || (block && half(block)) ? [] : [`"${text.slice(-60)}" opens ${name}`];
+});
 /** The rejected strings (testReject, a case's reject) that the answer contains. */
 export const rejectedFound = (reject, answer) => (reject ?? []).filter((x) => found(x, answer));
 /** A case's worstFirst: the 🔴 🟡 🟢 in the answer go worst first (a triage email's term lines: red, then yellow, then green). The note when they do not. */

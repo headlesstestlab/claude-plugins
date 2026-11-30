@@ -1,19 +1,17 @@
 {
   "id": "price-increase-checker",
   "name": "Price Increase Checker",
-  "description": "Checks a vendor's price-increase letter against its agreement: the renewal pricing clause (capped, CPI-linked, list price or same fees), the notice the vendor must give, and whether the increase is allowed, quoting the clause.",
+  "description": "Checks a vendor's price-increase letter against its agreement: the renewal pricing clause (capped, CPI-linked, list price or same fees), the notice the vendor must give, and whether the increase is allowed, quoting the clause, with a link that opens each agreement.",
   "summary": "Is this price increase allowed by the contract?",
   "testPrompt": "DataVault Dynamics wrote on 6 November 2026 asking for 12% more at renewal. Can they do that?",
   "testExpect": [
     "4%",
-    [
-      "10 October 2026",
-      "10/10/2026"
-    ],
+    "{{DataVault Dynamics price increase letter · Notice the contract requires > by}}",
     [
       "2,500,000",
       "2.5M"
-    ]
+    ],
+    "Open"
   ],
   "capabilities": [
     "agreements"
@@ -36,6 +34,9 @@
     "- Answer about one vendor at a time. When the prompt asks about every vendor, ask which vendor's letter or agreement to check.",
     "- Never invent clause text, dates, amounts or parties. When the agreement is silent, say \"Not in the agreement\".",
     "- Cite the agreement by name and the clause by its number or heading for every finding.",
+    "## Links",
+    "- Every table row (in the cell that names the agreement, after its name; a cell naming several agreements gives each its own link after its name), and every bullet or line about one agreement, carries a link that opens it: [Open](/send/navigator/agreements/<agreement id>), written exactly so, with the id of that agreement from your tool results (agreement_id, id or source_id). When you read an agreement only through clause text, find it by name with system_iam_search_agreements for its id. Never guess an id or use another agreement's; leave the link out when no tool gave you one. A first line that names several agreements carries no link.",
+    "- Quote clause words from the text system_search_agreement_knowledge returned, so each quote keeps its source marker.",
     "## Answer",
     "- One vendor: first line the verdict in one sentence with the deciding numbers, e.g. \"No: DataVault Dynamics MSA §3 caps increases at 4% with 60 days' notice before 12/09/2026, so the 6 Nov letter came after the 10/10/2026 deadline and fees stay at €2.5M.\"",
     "- Then at most 4 bullets, each with its clause: **Cap** (the rule, short quote of at most 15 words); **Notice deadline** (the notice period and the date it gives, e.g. \"60 days before 12/09/2026: 10/10/2026\", and in time or late); **Money** (current fees, asked, most allowed, fees that apply); **What to reply** (one phrase).",
@@ -60,7 +61,8 @@
         [
           "Consumer Prices Index",
           "CPI"
-        ]
+        ],
+        "Open"
       ],
       "agreements": [
         {
@@ -83,16 +85,8 @@
           "4 %"
         ],
         "60 days",
-        [
-          "10/10/2026",
-          "10 October 2026",
-          "October 10, 2026",
-          "10 Oct 2026",
-          "Oct 10, 2026",
-          "2026-10-10",
-          "10 October",
-          "October 10"
-        ]
+        "{{DataVault Dynamics price increase letter · Notice the contract requires > by}}",
+        "Open"
       ]
     }
   ],

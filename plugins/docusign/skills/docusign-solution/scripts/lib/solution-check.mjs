@@ -6,7 +6,7 @@
  * names a capability that is really missing. The gallery's eval (scripts/eval-corpus.ts) and the
  * docusign-solution skill both run it; neither imports anything.
  */
-import { compileSolution, libraryRequestTypes } from './solution-spec.mjs';
+import { compileSolution, libraryCompany, libraryRequestTypes } from './solution-spec.mjs';
 import { dropdownLists } from './request-type-spec.mjs';
 import { helpChecks, hiddenEsignFills, parityErrors, requiredFieldErrors, undeclaredFormReferences, workflowSize } from './workflow-checks.mjs';
 import { readZip } from './zip.mjs';
@@ -75,6 +75,8 @@ export function checkSolution(s, o) {
                 r.errors.push(`document-templates/${u.id}: ${e}`);
     for (const e of dropdownClashes(r.bundle.specs.filter((u) => u.dir === SPEC_DIRS['request-type']).map((u) => u.spec), libraryRequestTypes()))
         r.errors.push(e);
+    for (const e of companyOnForms(s, r.bundle.specs.filter((u) => u.dir === SPEC_DIRS['request-type']).map((u) => u.spec), libraryCompany().name))
+        r.errors.push(e);
     for (const w of r.bundle.solution.warnings ?? [])
         r.warnings.push(w);
     if (r.bundle.solution.customFields.length)
@@ -97,6 +99,36 @@ export function dropdownClashes(specs, library) {
                 continue;
             out.push(`request-types/${s.id}: ${name} is a library field (request type ${l.by}) with the options ${JSON.stringify(l.options)}; an account that has it refuses another list (the import fails). Keep that list exactly, or bind your own field name for your own list (for example "custom": "<Company>${name.replace(/^C_/, '').replace('Fontara', '')}")`);
         }
+    return out;
+}
+/**
+ * A story adapted for another company (`basedOnStory`) must not show the library's company to that company's requesters.
+ * A library Dropdown field keeps its option list on every account that has it, labels included, so its options cannot be
+ * renamed for the customer (NA SC Cascadia bundle 11-30: "Buying: Fontara is the customer", "Fontara, Inc.").
+ */
+export function companyOnForms(s, specs, company) {
+    const named = new RegExp(`\\b${company}\\b`, 'i');
+    if (!s.basedOnStory || named.test(`${s.name} ${s.description ?? ''}`))
+        return [];
+    const out = [];
+    for (const spec of specs) {
+        const walk = (fs) => {
+            for (const f of fs) {
+                const options = (f.options ?? []).map((o) => (typeof o === 'string' ? o : o.label));
+                const option = options.find((t) => named.test(t));
+                const text = [f.label, f.description, f.text].find((t) => typeof t === 'string' && named.test(t));
+                const field = f.bind && 'custom' in f.bind ? `C_${f.bind.custom}` : 'the form';
+                if (option)
+                    out.push(`request-types/${spec.id}: question "${f.key}" offers ${JSON.stringify(option)}: the library company "${company}" on a form for another company. ${field}'s options are the account's, and cannot be renamed: leave the question out (unless a workflow in the bundle reads it), or bind a field of your own named for the customer with its own options (a new permanent custom field: tell the user)`);
+                else if (text)
+                    out.push(`request-types/${spec.id}: question "${f.key}" shows ${JSON.stringify(text)}: the library company "${company}" on a form for another company. Say the customer instead`);
+                if (f.fields)
+                    walk(f.fields);
+            }
+        };
+        for (const p of spec.pages)
+            walk(p.fields);
+    }
     return out;
 }
 const STOP = new Set(['the', 'and', 'for', 'with', 'from', 'into', 'onto', 'back', 'that', 'this', 'when', 'each', 'their', 'them', 'they', 'without', 'after', 'before', 'there', 'then', 'have', 'been', 'will', 'your', 'ours', 'what', 'which']);
