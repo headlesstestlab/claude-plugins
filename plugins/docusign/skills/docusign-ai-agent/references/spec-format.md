@@ -170,7 +170,8 @@ N. <what to do when the thing is not found or a value is missing>
 **An output that counts or sums up other outputs** (a flag count, an overall verdict, a colour): tell the agent to
 write the itemised results FIRST and derive the summary from them, in those words: "Write findings first. Then set
 flagged_count by counting the FLAG and MISSING results you wrote in findings." A count set before the items, or from
-memory, drifts: a CTA reviewer wrote 4 FLAG lines and reported "5 of 5" (Test 8, 2026-11-30). third-party-paper-triage
+memory, drifts: a CTA reviewer wrote 4 FLAG lines and reported "5 of 5" (Test 8, 2026-11-30), twice. List the
+itemised output before the count in `outputs` too, and say in the count's description where it is counted. third-party-paper-triage
 does the same for its verdict ("colour every term FIRST, then write the verdict line from them").
 
 Write it as an array, one item per line. The compiler puts blank lines between items but keeps list
