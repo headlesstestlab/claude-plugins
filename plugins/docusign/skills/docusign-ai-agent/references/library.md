@@ -10,6 +10,7 @@ The agents of Demo Hydrator's library, by the name the app shows. A prompt that 
 | Address Splitter | `references/examples/address-splitter.spec.json` | No tools: turns one typed address into the four parts document templates take. |
 | Approval Brief | `references/library/approval-brief.spec.json` | Gives an approval step something to read: a recommendation and the reasons. |
 | Breach Notice Clock | `references/library/breach-notice-clock.spec.json` | Who must be told about a breach, by when and how, sorted by deadline. |
+| Compliance Notes Agent | `references/library/compliance-notes-agent.spec.json` | Run it in Chat with request on the Agreement Desk request that holds the signed supplier agreement: its Send Message posts on that request. |
 | Contract Intake Questioner | `references/library/contract-intake-questioner.spec.json` | Ask the User: a chat-only agent (Ask the User is refused in a workflow step) that asks one question at a time. |
 | Contract System Verification | `references/library/contract-system-verification.spec.json` | The contract against the billing system: what drifted, and why. (its knowledge files are not here: add your own beside the copy, or drop `knowledge`) |
 | Counterparty Brief Fontara copy | `references/library/counterparty-brief-fontara.spec.json` | A customized copy of a Featured (ready-to-deploy) agent: Duplicate, then Fontara's own instructions. |
