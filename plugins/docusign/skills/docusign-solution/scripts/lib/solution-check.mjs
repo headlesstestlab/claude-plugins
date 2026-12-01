@@ -7,7 +7,7 @@
  * docusign-solution skill both run it; neither imports anything.
  */
 import { compileSolution, libraryCompany, libraryNames, libraryRequestTypes } from './solution-spec.mjs';
-import { dropdownLists, PROVISIONS } from './request-type-spec.mjs';
+import { buildRequestType, dropdownLists, PROVISIONS } from './request-type-spec.mjs';
 import { CURRENCY_CODES } from './webform-spec.mjs';
 import { resolve } from './document-template-spec.mjs';
 import { helpChecks, hiddenEsignFills, parityErrors, requiredFieldErrors, undeclaredFormReferences, workflowSize } from './workflow-checks.mjs';
@@ -81,11 +81,15 @@ export function checkSolution(s, o) {
                 r.errors.push(`document-templates/${u.id}: ${e}`);
     for (const e of dropdownClashes(r.bundle.specs.filter((u) => u.dir === SPEC_DIRS['request-type']).map((u) => u.spec), libraryRequestTypes()))
         r.errors.push(e);
+    for (const e of customFieldLabelClashes(r.bundle.specs.filter((u) => u.dir === SPEC_DIRS['request-type']).map((u) => u.spec), libraryRequestTypes()))
+        r.errors.push(e);
     for (const e of companyOnForms(s, r.bundle.specs.filter((u) => u.dir === SPEC_DIRS['request-type']).map((u) => u.spec), libraryCompany().name))
         r.errors.push(e);
     for (const e of libraryNameClashes(s, r.bundle.solution, libraryNames()))
         r.errors.push(e);
     for (const w of r.bundle.solution.warnings ?? [])
+        r.warnings.push(w);
+    for (const w of tailoredNewFields(s, r.bundle.solution.customFields, libraryRequestTypes()))
         r.warnings.push(w);
     if (r.bundle.solution.customFields.length)
         r.warnings.push(`the imports create or update ${r.bundle.solution.customFields.length} account custom field(s), permanently: ${r.bundle.solution.customFields.join(', ')}`);
@@ -202,6 +206,40 @@ export function dropdownClashes(specs, library) {
             out.push(`request-types/${s.id}: ${name} is a library field (request type ${l.by}) with the options ${JSON.stringify(l.options)}; an account that has it refuses another list (the import fails). Keep that list exactly, or bind your own field name for your own list (for example "custom": "<Company>${name.replace(/^C_/, '').replace('Fontara', '')}")`);
         }
     return out;
+}
+/**
+ * A library custom field's label and type are the account's once it has the field (every account where the story is set
+ * up): the import UPSERTs them, so a bundle that binds C_DeskCountry without the library's label renames "Country of
+ * Counterparty" to "Desk Country" in every form on that account (story-sweep 12-01: 9 of 25 tailored bundles relabelled
+ * up to 17 library fields, most by leaving out `label`).
+ */
+export function customFieldLabelClashes(specs, library) {
+    const lib = new Map();
+    for (const s of library)
+        for (const f of buildRequestType(s).customFields)
+            if (!lib.has(f.name))
+                lib.set(f.name, { label: f.label, type: f.type, by: s.id });
+    const out = [];
+    for (const s of specs)
+        for (const f of buildRequestType(s).customFields) {
+            const l = lib.get(f.name);
+            if (!l || (l.label === f.label && l.type === f.type))
+                continue;
+            out.push(`request-types/${s.id}: ${f.name} is a library field (request type ${l.by}) named "${l.label}" (${l.type}) in the account; this bundle names it "${f.label}" (${f.type}), and the import renames it so in every form on an account that has it. Bind it with "label": "${l.label}"${l.type === f.type ? '' : ` and "type": "${l.type}"`} (the question's own label can say anything), or bind a field name of your own`);
+        }
+    return out;
+}
+/**
+ * A story adapted for a customer (`basedOnStory`) that adds custom fields of its own (not the library's): each one stays on
+ * every account that loads the bundle (story-sweep 12-01: 10 of 25 tailored bundles added C_RpsDataClass, C_TvbAiUse…).
+ * A warning, not a refusal: the user may have asked for a new field.
+ */
+export function tailoredNewFields(s, fields, library) {
+    if (!s.basedOnStory)
+        return [];
+    const lib = new Set(library.flatMap((x) => buildRequestType(x).customFields.map((f) => f.name)));
+    const own = fields.filter((f) => !lib.has(f));
+    return own.length ? [`the bundle adapts the story "${s.basedOnStory}" but adds ${own.length} custom field(s) of its own: ${own.join(', ')}. Each is added for good to every account that loads it: reuse the story's fields unless the user asked for new ones, and tell the user`] : [];
 }
 /**
  * A story adapted for another company (`basedOnStory`) must not show the library's company to that company's requesters.

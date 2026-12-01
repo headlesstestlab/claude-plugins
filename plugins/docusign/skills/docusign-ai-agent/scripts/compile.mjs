@@ -12,7 +12,14 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { CAPABILITIES, KNOWLEDGE_FORMATS, compileAgent, instructionsOf, validateAgent } from './lib/agent-spec.mjs';
+import { CAPABILITIES, KNOWLEDGE_FORMATS, compileAgent, instructionsOf, libraryAgentNameClash, validateAgent } from './lib/agent-spec.mjs';
+
+/** The library agents' names: the specs in references/library/ and references/examples/. */
+const here = path.dirname(new URL(import.meta.url).pathname);
+const libraryNames = ['library', 'examples'].flatMap((d) => {
+  const dir = path.join(here, '..', 'references', d);
+  return fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.spec.json')).map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')).name) : [];
+});
 
 const args = process.argv.slice(2);
 const i = args.indexOf('--out');
@@ -29,6 +36,7 @@ catch (e) { fail([`cannot read ${file} as JSON: ${e.message}`]); }
 const errors = [];
 if (spec.extraTools?.length) errors.push(`"extraTools" (${spec.extraTools.join(', ')}) can't be added in the Agent Studio editor, which offers whole capabilities only. Remove them, or pick the capability that covers the need`);
 errors.push(...validateAgent({ ...spec, extraTools: undefined }));
+errors.push(...libraryAgentNameClash(spec, libraryNames));
 // Knowledge files are the user's own, beside the spec; the editor uploads them (PDF, TXT, DOC, DOCX, CSV).
 const dir = path.dirname(path.resolve(file));
 for (const k of spec.knowledge ?? []) if (!fs.existsSync(path.resolve(dir, k.file))) errors.push(`knowledge file "${k.file}" not found next to the spec (${path.resolve(dir, k.file)})`);

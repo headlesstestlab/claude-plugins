@@ -2,7 +2,7 @@
 name: docusign-ai-agent
 description: Designs a Docusign AI agent (Agent Studio, Automations ▸ Agents) and produces a validated build sheet for Agent Studio's editor - capabilities, instructions, chat starter prompts, workflow outputs and knowledge files - with optional entry in the user's signed-in browser. Use it when someone wants just the agent - a chat assistant that answers from signed agreements, or the agent of an Execute AI Agent step (triage, NDA check, obligation extraction, summaries, risk scoring) - even if they only describe what it should do. Not when the agent is one step of a process that also needs a workflow, request type or documents built - use docusign-solution.
 metadata:
-  version: "v2026.11.30"
+  version: "v2026.11.30.2"
 ---
 
 # Docusign AI agent builder
@@ -62,7 +62,9 @@ The examples belong to a fictional company, "Fontara", so write for the user's o
 
 **A prompt that names an agent** ("adapt the agent "Account Brief" from the Docusign demo story …", as
 Demo Hydrator's Customize with Claude writes it) means an agent of that app's library: find it by name
-in `references/library.md` and start from its spec, under a new `id`.
+in `references/library.md` and start from its spec, under a new `id`, with `"basedOnStory"`: the `id` in the
+story files' `story.json`, and a name for the customer ("Northwind Account Brief"): an account where the story is set up
+has the library's agent already, and the compile refuses its name on a spec based on a story.
 
 Conventions:
 - **Name:** letters, numbers and spaces only, 50 characters at most; no `·`, `-` or `&`.

@@ -319,7 +319,7 @@ export const answerStandard = (kind) => [
 ];
 /** Every key a spec may hold, and its JSON type. A key not listed is a typo or an unsupported feature: refused, never dropped. */
 const SPEC_KEYS = {
-    id: 'string', name: 'string', description: 'string', summary: 'string', standing: 'boolean', testPrompt: 'string',
+    id: 'string', basedOnStory: 'string', name: 'string', description: 'string', summary: 'string', standing: 'boolean', testPrompt: 'string',
     instructions: 'text', capabilities: 'array', extraTools: 'array', acts: 'boolean', starterPrompts: 'array', outputs: 'array', icon: 'string',
     knowledge: 'array', testExpect: 'expected', testReject: 'array', testAgreements: 'array', testCases: 'array', inWorkflow: 'boolean', copiedFrom: 'string', answerMaxWords: 'number', answer: 'string',
 };
@@ -491,6 +491,19 @@ export function validateAgent(spec) {
  * compiles without it first (the revision that creates the agent, as the editor saves one before
  * uploading) and with it after.
  */
+/**
+ * An agent adapted from a demo story (`basedOnStory`) under a library agent's name (story-sweep 12-01: 7 of 15 agents
+ * Customize with Claude adapted kept "Account Brief", "Pilot End Check"…): on an account where the story is set up the
+ * library's agent is there already, so the customer's is named for the customer. `library`: the library agents' names.
+ */
+export function libraryAgentNameClash(spec, library) {
+    if (!spec.basedOnStory)
+        return [];
+    const names = new Set([...library].map((n) => n.trim().toLowerCase()));
+    if (!names.has(String(spec.name).trim().toLowerCase()))
+        return [];
+    return [`${spec.id}: "${spec.name}" is a library agent's name, and on an account where the story "${spec.basedOnStory}" is set up that agent is there already. Name it for the customer (for example "<Customer> ${spec.name}")`];
+}
 export function compileAgent(spec, o = {}) {
     const name = `${o.namePrefix ?? ''}${spec.name}`;
     // The shape first: a missing name must not read as the prefix plus "undefined".

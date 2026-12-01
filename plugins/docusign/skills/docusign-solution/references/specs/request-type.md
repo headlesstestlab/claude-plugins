@@ -150,7 +150,7 @@ The paths are written at `@1.5.0`. The account's older forms bind `@1.1.0`/`@1.3
 `{ "custom": "<Name>", "type"?, "label"?, "accountWideOptions"? }` stores into the account's custom field `C_<Name>`. Custom fields are **account-wide and hard to undo**: import creates or UPSERTs them, deleting the type leaves them, and no API removes them (an admin can delete one by hand in Agreement Manager ▸ Manage ▸ Fields (row ⋮ ▸ Delete; verified on Demo 2026-11-05), the public API cannot (DELETE custom-provisions answers 400), and values already extracted stay on agreements). So:
 
 - **Name**: letters, digits and `_`, written WITHOUT `C_`.
-- **Label**: the field's name in the account, not the question. It defaults to the name split at capitals (`RequestDescription` → "Request Description"). A different label for an existing field **renames it in every form** in the account. The library's set is pinned by name, label and type in `test/request-type-spec.test.ts`. Reuse a pinned field rather than adding one.
+- **Label**: the field's name in the account, not the question. It defaults to the name split at capitals (`RequestDescription` → "Request Description"). A different label for an existing field **renames it in every form** in the account. The library's set is pinned by name, label and type in `test/request-type-spec.test.ts`. Reuse a pinned field rather than adding one, with its label: a bundle's check refuses a library field bound with another label or type (the default split name included: `DeskCountry` is "Country of Counterparty", not "Desk Country").
 - **Type**: `Text`, `Number`, `Date`, `Dropdown` or `Currency`.
 
 | Field `type` | Allowed custom `type` | If omitted |
