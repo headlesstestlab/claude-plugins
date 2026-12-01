@@ -39,6 +39,30 @@ export function libraryRequestTypes() {
     const dir = path.join(ASSETS, 'request-types', 'specs');
     return fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort().map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')));
 }
+/**
+ * Every name the library's specs give an item (assets/<kind>/specs/*.json `name`), lower-cased; read once. The skills
+ * ship only some specs, so their build writes the whole list to assets/library-names.json (scripts/build-docusign-skills.ts).
+ */
+let names;
+export function libraryNames() {
+    if (names)
+        return names;
+    const list = path.join(ASSETS, 'library-names.json');
+    names = new Set(fs.existsSync(list) ? JSON.parse(fs.readFileSync(list, 'utf8')) : []);
+    for (const dir of fs.readdirSync(ASSETS)) {
+        const specs = path.join(ASSETS, dir, 'specs');
+        if (!fs.existsSync(specs))
+            continue;
+        for (const f of fs.readdirSync(specs)) {
+            if (!f.endsWith('.json'))
+                continue;
+            const name = JSON.parse(fs.readFileSync(path.join(specs, f), 'utf8')).name;
+            if (typeof name === 'string')
+                names.add(name.trim().toLowerCase());
+        }
+    }
+    return names;
+}
 /** The library's demo company (assets/company.json): its name and legal entities. */
 export function libraryCompany() {
     return JSON.parse(fs.readFileSync(path.join(ASSETS, 'company.json'), 'utf8'));

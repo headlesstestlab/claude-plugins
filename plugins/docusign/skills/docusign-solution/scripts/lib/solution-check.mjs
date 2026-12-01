@@ -6,7 +6,7 @@
  * names a capability that is really missing. The gallery's eval (scripts/eval-corpus.ts) and the
  * docusign-solution skill both run it; neither imports anything.
  */
-import { compileSolution, libraryCompany, libraryRequestTypes } from './solution-spec.mjs';
+import { compileSolution, libraryCompany, libraryNames, libraryRequestTypes } from './solution-spec.mjs';
 import { dropdownLists, PROVISIONS } from './request-type-spec.mjs';
 import { CURRENCY_CODES } from './webform-spec.mjs';
 import { resolve } from './document-template-spec.mjs';
@@ -82,6 +82,8 @@ export function checkSolution(s, o) {
     for (const e of dropdownClashes(r.bundle.specs.filter((u) => u.dir === SPEC_DIRS['request-type']).map((u) => u.spec), libraryRequestTypes()))
         r.errors.push(e);
     for (const e of companyOnForms(s, r.bundle.specs.filter((u) => u.dir === SPEC_DIRS['request-type']).map((u) => u.spec), libraryCompany().name))
+        r.errors.push(e);
+    for (const e of libraryNameClashes(s, r.bundle.solution, libraryNames()))
         r.errors.push(e);
     for (const w of r.bundle.solution.warnings ?? [])
         r.warnings.push(w);
@@ -230,6 +232,22 @@ export function companyOnForms(s, specs, company) {
             walk(p.fields);
     }
     return out;
+}
+/**
+ * A story adapted for another company (`basedOnStory`) goes onto accounts where the story is already set up: an item it
+ * creates under one of the library's names arrives as "<name> (2)" there, and Share then refuses that name (NA SC
+ * recording 12-01: Cascadia's "Third Party Paper Triage", "Inbound Agreement Reviewer and Triage"). Each item it creates
+ * is named for the customer instead.
+ */
+export function libraryNameClashes(s, solution, library) {
+    if (!s.basedOnStory)
+        return [];
+    const created = [
+        ...(solution.order ?? []).map((o) => ({ kind: o.kind, name: o.name })),
+        ...(solution.workflows ?? []).flatMap((w) => Object.entries((w.carries ?? {})).flatMap(([kind, names]) => names.map((name) => ({ kind: `${kind.replace(/s$/, '')} (in the workflow "${w.name}")`, name })))),
+    ];
+    const out = created.filter((c) => library.has(c.name.trim().toLowerCase())).map((c) => `${c.kind} "${c.name}": a library item of the story has this name, so on an account where the story is set up it arrives as "${c.name} (2)". Name it for the customer (for example "<Customer> ${c.name}") and compile again`);
+    return [...new Set(out)];
 }
 const STOP = new Set(['the', 'and', 'for', 'with', 'from', 'into', 'onto', 'back', 'that', 'this', 'when', 'each', 'their', 'them', 'they', 'without', 'after', 'before', 'there', 'then', 'have', 'been', 'will', 'your', 'ours', 'what', 'which']);
 const words = (t) => new Set(t.toLowerCase().replace(/\{\{[^}]*\}\}/g, ' ').split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !STOP.has(w)).map((w) => w.replace(/(?:ing|ed|s)$/, '')));
