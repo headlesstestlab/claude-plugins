@@ -2,7 +2,7 @@
 /**
  * Compile a Docusign SOLUTION manifest into its bundle, with every offline check.
  *
- *   node compile.mjs <project>/manifest.json [--account <values.json>] [--out <file.zip>] [--lab-prefix "ZZ Lab "] [--no-print]
+ *   node compile.mjs <project>/manifest.json [--account <values.json>] [--out <file.zip>] [--lab-prefix "ZZ Lab "] [--no-print] [--strict-papers]
  *
  * The project folder holds the specs the manifest writes, in `<kind>/specs/<id>.json`; the skill's library
  * (references/library/) is the other spec root, so a manifest can name any library spec by id. `account.json`
@@ -32,6 +32,8 @@ const outArg = flag('--out');
 // people stay as they are, to be replaced in the account as the README says.
 const labPrefix = flag('--lab-prefix');
 const noPrint = args.includes('--no-print') && args.splice(args.indexOf('--no-print'), 1);
+// --strict-papers (or STRICT_PAPERS=1): a thin demo paper refuses the compile instead of warning.
+const strictPapers = (args.includes('--strict-papers') && args.splice(args.indexOf('--strict-papers'), 1).length > 0) || process.env.STRICT_PAPERS === '1';
 const file = args[0];
 if (!file) { console.error('usage: node compile.mjs <project>/manifest.json [--account <values.json>] [--out <file.zip>]'); process.exit(1); }
 
@@ -56,6 +58,7 @@ const r = checkSolution(manifest, {
   exportKeys: readJson(path.join(HERE, 'lib', 'export-keys.json'), 'the export keys').types,
   capabilities: readJson(path.join(SKILL, 'references', 'capabilities.json'), 'the capability map').capabilities,
   ...(values ? { values } : {}),
+  strictPapers,
   builtBy: 'the docusign-solution skill (`node scripts/compile.mjs`)',
 });
 if (r.errors.length) fail(r.errors);

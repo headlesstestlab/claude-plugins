@@ -101,7 +101,7 @@ export const nonUsRegion = (r) => !!r && (r.currency !== 'USD' || r.dateFormat !
 export const BUNDLE_AT = new Date('2026-10-21T00:00:00Z');
 const OWNER = { userId: '00000000-0000-0000-0000-000000000000', userName: 'Docusign screen gallery' };
 const APPS = { [SF_CONNECTOR]: 'Salesforce' };
-const KEYS = ['id', 'name', 'description', 'namePrefix', 'environment', 'agents', 'workflows', 'sharedRequestTypes', 'templateNames', 'namedTemplates', 'requestTypes', 'webforms', 'documentTemplates', 'esignTemplates', 'clmWorkflows', 'webformTemplates', 'clmDocgenForms', 'clmDocgenConfigs', 'clmEforms', 'deskSettings', 'prerequisites', 'gaps', 'integration', 'notBuildable', 'basedOnStory', 'region'];
+const KEYS = ['id', 'name', 'description', 'namePrefix', 'environment', 'agents', 'workflows', 'sharedRequestTypes', 'templateNames', 'namedTemplates', 'requestTypes', 'webforms', 'documentTemplates', 'esignTemplates', 'clmWorkflows', 'webformTemplates', 'clmDocgenForms', 'clmDocgenConfigs', 'clmEforms', 'deskSettings', 'prerequisites', 'gaps', 'integration', 'notBuildable', 'basedOnStory', 'region', 'papers'];
 export const HOW = {
     agent: 'Agent Studio ▸ Create agent: fill it in from the build sheet (.md), then Publish. After the workflow import, pick it again in each Execute AI Agent step (a hand-made agent gets a new key).',
     workflow: 'Agreements ▸ Workflows ▸ Create Workflow ▸ Import Workflow, choose the .zip; pick the account\'s connection for each connected app it asks about, then Next. It lands as a draft: review every step, then Review & Publish.',

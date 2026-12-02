@@ -2,7 +2,7 @@
 name: docusign-solution
 description: Plans and builds a complete Docusign solution from a short business-process description - the full set of uploadable files (Workflow Builder workflows, web forms, Agreement Desk request types, document templates, eSignature templates, AI agents, CLM workflows, CLM doc-gen forms and eForms) with the upload order, the upload path per file, the account prerequisites and an honest list of what cannot be built. Use it when the request needs more than one kind of asset, which is most business processes - a document filled with per-deal data (names, amounts, terms) and sent for signature, anything started from Salesforce, HubSpot, an ERP, a form, a request, a schedule or an event that also needs its document or form built, approvals plus an agreement, an AI step in a process - or a demo build. When unsure whether one asset is enough, use this skill; it hands single assets to the per-asset skills. Not for a request that clearly asks for one asset only - use that docusign-* skill.
 metadata:
-  version: "v2026.11.30.6"
+  version: "v2026.12.01.2"
 ---
 
 # Docusign solution builder
@@ -77,6 +77,15 @@ twelve complete answers to real prompts (`prompt.json` is the prompt), chosen to
 once. Most prompts have no matching example: plan them from the rules, and read an example only for a pattern it
 shows (a shared request type, a Salesforce start, a new eSignature template, a CLM eForm, …). Never copy an
 example's answer for a prompt it does not fit.
+
+**Demo papers** (the vendor MSA, NDA or order form a demo files on Agreement Desk for the triage to score): write each in
+full as a `.docx` in `<project>/papers/` and list it in the manifest's `papers` (`expect`: the verdict, `clauses`: the
+sections the triage scores, `parties`: the legal names). Story files carry the story's own papers in `papers/`: tailor
+those, keep their full structure (sections, parties with entity type and address, signature blocks). The compile warns
+(`WARNING papers: …`: the paper, what is missing, how to fix it) on a paper that is short for its kind (MSA 1,200 words,
+NDA 500), misses its kind's sections, has no addresses or signature block, says "demo", "sample" or "fictitious" in its
+body, or names a party the manifest does not; it still writes the bundle. Read those warnings and fix every paper, then
+compile again, before you hand over: a thin paper makes the triage prove little.
 
 Other manifest keys worth knowing: `webformTemplates` (a web form built from a library eSignature template, signed on
 its last page), `clmDocgenForms` (CLM doc-gen forms), `clmEforms` (CLM classic eForms: HTML to paste; planning.md §3b says when, and which answers are attributes), `integration` (API payloads, CSV headers: printed in the README),

@@ -12,10 +12,55 @@ import { CURRENCY_CODES } from './webform-spec.mjs';
 import { resolve } from './document-template-spec.mjs';
 import { helpChecks, hiddenEsignFills, parityErrors, requiredFieldErrors, undeclaredFormReferences, workflowSize } from './workflow-checks.mjs';
 import { readZip } from './zip.mjs';
+import { checkPaper, paperKind } from './paper-check.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
 import { SPEC_DIRS, capabilitiesUsedBy } from './capabilities.mjs';
+/**
+ * The demo papers (src/paper-check.ts): each `papers` entry and every other paper in `<project>/papers/`, checked
+ * against the text the README is made from (the manifest's name, description, prerequisites, gaps and the entries'
+ * parties), so a paper names no party the README and the answer key do not.
+ *
+ * A paper problem is a warning (2026-12-01: warn first), followed by one summary line; the bundle is still
+ * built. `strict` (compile.mjs --strict-papers, the gallery's tests on story papers) refuses instead.
+ */
+export function paperChecks(s, project, strict = false) {
+    const r = { errors: [], warnings: [] };
+    const problems = strict ? r.errors : r.warnings;
+    let thin = 0;
+    const listed = s.papers ?? [];
+    const dir = path.join(project, 'papers');
+    const loose = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => !f.startsWith('.') && paperKind(f) && !listed.some((p) => path.normalize(p.file) === path.join('papers', f))) : [];
+    const known = [s.name, s.description ?? '', ...(s.prerequisites ?? []), ...(s.gaps ?? []).flatMap((g) => [g.need, g.instead ?? '']), ...listed.flatMap((p) => p.parties ?? [])].join('\n');
+    const all = [...listed, ...loose.map((f) => ({ file: `papers/${f}` }))];
+    for (const p of all) {
+        const found = [];
+        if (p.expect && !['red', 'yellow', 'green'].includes(p.expect))
+            found.push(`${p.file}: expect is red, yellow or green, not "${p.expect}"`);
+        const file = path.join(project, p.file);
+        if (!fs.existsSync(file))
+            found.push(`${p.file} is not in the project folder — write it there (papers/<name>.docx) or take the entry out`);
+        else {
+            const c = checkPaper(p, fs.readFileSync(file), known);
+            found.push(...c.errors);
+            r.warnings.push(...c.warnings.map((w) => `papers: ${w}`));
+        }
+        problems.push(...found.map((e) => `papers: ${e}`));
+        if (found.length)
+            thin++;
+    }
+    if (thin)
+        problems.push(`papers: ${thin} of ${all.length} papers look thin: Claude should tailor the story papers in papers/`);
+    return r;
+}
 export function checkSolution(s, o) {
     const r = { errors: [], warnings: [] };
     const caps = new Map((o.capabilities ?? []).map((c) => [c.id, c]));
+    if (o.roots?.[0]) {
+        const p = paperChecks(s, o.roots[0], o.strictPapers);
+        r.errors.push(...p.errors);
+        r.warnings.push(...p.warnings);
+    }
     for (const g of s.gaps ?? []) {
         if (!g.need?.trim())
             r.errors.push('gap: "need" is empty');
