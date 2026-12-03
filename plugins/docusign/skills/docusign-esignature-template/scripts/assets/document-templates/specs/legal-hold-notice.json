@@ -2,7 +2,7 @@
   "id": "legal-hold-notice",
   "name": "Legal Hold Notice",
   "agreementType": "Other",
-  "description": "Fontara Legal's written preservation notice to one custodian: the matter, what to preserve and from when, the ban on deleting or altering anything, and the custodian's signed acknowledgment.",
+  "description": "Legal's written preservation notice to one custodian: the matter, what to preserve and from when, the ban on deleting or altering anything, and the custodian's signed acknowledgment.",
   "fields": {
     "fontara_entity": {
       "label": "Fontara contracting entity",

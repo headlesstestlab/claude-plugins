@@ -2,7 +2,7 @@
   "id": "board-written-consent",
   "name": "Board Unanimous Written Consent",
   "agreementType": "Other",
-  "description": "Fontara, Inc.’s directors approve resolutions without a meeting (DGCL §141(f)): the matters approved as a table, an officers’ authority resolution, every director signs, the Secretary certifies.",
+  "description": "The company’s directors approve resolutions without a meeting (DGCL §141(f)): the matters approved as a table, an officers’ authority resolution, every director signs, the Secretary certifies.",
   "fields": {
     "effective": {
       "bind": {

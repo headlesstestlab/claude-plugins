@@ -1,7 +1,7 @@
 {
   "id": "one-way-nda",
   "name": "One-Way Non-Disclosure Agreement",
-  "description": "Fontara discloses; the recipient protects what it receives — for pilots, evaluations and roadmap briefings.",
+  "description": "The company discloses; the recipient protects what it receives — for pilots, evaluations and roadmap briefings.",
   "agreementType": "Nda",
   "fields": {
     "fontara_entity": {

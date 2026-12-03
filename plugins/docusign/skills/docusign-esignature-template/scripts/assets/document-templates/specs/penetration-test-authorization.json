@@ -2,7 +2,7 @@
   "id": "penetration-test-authorization",
   "name": "Penetration Test Authorization and Rules of Engagement",
   "agreementType": "Other",
-  "description": "Fontara's written permission for a security test, before testing begins: the systems in and out of scope, the window, the test team's source IP addresses, permitted and prohibited techniques, test data handling, stop-test and reporting rules, and the hosting provider's approval. Signed by the testing firm, Fontara's CISO and the hosting provider.",
+  "description": "The company's written permission for a security test, before testing begins: the systems in and out of scope, the window, the test team's source IP addresses, permitted and prohibited techniques, test data handling, stop-test and reporting rules, and the hosting provider's approval. Signed by the testing firm, the company's CISO and the hosting provider.",
   "fields": {
     "issued": {
       "label": "Date issued",

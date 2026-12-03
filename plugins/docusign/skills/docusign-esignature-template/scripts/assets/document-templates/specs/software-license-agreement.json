@@ -1,7 +1,7 @@
 {
   "id": "software-license-agreement",
   "name": "Software License Agreement",
-  "description": "A license to install and use Fontara software: grant, restrictions, term, fees and maintenance, warranty, IP indemnity, liability, audit, export.",
+  "description": "A license to install and use the company's software: grant, restrictions, term, fees and maintenance, warranty, IP indemnity, liability, audit, export.",
   "agreementType": "License",
   "fields": {
     "fontara_entity": {

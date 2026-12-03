@@ -2,7 +2,7 @@
  "id": "sow-quote-opportunity",
  "name": "Statement of Work from the primary quote (Opportunity)",
  "summary": "Statement of Work from an Opportunity: the primary CPQ quote with its terms and a table of its quote lines (two levels of related lists: Opportunity → Quotes → Quote Lines, each line reading its Product), the customer's contact roles, and a multi-year clause per quote.",
- "description": "Fontara Statement of Work from an Opportunity, its primary quote and the quote's lines. Built from assets/salesforce-gen-templates/specs/sow-quote-opportunity.json.",
+ "description": "Statement of Work from an Opportunity, its primary quote and the quote's lines. Built from assets/salesforce-gen-templates/specs/sow-quote-opportunity.json.",
  "sourceObject": "Opportunity",
  "lists": {
   "SBQQ__Quotes2__r": {

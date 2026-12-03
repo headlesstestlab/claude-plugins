@@ -1,7 +1,7 @@
 {
   "id": "data-processing-agreement",
   "name": "Data Processing Agreement",
-  "description": "GDPR Art. 28 and US state-law terms for Fontara as processor: instructions, security, sub-processors, breach notice, transfers by entity (SCCs, UK Addendum), deletion, Annexes I–III.",
+  "description": "GDPR Art. 28 and US state-law terms for the company as processor: instructions, security, sub-processors, breach notice, transfers by entity (SCCs, UK Addendum), deletion, Annexes I–III.",
   "agreementType": "PrivacySecurity",
   "fields": {
     "fontara_entity": {

@@ -1,7 +1,7 @@
 {
   "id": "sponsorship-agreement",
   "name": "Corporate Sponsorship Agreement",
-  "description": "Fontara sponsors a nonprofit’s event: payment, acknowledgments (Schedule A) and hospitality (Schedule B), category exclusivity, marks, cancellation, morals.",
+  "description": "The company sponsors a nonprofit’s event: payment, acknowledgments (Schedule A) and hospitality (Schedule B), category exclusivity, marks, cancellation, morals.",
   "agreementType": "Event",
   "fields": {
     "fontara_entity": {

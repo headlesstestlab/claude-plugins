@@ -1,8 +1,8 @@
 {
  "id": "msa-opportunity",
  "name": "MSA (Opportunity)",
- "summary": "Master Subscription Agreement from an Opportunity: the Fontara contracting entity and its governing law and courts follow the Account's entity, the liability cap follows the Account tier, and a Data Processing Addendum is generated only when the deal involves personal data.",
- "description": "Fontara MSA and DPA from an Opportunity. Built from assets/salesforce-gen-templates/specs/msa-opportunity.json.",
+ "summary": "Master Subscription Agreement from an Opportunity: the contracting entity and its governing law and courts follow the Account's entity, the liability cap follows the Account tier, and a Data Processing Addendum is generated only when the deal involves personal data.",
+ "description": "MSA and DPA from an Opportunity. Built from assets/salesforce-gen-templates/specs/msa-opportunity.json.",
  "sourceObject": "Opportunity",
  "partyName": "Account.Name",
  "documents": [

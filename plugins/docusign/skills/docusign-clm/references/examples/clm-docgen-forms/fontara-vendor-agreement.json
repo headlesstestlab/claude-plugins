@@ -92,7 +92,7 @@
         "Acceptable"
       ],
       "required": true,
-      "help": "Standard: Fontara may terminate for convenience on 30 days' notice. Acceptable: no termination for convenience."
+      "help": "Standard: we may terminate for convenience on 30 days' notice. Acceptable: no termination for convenience."
     },
     {
       "kind": "dropdown",

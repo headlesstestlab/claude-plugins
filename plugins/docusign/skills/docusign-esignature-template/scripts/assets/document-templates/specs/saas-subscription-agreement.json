@@ -1,7 +1,7 @@
 {
   "id": "saas-subscription-agreement",
   "name": "SaaS Subscription Agreement",
-  "description": "Fontara’s subscription terms: ordering, use, term and renewal, fees, service levels, support, data, warranties, indemnity and liability.",
+  "description": "The company’s subscription terms: ordering, use, term and renewal, fees, service levels, support, data, warranties, indemnity and liability.",
   "agreementType": "Subscription",
   "fields": {
     "fontara_entity": {

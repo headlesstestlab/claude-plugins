@@ -1,8 +1,8 @@
 {
  "id": "nda-account",
  "name": "NDA (Account)",
- "summary": "Non-disclosure agreement from an Account: mutual for partners (reseller, technology or installation partner), one-way for everyone else (Fontara discloses, the Account receives). Contracting entity and governing law follow the Account's Fontara entity.",
- "description": "Fontara NDA from an Account. Built from assets/salesforce-gen-templates/specs/nda-account.json.",
+ "summary": "Non-disclosure agreement from an Account: mutual for partners (reseller, technology or installation partner), one-way for everyone else (the company discloses, the Account receives). Contracting entity and governing law follow the Account's entity.",
+ "description": "NDA from an Account. Built from assets/salesforce-gen-templates/specs/nda-account.json.",
  "sourceObject": "Account",
  "partyName": "Name",
  "button": {

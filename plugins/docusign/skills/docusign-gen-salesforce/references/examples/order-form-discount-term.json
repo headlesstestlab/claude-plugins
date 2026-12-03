@@ -2,7 +2,7 @@
  "id": "order-form-discount-term",
  "name": "Order Form with discount approval and term (Opportunity)",
  "summary": "Order Form from an Opportunity and its primary CPQ quote: a product table with each line's discount, an approval clause when any line is more than 15% below list, a multi-year or annual term clause from the quote's subscription term, and a Finance approval line for payment terms beyond Net 45.",
- "description": "Fontara Order Form from an Opportunity, its products and its primary quote. Built from assets/salesforce-gen-templates/specs/order-form-discount-term.json.",
+ "description": "Order Form from an Opportunity, its products and its primary quote. Built from assets/salesforce-gen-templates/specs/order-form-discount-term.json.",
  "sourceObject": "Opportunity",
  "fields": {
   "CloseDate": {

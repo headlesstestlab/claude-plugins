@@ -107,7 +107,7 @@
         "Fallback"
       ],
       "required": true,
-      "help": "Pick a new limitation of liability only if it changes. Standard: sign. Acceptable: legal operations reviews. Fallback: the furthest Fontara goes, general counsel's approval. Wording from the Clause Library (sell side)."
+      "help": "Pick a new limitation of liability only if it changes. Standard: sign. Acceptable: legal operations reviews. Fallback: the furthest we go, general counsel's approval. Wording from the Clause Library (sell side)."
     },
     {
       "kind": "heading",

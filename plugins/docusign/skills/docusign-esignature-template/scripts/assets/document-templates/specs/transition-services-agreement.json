@@ -1,7 +1,7 @@
 {
   "id": "transition-services-agreement",
   "name": "Transition Services Agreement",
-  "description": "A customer moves off Fontara: final services, transition services and fees for a transition period (Schedule 1), hand-over of work and data, final accounting.",
+  "description": "A customer moves off the company's services: final services, transition services and fees for a transition period (Schedule 1), hand-over of work and data, final accounting.",
   "agreementType": "Termination",
   "fields": {
     "fontara_entity": {

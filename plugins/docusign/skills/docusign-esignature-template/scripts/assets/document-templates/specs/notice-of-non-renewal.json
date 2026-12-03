@@ -2,7 +2,7 @@
   "id": "notice-of-non-renewal",
   "name": "Notice of Non-Renewal or Termination",
   "agreementType": "Termination",
-  "description": "A one-signature letter from Fontara ending a vendor agreement: non-renewal, termination for convenience, or for breach with a cure period — the clause relied on, the end date and a data-return request.",
+  "description": "A one-signature letter from the company ending a vendor agreement: non-renewal, termination for convenience, or for breach with a cure period — the clause relied on, the end date and a data-return request.",
   "fields": {
     "fontara_entity": {
       "label": "Fontara contracting entity",

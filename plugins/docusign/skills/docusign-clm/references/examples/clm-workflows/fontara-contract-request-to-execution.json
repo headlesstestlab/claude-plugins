@@ -276,8 +276,8 @@
         }
       ],
       "subject": "Please sign: <%#XmlVariables.Params.Documents.Document.Name%>",
-      "message": "Fontara has approved this agreement. Please sign it.",
-      "instructions": "The person who started the request checks the signers (Fontara's signer comes from the Escalation matrix's signing authority) and send.",
+      "message": "We have approved this agreement. Please sign it.",
+      "instructions": "The person who started the request checks the signers (our signer comes from the Escalation matrix's signing authority) and send.",
       "stage": "Signature",
       "on": {
         "sent": "outForSignature",

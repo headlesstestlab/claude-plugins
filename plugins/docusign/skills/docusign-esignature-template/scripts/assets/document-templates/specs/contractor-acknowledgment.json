@@ -1,7 +1,7 @@
 {
   "id": "contractor-acknowledgment",
   "name": "Contractor Confidentiality and Acceptable Use Acknowledgment",
-  "description": "An agency contractor placed with Fontara acknowledges, before or during an assignment, how Fontara's and its customers' information and systems may be used: confidentiality, acceptable use of accounts and devices, return of equipment and the end of access on the last day, and reporting a security incident.",
+  "description": "An agency contractor placed with the company acknowledges, before or during an assignment, how the company's and its customers' information and systems may be used: confidentiality, acceptable use of accounts and devices, return of equipment and the end of access on the last day, and reporting a security incident.",
   "agreementType": "Nda",
   "fields": {
     "fontara_entity": {

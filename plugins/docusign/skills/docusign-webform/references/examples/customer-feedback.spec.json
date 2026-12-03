@@ -1,6 +1,6 @@
 {
   "name": "Fontara Customer Feedback",
-  "description": "Fontara's relationship survey: a 0–10 Net Promoter Score question and a five-point satisfaction rating, products used and the most recent interaction; detractors (0–6) are asked what to improve and whether their account manager may call (with contact fields when yes), promoters (9–10) whether they would be a reference. A short privacy notice; account and survey IDs are hidden prefill.",
+  "description": "The company's relationship survey: a 0–10 Net Promoter Score question and a five-point satisfaction rating, products used and the most recent interaction; detractors (0–6) are asked what to improve and whether their account manager may call (with contact fields when yes), promoters (9–10) whether they would be a reference. A short privacy notice; account and survey IDs are hidden prefill.",
   "welcome": {
     "title": "How are we doing?",
     "text": "Two minutes, five questions. Your account team reads every answer.",

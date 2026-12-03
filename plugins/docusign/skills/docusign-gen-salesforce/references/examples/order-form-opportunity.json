@@ -2,7 +2,7 @@
  "id": "order-form-opportunity",
  "name": "Order Form (Opportunity)",
  "summary": "Order Form generated from an Opportunity: customer and entity from the Account, a line-item table from Opportunity Products with discounted lines marked, and clauses that switch on deal type, deal size, special terms and personal data.",
- "description": "Fontara Order Form from an Opportunity and its products. Built from assets/salesforce-gen-templates/specs/order-form-opportunity.json.",
+ "description": "Order Form from an Opportunity and its products. Built from assets/salesforce-gen-templates/specs/order-form-opportunity.json.",
  "sourceObject": "Opportunity",
  "fields": {
   "CloseDate": {

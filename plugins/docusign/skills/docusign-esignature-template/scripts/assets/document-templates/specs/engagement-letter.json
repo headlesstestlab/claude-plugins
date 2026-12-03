@@ -1,7 +1,7 @@
 {
   "id": "engagement-letter",
   "name": "Advisory Engagement Letter",
-  "description": "Fontara engages a tax firm: non-attest scope (Schedule A), fees (Schedule B), management responsibility, reliance, taxpayer consent, liability and records.",
+  "description": "The company engages a tax firm: non-attest scope (Schedule A), fees (Schedule B), management responsibility, reliance, taxpayer consent, liability and records.",
   "agreementType": "EngagementLetter",
   "fields": {
     "effective": {

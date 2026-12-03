@@ -24,7 +24,7 @@
             "Buy"
           ],
           "required": true,
-          "help": "Sell: Fontara is the seller. Buy: Fontara is buying."
+          "help": "Sell: we are the seller. Buy: we are buying."
         },
         {
           "kind": "number",

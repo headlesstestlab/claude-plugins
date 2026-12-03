@@ -196,7 +196,7 @@
       "displayName": "Negotiate: <%#XmlVariables.Params.TemplateFieldData.Counterparty_Legal_Name%> Mutual NDA",
       "stage": "Negotiation",
       "subject": "Negotiate or send for signature",
-      "instructions": "Fontara's standard NDA needs no approval. Edit the NDA for a counterparty redline (the NDA playbook's positions), or send it for signature.",
+      "instructions": "Our standard NDA needs no approval. Edit the NDA for a counterparty redline (the NDA playbook's positions), or send it for signature.",
       "comments": "Yes",
       "options": [
         {
@@ -249,7 +249,7 @@
         }
       ],
       "subject": "Please sign: <%#XmlVariables.Params.TemplateFieldData.Counterparty_Legal_Name%> Mutual NDA",
-      "message": "Fontara has approved this agreement. Please sign it.",
+      "message": "We have approved this agreement. Please sign it.",
       "instructions": "The counterparty signs first, then the general counsel (NDAs are signed by the general counsel, whatever their value).",
       "stage": "Signature",
       "on": {

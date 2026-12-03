@@ -1,6 +1,6 @@
 {
   "name": "Contact Fontara",
-  "description": "Fontara's website contact form: name, work email, company and job title, country (US state required when the country is the United States), company size, a topic that routes the inquiry (support questions get a pointer to the Support portal), message, an unticked marketing opt-in, and a short privacy notice. UTM source, campaign and page URL are hidden prefill.",
+  "description": "The company's website contact form: name, work email, company and job title, country (US state required when the country is the United States), company size, a topic that routes the inquiry (support questions get a pointer to the Support portal), message, an unticked marketing opt-in, and a short privacy notice. UTM source, campaign and page URL are hidden prefill.",
   "welcome": false,
   "hidden": [
     {

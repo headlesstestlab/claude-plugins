@@ -2,7 +2,7 @@
   "id": "intercompany-services-agreement",
   "name": "Intercompany Services Agreement",
   "agreementType": "Msa",
-  "description": "One Fontara entity provides services to another at cost plus a markup: the services, the service fee, invoicing, transfer-pricing true-up, records, term, liability and law following the provider.",
+  "description": "One of the company's entities provides services to another at cost plus a markup: the services, the service fee, invoicing, transfer-pricing true-up, records, term, liability and law following the provider.",
   "fields": {
     "effective": {
       "bind": {

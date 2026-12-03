@@ -1,7 +1,7 @@
 {
   "id": "vendor-amendment",
   "name": "Vendor Agreement Amendment",
-  "description": "A numbered amendment to a signed vendor agreement where Fontara is the customer: its value, its expiration date and a replaced section, and nothing else.",
+  "description": "A numbered amendment to a signed vendor agreement where the company is the customer: its value, its expiration date and a replaced section, and nothing else.",
   "agreementType": "Amendment",
   "fields": {
     "fontara_entity": {

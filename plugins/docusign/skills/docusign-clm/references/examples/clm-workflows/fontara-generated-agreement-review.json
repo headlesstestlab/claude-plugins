@@ -63,7 +63,7 @@
       "displayName": "Review: <%#XmlVariables.Params.Documents.Document.Name%>",
       "stage": "Review",
       "subject": "Generated draft to review",
-      "instructions": "A draft generated from a Fontara template. Check the clause positions picked (Standard, Acceptable or Fallback) and approve, or reject with a comment.",
+      "instructions": "A draft generated from one of our templates. Check the clause positions picked (Standard, Acceptable or Fallback) and approve, or reject with a comment.",
       "comments": "Yes",
       "due": {
         "days": 2

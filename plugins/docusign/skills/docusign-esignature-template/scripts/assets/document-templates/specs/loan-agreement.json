@@ -2,7 +2,7 @@
   "id": "loan-agreement",
   "name": "Intercompany Loan Agreement",
   "agreementType": "Loan",
-  "description": "Fontara, Inc. lends to Fontara UK Ltd or Fontara Europe Ltd: principal and currency, a benchmark rate by currency (SOFR, SONIA, €STR) plus a margin, interest dates, repayment, prepayment, arm’s-length terms, defaults.",
+  "description": "The US entity lends to the UK or Europe entity: principal and currency, a benchmark rate by currency (SOFR, SONIA, €STR) plus a margin, interest dates, repayment, prepayment, arm’s-length terms, defaults.",
   "fields": {
     "effective": {
       "bind": {

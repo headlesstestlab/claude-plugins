@@ -2,7 +2,7 @@
   "id": "equipment-rental-agreement",
   "name": "Equipment Rental Agreement",
   "agreementType": "Lease",
-  "description": "A short-term rental of Fontara demo equipment to a customer: units and deposit, numbered customer duties, a delivery clause unless the customer collects, insurance by the customer or Fontara's cover (Otherwise), and an extra clause for a large or long rental.",
+  "description": "A short-term rental of the company's demo equipment to a customer: units and deposit, numbered customer duties, a delivery clause unless the customer collects, insurance by the customer or the company's cover (Otherwise), and an extra clause for a large or long rental.",
   "fields": {
     "customer": {
       "bind": {

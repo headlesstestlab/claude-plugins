@@ -2,7 +2,7 @@
   "id": "ip-assignment-agreement",
   "name": "Intellectual Property Assignment Agreement",
   "agreementType": "IntellectualPropertyAssignment",
-  "description": "Assign specific intellectual property (Schedule A) to Fontara, with moral-rights waiver, warranties, further assurances, a power of attorney and an optional notary acknowledgment.",
+  "description": "Assign specific intellectual property (Schedule A) to the company, with moral-rights waiver, warranties, further assurances, a power of attorney and an optional notary acknowledgment.",
   "fields": {
     "fontara_entity": {
       "label": "Fontara contracting entity",

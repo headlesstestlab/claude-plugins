@@ -1,7 +1,7 @@
 {
   "id": "purchase-agreement",
   "name": "Purchase Order Terms",
-  "description": "Fontara buys goods: acceptance, precedence, pricing and tax, changes, inspection, warranty, delivery and risk, indemnity, compliance.",
+  "description": "The company buys goods: acceptance, precedence, pricing and tax, changes, inspection, warranty, delivery and risk, indemnity, compliance.",
   "agreementType": "Purchase",
   "fields": {
     "fontara_entity": {

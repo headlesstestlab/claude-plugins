@@ -65,7 +65,7 @@
         }
       ],
       "subject": "Please sign: <%#XmlVariables.Params.Documents.Document.Name%>",
-      "message": "Fontara has approved this agreement.",
+      "message": "We have approved this agreement.",
       "on": {
         "signed": "wait",
         "rejected": "outRejected",

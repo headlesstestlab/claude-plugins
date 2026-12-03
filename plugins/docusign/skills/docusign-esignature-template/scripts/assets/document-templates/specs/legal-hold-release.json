@@ -2,7 +2,7 @@
   "id": "legal-hold-release",
   "name": "Legal Hold Release",
   "agreementType": "Other",
-  "description": "Fontara Legal's written release of a legal hold for one custodian: normal retention resumes, with the custodian's signed acknowledgment.",
+  "description": "Legal's written release of a legal hold for one custodian: normal retention resumes, with the custodian's signed acknowledgment.",
   "fields": {
     "fontara_entity": {
       "label": "Fontara contracting entity",

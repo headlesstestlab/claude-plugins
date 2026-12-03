@@ -2,7 +2,7 @@
   "id": "ai-acceptable-use-acknowledgment",
   "name": "AI Acceptable Use Acknowledgment",
   "agreementType": "Other",
-  "description": "Fontara's one-page rules for AI writing assistants at work — approved tools on Fontara accounts only, what never goes into a tool, checking every output, disclosure where a customer requires it, reporting — signed by the employee.",
+  "description": "The company's one-page rules for AI writing assistants at work — approved tools on company accounts only, what never goes into a tool, checking every output, disclosure where a customer requires it, reporting — signed by the employee.",
   "fields": {
     "policy_date": {
       "label": "Rules effective date",

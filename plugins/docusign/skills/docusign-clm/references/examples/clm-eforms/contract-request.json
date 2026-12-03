@@ -42,7 +42,7 @@
           "attribute": "Internal Entity.Entity Name",
           "label": "Contracting entity",
           "required": true,
-          "help": "The Fontara company that signs. Ask Finance if you are not sure."
+          "help": "Which of our entities signs. Ask Finance if you are not sure."
         },
         {
           "kind": "attribute",
@@ -126,7 +126,7 @@
           "kind": "attribute",
           "attribute": "Agreement.Third Party",
           "label": "On the counterparty's paper?",
-          "help": "Yes opens the upload. Legal reviews their draft instead of starting from a Fontara template."
+          "help": "Yes opens the upload. Legal reviews their draft instead of starting from one of our templates."
         },
         {
           "kind": "attachment",

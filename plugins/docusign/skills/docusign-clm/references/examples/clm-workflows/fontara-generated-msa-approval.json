@@ -464,8 +464,8 @@
         }
       ],
       "subject": "Please sign: <%#XmlVariables.Params.TemplateFieldData.Customer_Legal_Name%> Master Services Agreement <%#XmlVariables.Params.TemplateFieldData.Agreement_Number%>",
-      "message": "Fontara has approved this agreement. Please sign it.",
-      "instructions": "The customer signs first, then Fontara's signer (signing authority from the Escalation matrix). The person who started the request checks both and send.",
+      "message": "We have approved this agreement. Please sign it.",
+      "instructions": "The customer signs first, then our signer (signing authority from the Escalation matrix). The person who started the request checks both and send.",
       "stage": "Signature",
       "on": {
         "sent": "outForSignature",

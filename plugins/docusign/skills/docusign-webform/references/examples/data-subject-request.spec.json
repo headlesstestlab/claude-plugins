@@ -1,6 +1,6 @@
 {
   "name": "Fontara Privacy Request",
-  "description": "How anyone exercises their privacy rights with Fontara — GDPR and UK GDPR (access, erasure, rectification, portability, objection, restriction, withdrawal of consent) and the CCPA (know, delete, correct, opt out of sale or sharing, limit sensitive data): who is asking and from where, their relationship to Fontara, identifiers, the requests, the correction wanted, a date scope, delivery, proof of identity, and an authorised agent's details and signed authorisation when an agent asks.",
+  "description": "How anyone exercises their privacy rights with the company — GDPR and UK GDPR (access, erasure, rectification, portability, objection, restriction, withdrawal of consent) and the CCPA (know, delete, correct, opt out of sale or sharing, limit sensitive data): who is asking and from where, their relationship to the company, identifiers, the requests, the correction wanted, a date scope, delivery, proof of identity, and an authorised agent's details and signed authorisation when an agent asks.",
   "welcome": {
     "title": "Make a privacy request",
     "text": "Use this form to see, correct, delete or move the personal data Fontara holds about you, or to object to how we use it. Fontara's Data Protection Officer is Alexandra Kim.",

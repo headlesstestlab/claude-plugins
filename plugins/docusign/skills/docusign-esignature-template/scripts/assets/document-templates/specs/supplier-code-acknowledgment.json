@@ -1,7 +1,7 @@
 {
   "id": "supplier-code-acknowledgment",
   "name": "Supplier Code of Conduct Acknowledgment",
-  "description": "A supplier accepts Fontara’s Supplier Code of Conduct across all its supply contracts: forced labor, conflict minerals, restricted substances, sub-tier diligence and zero-tolerance remediation.",
+  "description": "A supplier accepts the company’s Supplier Code of Conduct across all its supply contracts: forced labor, conflict minerals, restricted substances, sub-tier diligence and zero-tolerance remediation.",
   "agreementType": "Purchase",
   "fields": {
     "fontara_entity": {

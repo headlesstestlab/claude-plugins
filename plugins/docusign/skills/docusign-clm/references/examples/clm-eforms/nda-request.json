@@ -1,7 +1,7 @@
 {
   "id": "nda-request",
   "name": "NDA Request",
-  "description": "Ask for a standard Fontara NDA. Legal sends the approved template when your answers match the standard path. About 2 minutes.",
+  "description": "Ask for our standard NDA. Legal sends the approved template when your answers match the standard path. About 2 minutes.",
   "submitFolder": "eForms/NDA Request/Submitted",
   "sections": [
     {
@@ -90,7 +90,7 @@
           "attribute": "Terms.Governing Law",
           "label": "Governing law",
           "default": "Delaware",
-          "help": "Delaware is the Fontara standard and is preselected. Another choice sends the request to Legal review."
+          "help": "Delaware is our standard and is preselected. Another choice sends the request to Legal review."
         },
         {
           "kind": "attribute",

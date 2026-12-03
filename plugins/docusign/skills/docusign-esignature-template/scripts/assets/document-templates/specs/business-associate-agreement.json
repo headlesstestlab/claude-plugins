@@ -1,7 +1,7 @@
 {
   "id": "business-associate-agreement",
   "name": "Business Associate Agreement",
-  "description": "HIPAA terms for Fontara as a business associate: permitted uses of PHI, safeguards, subcontractors, breach notice, access rights, termination and return of PHI.",
+  "description": "HIPAA terms for the company as a business associate: permitted uses of PHI, safeguards, subcontractors, breach notice, access rights, termination and return of PHI.",
   "agreementType": "PrivacySecurity",
   "fields": {
     "customer": {

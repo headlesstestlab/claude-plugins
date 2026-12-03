@@ -2,7 +2,7 @@
   "id": "key-terms-schedule",
   "name": "Key Terms Schedule",
   "agreementType": "Other",
-  "description": "A one-page schedule to a Fontara services agreement that states its key commercial terms — initial term, renewal, notice periods, late fee and price cap — each bound to Docusign's standard agreement field, so Agreement Manager reads them from the signed copy.",
+  "description": "A one-page schedule to a services agreement that states its key commercial terms — initial term, renewal, notice periods, late fee and price cap — each bound to Docusign's standard agreement field, so Agreement Manager reads them from the signed copy.",
   "fields": {
     "fontara_entity": {
       "label": "Fontara contracting entity",

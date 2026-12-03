@@ -1,8 +1,8 @@
 {
  "id": "nda-account-counterparty",
  "name": "Mutual NDA with counterparty details (Account)",
- "summary": "Mutual NDA from an Account: the counterparty's legal entity, address and signatory from its contacts, its parent company when it has one, governing law from the Fontara entity, and a longer term for Strategic accounts.",
- "description": "Fontara mutual NDA from an Account and its contacts. Built from assets/salesforce-gen-templates/specs/nda-account-counterparty.json.",
+ "summary": "Mutual NDA from an Account: the counterparty's legal entity, address and signatory from its contacts, its parent company when it has one, governing law from the contracting entity, and a longer term for Strategic accounts.",
+ "description": "Mutual NDA from an Account and its contacts. Built from assets/salesforce-gen-templates/specs/nda-account-counterparty.json.",
  "sourceObject": "Account",
  "lists": {
   "Contacts": {

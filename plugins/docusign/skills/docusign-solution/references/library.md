@@ -42,13 +42,13 @@ The library specs the examples compile from, in `references/library/<kind>/specs
 
 | id | name | what it is | proven |
 |---|---|---|---|
-| `legal-hold-notice` | Fontara Legal Hold Notice | Fontara Legal's request to place one custodian under a legal hold: the requester, the matter name and ID, the custodian and their email, what must be preserved, the date preservation starts from and the Legal contact. | yes |
+| `legal-hold-notice` | Fontara Legal Hold Notice | Legal's request to place one custodian under a legal hold: the requester, the matter name and ID, the custodian and their email, what must be preserved, the date preservation starts from and the Legal contact. | yes |
 
 ## document-templates
 
 | id | name | what it is | proven |
 |---|---|---|---|
-| `legal-hold-notice` | Legal Hold Notice | Fontara Legal's written preservation notice to one custodian: the matter, what to preserve and from when, the ban on deleting or altering anything, and the custodian's signed acknowledgment. | yes |
+| `legal-hold-notice` | Legal Hold Notice | Legal's written preservation notice to one custodian: the matter, what to preserve and from when, the ban on deleting or altering anything, and the custodian's signed acknowledgment. | yes |
 | `mutual-nda` | Mutual Non-Disclosure Agreement | Both parties share and protect confidential information while they evaluate a possible business relationship. | yes |
 
 ## webform-templates

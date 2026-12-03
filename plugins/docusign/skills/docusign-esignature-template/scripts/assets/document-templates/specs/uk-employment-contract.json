@@ -2,7 +2,7 @@
   "id": "uk-employment-contract",
   "name": "Contract of Employment (UK)",
   "agreementType": "Other",
-  "description": "Fontara UK Ltd’s contract with an employee in England: the section 1 particulars, probation, hours, salary and bonus, holiday, sick pay, pension auto-enrolment, notice, garden leave and restrictive covenants.",
+  "description": "The UK entity’s contract with an employee in England: the section 1 particulars, probation, hours, salary and bonus, holiday, sick pay, pension auto-enrolment, notice, garden leave and restrictive covenants.",
   "fields": {
     "employee": {
       "bind": {

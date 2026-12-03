@@ -211,7 +211,7 @@
       "displayName": "Security review: <%#XmlVariables.Params.Documents.Document.Name%>",
       "stage": "Security review",
       "subject": "Security review needed: <%#XmlVariables.Params.Documents.Document.Name%>",
-      "instructions": "Check the vendor's security terms in its paper (security exhibit, breach notice, audit and certification clauses) and the vendor's tier: high for personal data or $1,000,000 a year or more, medium on site or $250,000 or more. Approve when the terms and the vendor's file meet Fontara's tier requirements; Reject to stop the review.",
+      "instructions": "Check the vendor's security terms in its paper (security exhibit, breach notice, audit and certification clauses) and the vendor's tier: high for personal data or $1,000,000 a year or more, medium on site or $250,000 or more. Approve when the terms and the vendor's file meet our tier requirements; Reject to stop the review.",
       "comments": "Yes",
       "on": {
         "approved": "securityOk",
@@ -260,7 +260,7 @@
       "displayName": "DPA check: <%#XmlVariables.Params.Documents.Document.Name%>",
       "stage": "DPA check",
       "subject": "DPA check: <%#XmlVariables.Params.Documents.Document.Name%>",
-      "instructions": "Does this vendor process personal data for Fontara? DPA attached: the vendor's data processing agreement is in the paper or signed already. Needs DPA: it will process personal data and no DPA is in place (the DPA is asked for with the markup). No personal data: it never receives personal data.",
+      "instructions": "Does this vendor process personal data for us? DPA attached: the vendor's data processing agreement is in the paper or signed already. Needs DPA: it will process personal data and no DPA is in place (the DPA is asked for with the markup). No personal data: it never receives personal data.",
       "comments": "Yes",
       "options": [
         {
@@ -328,8 +328,8 @@
       },
       "displayName": "Check the vendor's terms: <%#XmlVariables.Params.Documents.Document.Name%>",
       "stage": "Legal review",
-      "subject": "Vendor paper against Fontara's positions: <%#XmlVariables.Params.Documents.Document.Name%>",
-      "instructions": "Read the vendor's liability cap, indemnity, renewal notice and governing law against Fontara's buy-side positions (Clause Library, buy side: each clause's Standard, Acceptable and Fallback wording). Within our positions: Standard or Acceptable throughout. Fallback needed: any clause below Acceptable (a cap under 12 months' fees or without carve-outs, Fontara indemnifying the vendor, non-renewal notice of 90 days or more, a non-US law for Fontara, Inc.); Legal approves the fallback wording next.",
+      "subject": "Vendor paper against our positions: <%#XmlVariables.Params.Documents.Document.Name%>",
+      "instructions": "Read the vendor's liability cap, indemnity, renewal notice and governing law against our buy-side positions (Clause Library, buy side: each clause's Standard, Acceptable and Fallback wording). Within our positions: Standard or Acceptable throughout. Fallback needed: any clause below Acceptable (a cap under 12 months' fees or without carve-outs, we indemnifying the vendor, non-renewal notice of 90 days or more, a non-US law for Fontara, Inc.); Legal approves the fallback wording next.",
       "comments": "Yes",
       "options": [
         {
@@ -352,7 +352,7 @@
       "displayName": "Approve fallback clauses: <%#XmlVariables.Params.Documents.Document.Name%>",
       "stage": "Legal review",
       "subject": "Fallback clauses to approve: <%#XmlVariables.Params.Documents.Document.Name%>",
-      "instructions": "The vendor's paper is outside Fontara's positions. Approve answering it with the clause library's Fallback wording (Clause Library, buy side) for each clause Legal Operations flagged, as the last position before walking away. Reject to walk away from this paper.",
+      "instructions": "The vendor's paper is outside our positions. Approve answering it with the clause library's Fallback wording (Clause Library, buy side) for each clause Legal Operations flagged, as the last position before walking away. Reject to walk away from this paper.",
       "comments": "Yes",
       "on": {
         "approved": "markup",
@@ -369,7 +369,7 @@
       "displayName": "Check in Fontara's markup: <%#XmlVariables.Params.Documents.Document.Name%>",
       "stage": "Negotiation",
       "subject": "Mark up the vendor's paper: <%#XmlVariables.Params.Documents.Document.Name%>",
-      "instructions": "Check in Fontara's markup as a new version of the contract: the approved fallback wording as tracked changes in the vendor's own document (Check Out, edit in Word, Check In), then Complete.",
+      "instructions": "Check in our markup as a new version of the contract: the approved fallback wording as tracked changes in the vendor's own document (Check Out, edit in Word, Check In), then Complete.",
       "comments": "Yes",
       "on": {
         "completed": "counsel"
@@ -392,9 +392,9 @@
         "taskGroup": "Procurement"
       },
       "toVar": "VendorCounsel",
-      "subject": "Send Fontara's markup to the vendor's counsel: <%#XmlVariables.Params.Documents.Document.Name%>",
-      "body": "Fontara's markup is checked in. Send it to the vendor's counsel for their review.",
-      "instructions": "Send Fontara's markup to the vendor's counsel (the To is their address from the intake). Check the email, then Send.",
+      "subject": "Send our markup to the vendor's counsel: <%#XmlVariables.Params.Documents.Document.Name%>",
+      "body": "Our markup is checked in. Send it to the vendor's counsel for their review.",
+      "instructions": "Send our markup to the vendor's counsel (the To is their address from the intake). Check the email, then Send.",
       "on": {
         "sent": "wait",
         "rejected": "positions"
@@ -465,7 +465,7 @@
       "displayName": "Review the vendor's redline: <%#XmlVariables.Params.Documents.Document.Name%>",
       "stage": "Negotiation",
       "subject": "The vendor returned its redline: <%#XmlVariables.Params.Documents.Document.Name%>",
-      "instructions": "The vendor's counsel returned the contract with their changes; it is the newest version, and this task opens on Version history comparing it with Fontara's markup (their comments in the margin). The same compare is kept as a document in Intake/Redline compares. Accept their changes: within the approved fallback. Another round: check in Fontara's answer and send it again. Escalate: a change goes past the fallback, Legal decides.",
+      "instructions": "The vendor's counsel returned the contract with their changes; it is the newest version, and this task opens on Version history comparing it with our markup (their comments in the margin). The same compare is kept as a document in Intake/Redline compares. Accept their changes: within the approved fallback. Another round: check in our answer and send it again. Escalate: a change goes past the fallback, Legal decides.",
       "comments": "Yes",
       "options": [
         {
