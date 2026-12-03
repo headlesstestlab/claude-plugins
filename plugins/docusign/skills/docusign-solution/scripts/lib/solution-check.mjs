@@ -16,6 +16,8 @@ import { checkPaper, paperKind } from './paper-check.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { SPEC_DIRS, capabilitiesUsedBy } from './capabilities.mjs';
+import { finishRunRecord, runRecordProblems, withRunRecord } from './run-record.mjs';
+export const NO_RUN_RECORD = 'no run.json in the project: write it as SKILL.md says (Run record: the prompt, your questions and the answers, your assumptions), then compile again; the bundle has no run record';
 /**
  * The demo papers (src/paper-check.ts): each `papers` entry and every other paper in `<project>/papers/`, checked
  * against the text the README is made from (the manifest's name, description, prerequisites, gaps and the entries'
@@ -138,7 +140,20 @@ export function checkSolution(s, o) {
         r.warnings.push(w);
     if (r.bundle.solution.customFields.length)
         r.warnings.push(`the imports create or update ${r.bundle.solution.customFields.length} account custom field(s), permanently: ${r.bundle.solution.customFields.join(', ')}`);
+    if (o.run && !r.errors.length)
+        addRunRecord(r, o.run);
     return r;
+}
+/** The run record into the bundle, its problems as warnings first: run.json carries the final warnings. */
+function addRunRecord(r, run) {
+    if (run.record === undefined && !run.problems?.length) {
+        r.warnings.push(NO_RUN_RECORD);
+        return;
+    }
+    const problems = [...(run.problems ?? []), ...(run.record === undefined ? [] : runRecordProblems(run.record))];
+    for (const p of problems)
+        r.warnings.push(`run.json: ${p}`);
+    r.bundle = withRunRecord(r.bundle, finishRunRecord(run.record, { skill: run.skill, skillVersion: run.skillVersion, plugin: run.plugin, built: r.bundle.steps, warnings: [...r.warnings], problems, now: run.now ?? new Date() }));
 }
 /** A region's formats as each compiler writes them. */
 const WEBFORM_DATE = { 'MM/dd/yyyy': 'MM_dd_yyyy', 'dd/MM/yyyy': 'dd_MM_yyyy', 'yyyy/MM/dd': 'yyyy_MM_dd' };

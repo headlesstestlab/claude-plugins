@@ -12,6 +12,9 @@
  * each missing one is printed first with headless Chrome or Chromium (set CHROME to its path if it is not found);
  * --no-print writes only the HTML beside it, to print by hand.
  *
+ * The run record: `run.json` beside the manifest (SKILL.md, Run record) goes into the bundle, finished with the skill's
+ * and plugin's versions, what was built and the warnings. None, or not JSON: a WARNING, never a refusal.
+ *
  * Exit 0: written (WARNING lines are for the user). Exit 1: refused, every problem printed; nothing written.
  * Plain Node 18+, no dependencies: scripts/lib/ is generated from the gallery repo's measured compilers.
  */
@@ -46,6 +49,17 @@ const project = path.dirname(path.resolve(file));
 const accountFile = accountArg ?? (fs.existsSync(path.join(project, 'account.json')) ? path.join(project, 'account.json') : undefined);
 const values = accountFile ? readJson(accountFile, 'the account values') : undefined;
 
+// The run record Claude keeps (SKILL.md, Run record): absent stays undefined; not JSON is carried as a problem.
+const runFile = path.join(project, 'run.json');
+const run = { skill: 'docusign-solution', skillVersion: null, plugin: null };
+if (fs.existsSync(runFile)) { try { run.record = JSON.parse(fs.readFileSync(runFile, 'utf8')); } catch (e) { run.problems = [`not JSON (${e.message.replace(/\s+/g, ' ')}): fix it and compile again`]; } }
+const front = fs.readFileSync(path.join(SKILL, 'SKILL.md'), 'utf8').split('\n---\n')[0];
+run.skill = front.match(/^name:\s*(\S+)/m)?.[1] ?? run.skill;
+run.skillVersion = front.match(/^metadata:\s*\n(?:[ \t]+.*\n)*?[ \t]+version:\s*"?([^"\n]+)"?/m)?.[1] ?? null;
+// Installed from the plugin: <plugin root>/skills/docusign-solution, beside <plugin root>/.claude-plugin/plugin.json.
+const pluginFile = path.join(SKILL, '..', '..', '.claude-plugin', 'plugin.json');
+if (fs.existsSync(pluginFile)) { try { const p = JSON.parse(fs.readFileSync(pluginFile, 'utf8')); run.plugin = { name: p.name, version: p.version }; } catch { /* not a plugin's */ } }
+
 // The project's own eSignature templates: print each missing PDF before the compile reads it.
 let printing;
 try { printing = printEsignPdfs(project, noPrint ? { browser: null } : {}); } catch (e) { fail([e.message]); }
@@ -59,6 +73,7 @@ const r = checkSolution(manifest, {
   capabilities: readJson(path.join(SKILL, 'references', 'capabilities.json'), 'the capability map').capabilities,
   ...(values ? { values } : {}),
   strictPapers,
+  run,
   builtBy: 'the docusign-solution skill (`node scripts/compile.mjs`)',
 });
 if (r.errors.length) fail(r.errors);

@@ -2,7 +2,7 @@
 name: docusign-solution
 description: Plans and builds a complete Docusign solution from a short business-process description - the full set of uploadable files (Workflow Builder workflows, web forms, Agreement Desk request types, document templates, eSignature templates, AI agents, CLM workflows, CLM doc-gen forms and eForms) with the upload order, the upload path per file, the account prerequisites and an honest list of what cannot be built. Use it when the request needs more than one kind of asset, which is most business processes - a document filled with per-deal data (names, amounts, terms) and sent for signature, anything started from Salesforce, HubSpot, an ERP, a form, a request, a schedule or an event that also needs its document or form built, approvals plus an agreement, an AI step in a process - or a demo build. When unsure whether one asset is enough, use this skill; it hands single assets to the per-asset skills. Not for a request that clearly asks for one asset only - use that docusign-* skill.
 metadata:
-  version: "v2026.12.01.2"
+  version: "v2026.12.02"
 ---
 
 # Docusign solution builder
@@ -19,6 +19,12 @@ Gen forms, eForms). A Gen for Salesforce template (a Word file with `<# … #>` 
 with docusign-gen-salesforce (`references/planning.md` §1).
 
 ## Workflow
+
+**Run record.** At the start, write `<project>/run.json`: `{ "schema": "run/v1", "surface": "desktop|web|code|cowork|unknown",
+"startedAt", "endedAt": "", "prompt": "<the first request, verbatim>", "followUps": [], "questions": [], "assumptions":
+{ "customer", "industry", "region", "baseStory", "notes": [] }, "workarounds": [] }` (ISO times). As the run goes, append each
+question you ask with the answer (`{ "question", "answer" }`, verbatim) and each later instruction to `followUps`; fill
+`assumptions` once decided; add each workaround when it happens. The compile adds the rest and puts it in the bundle.
 
 ### 1. Read the prompt
 Pin down: how it starts, who fills in what, which documents, who approves and in what order, who signs, where AI
@@ -203,7 +209,8 @@ Do this every time you finish, without being asked: the user must never have to 
      (`/home/claude/…`) cannot be downloaded;
    - otherwise (Claude Code, on the user's computer): it is on their disk already; print its absolute path.
    Never say a file is shared or saved where you did not put it.
-4. **End your reply with this block**, filled in (keep all three places unless you are sure which surface you are on):
+4. **Say the run record.** Tell the user the bundle includes its run record (their prompt and what you did) and that Demo Hydrator's owner can see it.
+5. **End your reply with this block**, filled in (keep all three places unless you are sure which surface you are on):
 
    **Your bundle:** `<customer>-<process>-bundle.zip` — download it from the file card above (Claude app/chat) · it's in `<folder>` (Cowork) · `<absolute path>` (Claude Code).
    **Next:** Demo Hydrator ▸ Asset exchange ▸ Load a bundle, drop the .zip.
