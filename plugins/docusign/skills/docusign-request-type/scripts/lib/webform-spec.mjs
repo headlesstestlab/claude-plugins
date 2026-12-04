@@ -474,7 +474,9 @@ export function validateSpec(spec) {
                         p.push(`${at}: format "${x}" must be a bare lower-case extension like the builder's own list ("pdf", not ".pdf")`);
             if (f.maxFileSizeInMB !== undefined && !(f.maxFileSizeInMB > 0))
                 p.push(`${at}: maxFileSizeInMB must be positive`);
-            if (f.pattern) {
+            if (f.pattern && typeof f.pattern.regex !== 'string')
+                p.push(`${at}: pattern is an object { "regex": "^…$", "message": "…" }, not ${JSON.stringify(f.pattern)}`);
+            else if (f.pattern) {
                 extra(f.pattern, ['regex', 'message', 'example'], `${at}.pattern`);
                 let re = null;
                 try {

@@ -2,7 +2,7 @@
 name: docusign-solution
 description: Plans and builds a complete Docusign solution from a short business-process description - the full set of uploadable files (Workflow Builder workflows, web forms, Agreement Desk request types, document templates, eSignature templates, AI agents, CLM workflows, CLM doc-gen forms and eForms) with the upload order, the upload path per file, the account prerequisites and an honest list of what cannot be built. Use it when the request needs more than one kind of asset, which is most business processes - a document filled with per-deal data (names, amounts, terms) and sent for signature, anything started from Salesforce, HubSpot, an ERP, a form, a request, a schedule or an event that also needs its document or form built, approvals plus an agreement, an AI step in a process - or a demo build. When unsure whether one asset is enough, use this skill; it hands single assets to the per-asset skills. Not for a request that clearly asks for one asset only - use that docusign-* skill.
 metadata:
-  version: "v2026.12.04.7"
+  version: "v2026.12.04.9"
 ---
 
 # Docusign solution builder
@@ -53,6 +53,7 @@ notifications. Each row names the spec shape that builds it. Look every need up 
 the account (CLM users, folders, attributes) or the wording of a document the customer owns. Ask in one message,
 with the default you would use for each, and **wait for the answer**. Build with placeholders only when the user
 says so, or says they do not know yet. Then use the defaults in `references/planning.md` §8 for the rest.
+A new request field is a permanent account field: reuse a library one (`references/library.md`) or list it here.
 Ask a question only if its answer changes a file. `references/questions.md` lists the questions real prompts
 needed, by asset set. Never ask for things the defaults settle.
 

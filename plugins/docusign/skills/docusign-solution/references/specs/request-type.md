@@ -69,7 +69,7 @@ Every field has a `key`: letters, digits and `_`, unique across the form, includ
 
 | `type` | Extra keys | Proven |
 |---|---|---|
-| `text` | `placeholder` `maxLength` `preset` (`zip`/`extendedZip`/`ssn`) `pattern` `default` | yes (`pattern`: imported in 5 types, never typed into; the others web form only) |
+| `text` | `placeholder` `maxLength` `preset` (`zip`/`extendedZip`/`ssn`) `pattern` (`{ "regex": "^…$", "message": "…" }`) `default` | yes (`pattern`: imported in 5 types, never typed into; the others web form only) |
 | `longtext` | `placeholder` `maxLength` `pattern` `default` | yes |
 | `number` | `placeholder` `numberFormat` | yes (`numberFormat` web form only) |
 | `currency` | `currency` (ISO, default `usd`) | yes (EUR/GBP web form only) |

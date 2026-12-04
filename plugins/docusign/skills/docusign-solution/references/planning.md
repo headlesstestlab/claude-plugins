@@ -276,10 +276,10 @@ Number or Currency (a custom field, or the `TotalValue` provision).
   hand over through a request status (a status-changed start picks it up).
 - Signers named only on a request cannot be read under a status-changed start: start on the request type, or ask
   for them on a form.
-- A path holds at most 8 branching rules (the compiler refuses a ninth): split long chains into status-chained
-- A new intake field on a request is a new account custom field, for good: reuse a library field
-  (`C_IntakeContractAmount`, `C_IntakeQuantity`, `C_IntakeDiscount`) where it fits, and count it in the summary.
-  (`C_IntakeDealSize`) where it fits, and count it in the summary.
+- A path holds at most 8 branching rules (the compiler refuses a ninth): split a longer chain into workflows chained by request status.
+- A new intake field on a request is a new account custom field, for good: reuse a library field where it fits
+  (the skill's `references/library.md`, Request custom fields to reuse: `C_IntakeContractAmount`,
+  `C_IntakeCounterpartyEmail`, `C_IntakeNonStandard` …), name any still new in your questions, and count them in the summary.
 - Other languages: a web form's built-in texts are English or Japanese only; Spanish or Portuguese labels and help
   texts work, the buttons and page chrome stay English (say so). A document template prints any language.
 
