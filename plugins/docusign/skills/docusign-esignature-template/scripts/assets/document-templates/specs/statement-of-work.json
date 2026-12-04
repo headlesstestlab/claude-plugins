@@ -5,7 +5,7 @@
   "agreementType": "Sow",
   "fields": {
     "fontara_entity": {
-      "label": "Fontara contracting entity",
+      "label": "Contracting entity",
       "type": "select",
       "options": [
         "Fontara, Inc.",
@@ -29,7 +29,7 @@
         "€"
       ],
       "required": true,
-      "description": "The signing entity’s: US$ for Fontara, Inc., £ for Fontara UK Ltd, € for Fontara Europe Ltd"
+      "description": "The signing entity’s: US$ for the US entity, £ for the UK entity, € for the Europe entity"
     },
     "customer": {
       "bind": {
@@ -115,7 +115,7 @@
       "type": "select",
       "options": [
         "Balanced",
-        "Favours Fontara",
+        "Favours us",
         "Favours the counterparty"
       ],
       "required": true,
@@ -143,6 +143,9 @@
     "Customer",
     "Fontara"
   ],
+  "signerLabels": {
+    "Fontara": "Vendor"
+  },
   "body": [
     {
       "title": "STATEMENT OF WORK"
@@ -256,7 +259,7 @@
     {
       "if": {
         "field": "position",
-        "is": "Favours Fontara"
+        "is": "Favours us"
       },
       "then": [
         {
@@ -326,7 +329,7 @@
     {
       "if": {
         "field": "position",
-        "is": "Favours Fontara"
+        "is": "Favours us"
       },
       "then": [
         {
@@ -384,7 +387,7 @@
       "h3": "Silence is acceptance"
     },
     {
-      "p": "A milestone is *deemed accepted* if Customer sends ++no written rejection++ within 10 business days. [Note:]{color:#cc0000; background-color:#ffff00} Vendor's security commitments are on the [Fontara trust page](https://www.docusign.com/trust)."
+      "p": "A milestone is *deemed accepted* if Customer sends ++no written rejection++ within 10 business days. [Note:]{color:#cc0000; background-color:#ffff00} Vendor's security commitments are on the [Vendor's trust page](https://www.docusign.com/trust)."
     }
   ],
   "examples": [

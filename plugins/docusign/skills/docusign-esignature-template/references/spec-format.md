@@ -22,6 +22,7 @@
 - In a workflow
 - Payment tab, PowerForms, bulk send (lab probes, the lab account, 2026-10-30)
 - Bulk send (`bulkSend`)
+- Where a value prints (Test 8, 2026-12-03)
 - Observed in the lab (2026-10-24)
 
 How this repo builds classic eSignature (envelope) templates from its own agreement library, how the
@@ -648,6 +649,32 @@ lao1578456383175, fjy1718143883386; its sample lists show `Approver::Name, Appro
   then voided, and the list is deleted.
 - In the UI: Start ▸ Envelopes ▸ Use a Template ▸ Add recipients ▸ **Bulk send** ▸ Upload a file (captured:
   `gallery/agreements/02c-bulk-send-add-recipients.png`). Agreements ▸ **Bulk Send** lists the batches.
+
+## Where a value prints (Test 8, 2026-12-03)
+
+Measured from completed envelopes (PyMuPDF baselines against the drawn underline; probes in
+/Volumes/Work/coverage/esign-field-placement). the owner 12-03: values rode above their blanks.
+
+- **A tab's top** is 9pt above its anchor token's baseline, plus `anchorYOffset`; its left edge 2.2pt right of
+  the token, plus `anchorXOffset` (anchorUnits pixels = points).
+- **A TimesNewRoman 11 value**: its baseline 13.55pt below the tab's top (Name and Date signed: 11.3pt), its
+  first letter 4.4pt right of the tab's left edge (Name and Date signed: 2.1pt).
+- **The blanks**: an inline blank's underline is 3.4pt below its token's baseline, where the body's own words
+  sit 3.4pt above it; a signature-block rule is 1.9pt below its token.
+- So the offsets: slot -4, title/company/email -5, fullName/dateSigned -3; x -6 (fullName/dateSigned -4).
+  Values print 2.1-3pt above the line, within 1pt of the blank's left edge. Before (-6/-16, x 0): 5.7-7.4pt and
+  13-19pt above, 6pt in.
+- **Fonts.** Docusign keeps no Georgia: `Georgia`, `georgia` and `Garamond` are stored as `timesnewroman`. A tab
+  without a font prints in the account default (LucidaConsole, 8.8pt in the signature block). A value set by
+  `PUT …/recipients/{id}/tabs` with only `tabId` and `value` prints in LucidaConsole even though the tab still
+  reports its font: send the font with the value. Typed, `templateRoles` tabs and PUT-with-font values keep it.
+  Every text-like tab is TimesNewRoman size11 (closest to the body's Georgia 10.5).
+- A calculated (formula) value prints right-aligned in its tab: on the line, at the blank's right end.
+- **Blank widths** follow the example value: up to 24 characters a 1.9in blank (tab 134pt), up to 44 a 3.4in one
+  (242pt), longer a blank on a line of its own across the text width (476pt), punctuation right after it kept at
+  its end. A tab does not reflow the words after it, so a longer value in a shorter blank prints over them or past
+  the margin (12-04: the NDA purpose, the contractor services).
+- Guard: test/esign-tab-baseline.test.ts (pdftotext -bbox tokens, pdftoppm underlines, these constants).
 
 ## Observed in the lab (2026-10-24)
 

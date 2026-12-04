@@ -5,7 +5,7 @@
   "agreementType": "ChangeOrder",
   "fields": {
     "fontara_entity": {
-      "label": "Fontara contracting entity",
+      "label": "Contracting entity",
       "type": "select",
       "options": [
         "Fontara, Inc.",
@@ -29,7 +29,7 @@
         "€"
       ],
       "required": true,
-      "description": "The signing entity’s: US$ for Fontara, Inc., £ for Fontara UK Ltd, € for Fontara Europe Ltd"
+      "description": "The signing entity’s: US$ for the US entity, £ for the UK entity, € for the Europe entity"
     },
     "customer": {
       "bind": {
@@ -112,6 +112,9 @@
     "Customer",
     "Fontara"
   ],
+  "signerLabels": {
+    "Fontara": "Vendor"
+  },
   "body": [
     {
       "title": "CHANGE ORDER"
@@ -225,7 +228,7 @@
             "Scope and fees"
           ],
           [
-            "Fontara engagement manager",
+            "Vendor's engagement manager",
             "Delivery dates"
           ]
         ],
@@ -283,7 +286,7 @@
       "p": "Customer decision on this Change Order: approve [[approve:Customer]] or decline [[decline:Customer]]"
     },
     {
-      "p": "Fontara note to Customer: [[note:Fontara:Rates in this Change Order hold until the revised completion date.]]"
+      "p": "Vendor's note to Customer: [[note:Fontara:Rates in this Change Order hold until the revised completion date.]]"
     },
     {
       "sign": "Customer",
@@ -354,7 +357,7 @@
         "Northeast go-live support",
         "Customer decision on this Change Order",
         "Who approves this Change Order",
-        "Fontara engagement manager"
+        "Vendor's engagement manager"
       ],
       "absent": [
         "does not affect the fees"

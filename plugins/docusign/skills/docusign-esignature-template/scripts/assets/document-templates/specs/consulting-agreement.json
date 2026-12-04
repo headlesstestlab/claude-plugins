@@ -5,7 +5,7 @@
   "agreementType": "Consulting",
   "fields": {
     "fontara_entity": {
-      "label": "Fontara contracting entity",
+      "label": "Contracting entity",
       "type": "select",
       "options": [
         "Fontara, Inc.",
@@ -29,7 +29,7 @@
         "€"
       ],
       "required": true,
-      "description": "The signing entity’s: US$ for Fontara, Inc., £ for Fontara UK Ltd, € for Fontara Europe Ltd"
+      "description": "The signing entity’s: US$ for the US entity, £ for the UK entity, € for the Europe entity"
     },
     "effective": {
       "bind": {
@@ -80,7 +80,7 @@
       "type": "select",
       "options": [
         "Balanced",
-        "Favours Fontara",
+        "Favours us",
         "Favours the counterparty"
       ],
       "required": true,
@@ -173,7 +173,7 @@
     {
       "if": {
         "field": "position",
-        "is": "Favours Fontara"
+        "is": "Favours us"
       },
       "then": [
         {
@@ -227,7 +227,7 @@
     {
       "if": {
         "field": "position",
-        "is": "Favours Fontara"
+        "is": "Favours us"
       },
       "then": [
         {
@@ -456,7 +456,7 @@
         "rate": "180",
         "payment_terms": "net 45 days",
         "fontara_entity": "Fontara UK Ltd",
-        "position": "Favours Fontara",
+        "position": "Favours us",
         "currency": "£",
         "firm_city": "San Diego",
         "firm_region": "CA",

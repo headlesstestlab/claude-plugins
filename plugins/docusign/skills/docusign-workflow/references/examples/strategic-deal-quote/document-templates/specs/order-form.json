@@ -5,7 +5,7 @@
   "agreementType": "OrderForm",
   "fields": {
     "fontara_entity": {
-      "label": "Fontara contracting entity",
+      "label": "Contracting entity",
       "type": "select",
       "options": [
         "Fontara, Inc.",
@@ -29,7 +29,7 @@
         "€"
       ],
       "required": true,
-      "description": "The signing entity’s: US$ for Fontara, Inc., £ for Fontara UK Ltd, € for Fontara Europe Ltd"
+      "description": "The signing entity’s: US$ for the US entity, £ for the UK entity, € for the Europe entity"
     },
     "customer": {
       "bind": {
@@ -139,7 +139,7 @@
       "type": "select",
       "options": [
         "Balanced",
-        "Favours Fontara",
+        "Favours us",
         "Favours the counterparty"
       ],
       "required": true,
@@ -171,6 +171,9 @@
     "Customer",
     "Fontara"
   ],
+  "signerLabels": {
+    "Fontara": "Vendor"
+  },
   "body": [
     {
       "title": "ORDER FORM"
@@ -179,7 +182,7 @@
       "p": "This Order Form is entered into as of {{effective}} between {{fontara_entity}} (\"Vendor\") and **{{customer}}**, {{customer_entity}} with its principal place of business at {{customer_address}}, {{customer_city}}, {{customer_region}} {{customer_postal}} (\"Customer\"), under the Master Services Agreement between them dated {{msa_date}} (the \"Agreement\")."
     },
     {
-      "p": "Quote **{{quote}}**, valid until {{quote_valid}}. Customer orders the following for the Fontara platform, {{plan}} plan; amounts are annual and in the currency of this Order Form."
+      "p": "Quote **{{quote}}**, valid until {{quote_valid}}. Customer orders the following for Vendor's platform, {{plan}} plan; amounts are annual and in the currency of this Order Form."
     },
     {
       "lineItems": {
@@ -282,7 +285,7 @@
     {
       "if": {
         "field": "position",
-        "is": "Favours Fontara"
+        "is": "Favours us"
       },
       "then": [
         {
@@ -318,7 +321,7 @@
     {
       "if": {
         "field": "position",
-        "is": "Favours Fontara"
+        "is": "Favours us"
       },
       "then": [
         {
@@ -405,7 +408,7 @@
     {
       "if": {
         "field": "position",
-        "is": "Favours Fontara"
+        "is": "Favours us"
       },
       "then": [
         {

@@ -1,7 +1,7 @@
 {
   "id": "data-sharing-check",
   "name": "Data Sharing Check",
-  "description": "Before Fontara shares data with a vendor or partner: the data's classification on page one; restricted data opens a second page for the impact assessment.",
+  "description": "Before we share data with a vendor or partner: the data's classification on page one; restricted data opens a second page for the impact assessment.",
   "pages": [
     {
       "title": "Data sharing",

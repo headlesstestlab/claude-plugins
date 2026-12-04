@@ -34,24 +34,27 @@
     "Employee",
     "Fontara"
   ],
+  "signerLabels": {
+    "Fontara": "Company"
+  },
   "body": [
     {
       "title": "EMPLOYEE CONFIDENTIALITY AND INVENTION ASSIGNMENT AGREEMENT"
     },
     {
-      "p": "This Agreement is entered into as of {{effective}} between Fontara, Inc., a Delaware corporation (\"Fontara\"), and **{{employee}}** (\"Employee\"), in consideration of Employee’s employment."
+      "p": "This Agreement is entered into as of {{effective}} between Fontara, Inc., a Delaware corporation with its principal place of business at 1500 Harbor Boulevard, Suite 1200, San Francisco, CA 94111 (the \"Company\"), and **{{employee}}** (\"Employee\"), in consideration of Employee’s employment."
     },
     {
       "h": "1. Confidential Information"
     },
     {
-      "p": "Employee will hold Fontara’s Confidential Information — non-public technical, business, customer and personnel information — in strict confidence during and after employment, and use it only for Fontara’s benefit."
+      "p": "Employee will hold the Company’s Confidential Information — non-public technical, business, customer and personnel information — in strict confidence during and after employment, and use it only for the Company’s benefit."
     },
     {
       "h": "2. Protected Rights"
     },
     {
-      "p": "Nothing in this Agreement prevents Employee from filing a charge with, reporting possible violations of law to, or participating in an investigation by the Equal Employment Opportunity Commission, the National Labor Relations Board, the Securities and Exchange Commission or any other government agency; from discussing or disclosing information about unlawful acts in the workplace, such as harassment or discrimination or any other conduct that Employee has reason to believe is unlawful; or from discussing wages and other terms and conditions of employment. Employee need not notify Fontara before doing so."
+      "p": "Nothing in this Agreement prevents Employee from filing a charge with, reporting possible violations of law to, or participating in an investigation by the Equal Employment Opportunity Commission, the National Labor Relations Board, the Securities and Exchange Commission or any other government agency; from discussing or disclosing information about unlawful acts in the workplace, such as harassment or discrimination or any other conduct that Employee has reason to believe is unlawful; or from discussing wages and other terms and conditions of employment. Employee need not notify the Company before doing so."
     },
     {
       "h": "3. Defend Trade Secrets Act Notice"
@@ -63,7 +66,7 @@
       "h": "4. Disclosure and Assignment of Inventions"
     },
     {
-      "p": "Employee will promptly disclose to Fontara in writing every invention Employee conceives or reduces to practice during employment, including any Employee believes is excluded below, so that Fontara can assess it. Employee assigns to Fontara all inventions Employee conceives or reduces to practice during employment that relate to Fontara’s business or result from work for Fontara, except inventions that qualify for protection under California Labor Code section 2870 (set out in Exhibit B) or a similar law, which this Agreement does not cover."
+      "p": "Employee will promptly disclose to the Company in writing every invention Employee conceives or reduces to practice during employment, including any Employee believes is excluded below, so that the Company can assess it. Employee assigns to the Company all inventions Employee conceives or reduces to practice during employment that relate to the Company’s business or result from work for the Company, except inventions that qualify for protection under California Labor Code section 2870 (set out in Exhibit B) or a similar law, which this Agreement does not cover."
     },
     {
       "h": "5. Prior Inventions"
@@ -75,19 +78,19 @@
       "h": "6. Power of Attorney and Moral Rights"
     },
     {
-      "p": "If Fontara cannot obtain Employee's signature on a document needed to perfect or record its rights in an assigned invention, Employee irrevocably appoints Fontara and its authorized officers as Employee's agent and attorney-in-fact to sign and file that document on Employee's behalf. To the extent the law permits, Employee waives, and will not assert against Fontara or its licensees, any moral rights in assigned inventions and works."
+      "p": "If the Company cannot obtain Employee's signature on a document needed to perfect or record its rights in an assigned invention, Employee irrevocably appoints the Company and its authorized officers as Employee's agent and attorney-in-fact to sign and file that document on Employee's behalf. To the extent the law permits, Employee waives, and will not assert against the Company or its licensees, any moral rights in assigned inventions and works."
     },
     {
       "h": "7. Non-Solicitation"
     },
     {
-      "p": "For {{nonsolicit}} months after employment ends, Employee will not solicit any Fontara employee to leave Fontara, to the extent the law permits."
+      "p": "For {{nonsolicit}} months after employment ends, Employee will not solicit any Company employee to leave the Company, to the extent the law permits."
     },
     {
       "h": "8. Return of Property"
     },
     {
-      "p": "When employment ends, Employee will return all Fontara property and documents and delete Fontara information from personal devices."
+      "p": "When employment ends, Employee will return all Company property and documents and delete Company information from personal devices."
     },
     {
       "h": "9. At-Will Employment"

@@ -24,7 +24,7 @@
         {
           "key": "requester_email",
           "type": "email",
-          "label": "Your Fontara email",
+          "label": "Your work email",
           "required": true
         },
         {
@@ -32,7 +32,10 @@
           "type": "radio",
           "label": "You are a",
           "options": [
-            "Fontara employee",
+            {
+              "label": "Employee",
+              "value": "Fontara_employee"
+            },
             "Contractor or consultant"
           ],
           "required": true
@@ -40,7 +43,7 @@
         {
           "key": "sponsor_email",
           "type": "email",
-          "label": "Your Fontara sponsor",
+          "label": "Your sponsor",
           "required": true
         },
         {
@@ -125,8 +128,8 @@
           "type": "text",
           "label": "GitHub organisation and team",
           "required": true,
-          "placeholder": "fontara/platform-payments",
-          "example": "fontara/platform-payments"
+          "placeholder": "acme/platform-payments",
+          "example": "acme/platform-payments"
         },
         {
           "key": "aws_role",
@@ -177,7 +180,7 @@
             },
             {
               "label": "Internal",
-              "description": "For Fontara staff: plans, policies, internal tools."
+              "description": "For staff: plans, policies, internal tools."
             },
             {
               "label": "Confidential",
@@ -212,7 +215,7 @@
             {
               "key": "priv_ack",
               "type": "checkbox",
-              "label": "I have read Fontara's Privileged Access Policy. I will use this access only for the tasks above, from a managed device with MFA, and I accept that privileged sessions are logged and reviewed every quarter.",
+              "label": "I have read the Privileged Access Policy. I will use this access only for the tasks above, from a managed device with MFA, and I accept that privileged sessions are logged and reviewed every quarter.",
               "options": [
                 "I acknowledge"
               ],

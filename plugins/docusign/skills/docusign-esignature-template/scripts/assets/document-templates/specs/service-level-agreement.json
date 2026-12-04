@@ -5,7 +5,7 @@
   "agreementType": "Subscription",
   "fields": {
     "fontara_entity": {
-      "label": "Fontara contracting entity",
+      "label": "Contracting entity",
       "type": "select",
       "options": [
         "Fontara, Inc.",
@@ -73,12 +73,15 @@
     "Customer",
     "Fontara"
   ],
+  "signerLabels": {
+    "Fontara": "Vendor"
+  },
   "body": [
     {
       "title": "SERVICE LEVEL AGREEMENT"
     },
     {
-      "p": "This Service Level Agreement (this \"SLA\") is effective {{effective}} and forms part of the {{agreement}} (the \"Agreement\") between {{fontara_entity}} (\"Vendor\") and **{{customer}}**, {{customer_entity}} with its principal place of business at {{customer_address}}, {{customer_city}}, {{customer_region}} {{customer_postal}} (\"Customer\"). It applies to the Fontara platform subscription services under the Agreement (the \"Services\")."
+      "p": "This Service Level Agreement (this \"SLA\") is effective {{effective}} and forms part of the {{agreement}} (the \"Agreement\") between {{fontara_entity}} (\"Vendor\") and **{{customer}}**, {{customer_entity}} with its principal place of business at {{customer_address}}, {{customer_city}}, {{customer_region}} {{customer_postal}} (\"Customer\"). It applies to Vendor's platform subscription services under the Agreement (the \"Services\")."
     },
     {
       "h": "1. Availability Commitment"

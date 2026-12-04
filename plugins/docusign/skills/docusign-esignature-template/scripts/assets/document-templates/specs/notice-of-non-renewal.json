@@ -5,7 +5,7 @@
   "description": "A one-signature letter from the company ending a vendor agreement: non-renewal, termination for convenience, or for breach with a cure period — the clause relied on, the end date and a data-return request.",
   "fields": {
     "fontara_entity": {
-      "label": "Fontara contracting entity",
+      "label": "Contracting entity",
       "type": "select",
       "options": [
         "Fontara, Inc.",
@@ -97,7 +97,7 @@
       "type": "number"
     },
     "data_return": {
-      "label": "Request return of Fontara data",
+      "label": "Request return of our data",
       "type": "select",
       "options": [
         "Yes",
@@ -110,6 +110,9 @@
     "Fontara",
     "Counterparty"
   ],
+  "signerLabels": {
+    "Fontara": "Company"
+  },
   "body": [
     {
       "if": {
@@ -163,7 +166,7 @@
       },
       "then": [
         {
-          "p": "Under Section {{section}} of the Agreement, {{fontara_entity}} (\"Fontara\") gives notice that it will not renew the Agreement. The Agreement will expire at the end of its current term on {{end_date}}, and Fontara does not consent to any automatic renewal or extension of it."
+          "p": "Under Section {{section}} of the Agreement, {{fontara_entity}} (the \"Company\") gives notice that it will not renew the Agreement. The Agreement will expire at the end of its current term on {{end_date}}, and the Company does not consent to any automatic renewal or extension of it."
         }
       ]
     },
@@ -174,7 +177,7 @@
       },
       "then": [
         {
-          "p": "Under Section {{section}} of the Agreement, {{fontara_entity}} (\"Fontara\") terminates the Agreement for convenience, with effect on {{end_date}}."
+          "p": "Under Section {{section}} of the Agreement, {{fontara_entity}} (the \"Company\") terminates the Agreement for convenience, with effect on {{end_date}}."
         }
       ]
     },
@@ -185,12 +188,12 @@
       },
       "then": [
         {
-          "p": "Under Section {{section}} of the Agreement, {{fontara_entity}} (\"Fontara\") gives notice of the following material breach of the Agreement: {{breach}}. Unless the breach is cured within {{cure_days}} days after the date of this notice, the Agreement terminates on {{end_date}} without further notice."
+          "p": "Under Section {{section}} of the Agreement, {{fontara_entity}} (the \"Company\") gives notice of the following material breach of the Agreement: {{breach}}. Unless the breach is cured within {{cure_days}} days after the date of this notice, the Agreement terminates on {{end_date}} without further notice."
         }
       ]
     },
     {
-      "p": "Each party remains bound by the Agreement until it ends. Please send Fontara a final invoice for amounts accrued through that date."
+      "p": "Each party remains bound by the Agreement until it ends. Please send the Company a final invoice for amounts accrued through that date."
     },
     {
       "if": {
@@ -199,12 +202,12 @@
       },
       "then": [
         {
-          "p": "As the Agreement provides, please return all Fontara data in a commonly used, machine-readable format within 30 days after the Agreement ends, then delete all copies and certify the deletion to Fontara in writing."
+          "p": "As the Agreement provides, please return all Company data in a commonly used, machine-readable format within 30 days after the Agreement ends, then delete all copies and certify the deletion to the Company in writing."
         }
       ]
     },
     {
-      "p": "This notice is given without prejudice to Fontara's rights and remedies under the Agreement and at law, all of which are reserved."
+      "p": "This notice is given without prejudice to the Company's rights and remedies under the Agreement and at law, all of which are reserved."
     },
     {
       "p": "Sincerely,"

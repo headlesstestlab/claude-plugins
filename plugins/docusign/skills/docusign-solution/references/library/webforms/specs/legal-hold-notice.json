@@ -20,7 +20,7 @@
         {
           "key": "requester_email",
           "type": "email",
-          "label": "Your Fontara email",
+          "label": "Your work email",
           "required": true
         }
       ]

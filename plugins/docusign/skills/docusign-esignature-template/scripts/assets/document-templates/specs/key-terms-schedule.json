@@ -5,7 +5,7 @@
   "description": "A one-page schedule to a services agreement that states its key commercial terms — initial term, renewal, notice periods, late fee and price cap — each bound to Docusign's standard agreement field, so Agreement Manager reads them from the signed copy.",
   "fields": {
     "fontara_entity": {
-      "label": "Fontara contracting entity",
+      "label": "Contracting entity",
       "type": "select",
       "options": [
         "Fontara, Inc.",
@@ -95,12 +95,15 @@
     "Customer",
     "Fontara"
   ],
+  "signerLabels": {
+    "Fontara": "Vendor"
+  },
   "body": [
     {
       "title": "KEY TERMS SCHEDULE"
     },
     {
-      "p": "This schedule forms part of the services agreement between {{fontara_entity}} (\"Fontara\") and **{{customer}}** dated {{effective}}."
+      "p": "This schedule forms part of the services agreement between {{fontara_entity}} (\"Vendor\") and **{{customer}}** dated {{effective}}."
     },
     {
       "h": "Term and renewal"
@@ -118,7 +121,7 @@
       "h": "Fees"
     },
     {
-      "p": "Late payments bear a fee of {{late_fee}}% per month. On each renewal Fontara may raise its prices by at most {{price_cap}}%."
+      "p": "Late payments bear a fee of {{late_fee}}% per month. On each renewal Vendor may raise its prices by at most {{price_cap}}%."
     },
     {
       "sign": "Customer"

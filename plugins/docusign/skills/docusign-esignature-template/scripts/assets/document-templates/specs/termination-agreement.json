@@ -5,7 +5,7 @@
   "agreementType": "Termination",
   "fields": {
     "fontara_entity": {
-      "label": "Fontara contracting entity",
+      "label": "Contracting entity",
       "type": "select",
       "options": [
         "Fontara, Inc.",
@@ -62,7 +62,7 @@
       "type": "select",
       "options": [
         "Balanced",
-        "Favours Fontara",
+        "Favours us",
         "Favours the counterparty"
       ],
       "required": true,
@@ -79,6 +79,9 @@
     "Customer",
     "Fontara"
   ],
+  "signerLabels": {
+    "Fontara": "Vendor"
+  },
   "body": [
     {
       "title": "TERMINATION AGREEMENT"
@@ -109,7 +112,7 @@
     {
       "if": {
         "field": "position",
-        "is": "Favours Fontara"
+        "is": "Favours us"
       },
       "then": [
         {
@@ -145,7 +148,7 @@
     {
       "if": {
         "field": "position",
-        "is": "Favours Fontara"
+        "is": "Favours us"
       },
       "then": [
         {
@@ -165,7 +168,7 @@
       ]
     },
     {
-      "p": "Initials acknowledging Section 3 (Mutual Release of Claims) — Customer: [[initials:Customer]]   Fontara: [[initials:Fontara]]"
+      "p": "Initials acknowledging Section 3 (Mutual Release of Claims) — Customer: [[initials:Customer]]   Vendor: [[initials:Fontara]]"
     },
     {
       "h": "4. Obligations Surviving Termination"

@@ -5,7 +5,7 @@
   "agreementType": "ReleaseWaiver",
   "fields": {
     "fontara_entity": {
-      "label": "Fontara contracting entity",
+      "label": "Contracting entity",
       "type": "select",
       "options": [
         "Fontara, Inc.",
@@ -29,7 +29,7 @@
         "€"
       ],
       "required": true,
-      "description": "The signing entity’s: US$ for Fontara, Inc., £ for Fontara UK Ltd, € for Fontara Europe Ltd"
+      "description": "The signing entity’s: US$ for the US entity, £ for the UK entity, € for the Europe entity"
     },
     "effective": {
       "bind": {
@@ -89,7 +89,7 @@
       "label": "Who pays",
       "type": "select",
       "options": [
-        "Fontara pays",
+        "We pay",
         "Counterparty pays"
       ],
       "required": true
@@ -115,7 +115,7 @@
       "type": "select",
       "options": [
         "Balanced",
-        "Favours Fontara",
+        "Favours us",
         "Favours the counterparty"
       ],
       "required": true,
@@ -126,12 +126,15 @@
     "Counterparty",
     "Fontara"
   ],
+  "signerLabels": {
+    "Fontara": "Company"
+  },
   "body": [
     {
       "title": "SETTLEMENT AGREEMENT AND RELEASE"
     },
     {
-      "p": "This Settlement Agreement and Release (this \"Release\"), effective {{effective}}, is between {{fontara_entity}} (\"Fontara\"), and **{{counterparty}}**, {{counterparty_entity}} with its principal place of business at {{counterparty_address}}, {{counterparty_city}}, {{counterparty_region}} {{counterparty_postal}} (\"Counterparty\")."
+      "p": "This Settlement Agreement and Release (this \"Release\"), effective {{effective}}, is between {{fontara_entity}} (the \"Company\"), and **{{counterparty}}**, {{counterparty_entity}} with its principal place of business at {{counterparty_address}}, {{counterparty_city}}, {{counterparty_region}} {{counterparty_postal}} (\"Counterparty\")."
     },
     {
       "p": "Background. The parties are party to the {{agreement}} (the \"Agreement\", and the services under it the \"Services\"). A dispute arose between them concerning {{dispute}}, which is the subject of the proceeding captioned {{case_name}}, No. {{case_number}}, pending in {{court}} (the \"Action\"). The parties wish to settle the Action and all claims arising out of the Agreement, without any admission of liability, on the terms of this Release."
@@ -142,11 +145,11 @@
     {
       "if": {
         "field": "payer",
-        "is": "Fontara pays"
+        "is": "We pay"
       },
       "then": [
         {
-          "p": "Within 15 business days after the later of the effective date of this Release and receipt of Counterparty's payment instructions and tax forms, Fontara shall pay Counterparty {{currency}}{{amount}} by wire transfer (the \"Settlement Payment\")."
+          "p": "Within 15 business days after the later of the effective date of this Release and receipt of Counterparty's payment instructions and tax forms, the Company shall pay Counterparty {{currency}}{{amount}} by wire transfer (the \"Settlement Payment\")."
         }
       ]
     },
@@ -157,7 +160,7 @@
       },
       "then": [
         {
-          "p": "Within 15 business days after the later of the effective date of this Release and receipt of Fontara's payment instructions, Counterparty shall pay Fontara {{currency}}{{amount}} by wire transfer (the \"Settlement Payment\")."
+          "p": "Within 15 business days after the later of the effective date of this Release and receipt of the Company's payment instructions, Counterparty shall pay the Company {{currency}}{{amount}} by wire transfer (the \"Settlement Payment\")."
         }
       ]
     },
@@ -217,11 +220,11 @@
     {
       "if": {
         "field": "position",
-        "is": "Favours Fontara"
+        "is": "Favours us"
       },
       "then": [
         {
-          "p": "Fontara releases Counterparty only from claims for fees, service credits and delay that Fontara knew of and that arose before the effective date of this Release. Counterparty, for itself and its affiliates, releases Fontara and its affiliates, officers and employees from all claims arising out of the Agreement before that date, including any claim for unpaid or unbilled fees."
+          "p": "The Company releases Counterparty only from claims for fees, service credits and delay that the Company knew of and that arose before the effective date of this Release. Counterparty, for itself and its affiliates, releases the Company and its affiliates, officers and employees from all claims arising out of the Agreement before that date, including any claim for unpaid or unbilled fees."
         }
       ]
     },
@@ -232,7 +235,7 @@
       },
       "then": [
         {
-          "p": "Fontara, for itself and its affiliates, successors and assigns, releases Counterparty and its affiliates, officers, employees and subcontractors from all claims arising out of or relating to the Agreement or the Services before the effective date of this Release, including claims for service credits, refunds, data loss and defective deliverables. Counterparty releases Fontara only from claims for fees that Fontara has paid in full."
+          "p": "The Company, for itself and its affiliates, successors and assigns, releases Counterparty and its affiliates, officers, employees and subcontractors from all claims arising out of or relating to the Agreement or the Services before the effective date of this Release, including claims for service credits, refunds, data loss and defective deliverables. Counterparty releases the Company only from claims for fees that the Company has paid in full."
         }
       ]
     },
@@ -253,11 +256,11 @@
     {
       "if": {
         "field": "position",
-        "is": "Favours Fontara"
+        "is": "Favours us"
       },
       "then": [
         {
-          "p": "The release does not cover any claim for indemnification, breach of confidentiality, data-protection or security obligations, infringement, defects in deliverables, fraud or willful misconduct, whenever it arises, or any claim Fontara notified to Counterparty in writing before the effective date of this Release. Counterparty's warranties and indemnities under the Agreement continue in full."
+          "p": "The release does not cover any claim for indemnification, breach of confidentiality, data-protection or security obligations, infringement, defects in deliverables, fraud or willful misconduct, whenever it arises, or any claim the Company notified to Counterparty in writing before the effective date of this Release. Counterparty's warranties and indemnities under the Agreement continue in full."
         }
       ]
     },
@@ -268,7 +271,7 @@
       },
       "then": [
         {
-          "p": "The release excludes only Counterparty's claims for unpaid fees, Fontara's confidentiality and payment obligations under the Agreement, and any claim that cannot be released by law. No other claim of Fontara, including any claim for indemnification, data loss or a security incident, survives the effective date of this Release."
+          "p": "The release excludes only Counterparty's claims for unpaid fees, the Company's confidentiality and payment obligations under the Agreement, and any claim that cannot be released by law. No other claim of the Company, including any claim for indemnification, data loss or a security incident, survives the effective date of this Release."
         }
       ]
     },
@@ -312,7 +315,7 @@
       ]
     },
     {
-      "p": "Initials acknowledging Section 5 (Waiver of Unknown Claims) — Counterparty: [[initials:Counterparty]]   Fontara: [[initials:Fontara]]"
+      "p": "Initials acknowledging Section 5 (Waiver of Unknown Claims) — Counterparty: [[initials:Counterparty]]   Company: [[initials:Fontara]]"
     },
     {
       "h": "6. Covenant Not to Sue"
@@ -409,7 +412,7 @@
         "case_name": "Momentum Driver v. Fontara, Inc.",
         "case_number": "2027-L-004512",
         "court": "the Circuit Court of Cook County, Illinois",
-        "payer": "Fontara pays",
+        "payer": "We pay",
         "amount": "125000",
         "allocation": "payment of disputed fees",
         "fontara_entity": "Fontara, Inc.",

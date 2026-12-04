@@ -94,15 +94,39 @@ function holds(c, v) {
 // below its top, at the anchor (as a signature's is), so with offset 0 it rose over the line above the mark: +30
 // moves it down into the mark (gym-membership-agreement-loc01's placement gate, 2026-11-01).
 const Y = { signHere: '0', initialHere: '30', signerAttachment: '0', checkbox: '-1', radio: '-1', default: '-16',
-    // An INLINE slot (a blank in running text) holds its token at the slot's TOP, not on a rule below it:
-    // with the signature-block offset its tab rode a whole line high, over the text above (measured in
-    // the draft's own tagging view, 2026-10-24). Its tab is also as wide as the blank, no wider.
-    slot: '-6' };
+    // Where a typed value PRINTS (completed PDFs, Test 8, 2026-12-03, docs/ESIGN-TEMPLATES.md 'Where a value prints'):
+    // Docusign puts a tab's top 9pt above its token's baseline plus this offset, and a TimesNewRoman 11 value's
+    // baseline 13.55pt below the top (Name and Date signed: 11.3pt). These offsets put the value's baseline about
+    // 2.5-3pt above its underline, as the body's own words sit: an inline blank's underline is 3.4pt below the token's
+    // baseline, a signature-block rule 1.9pt. (Before: -6 and -16 printed 5.7-7.4pt and 13-19pt above the line.)
+    slot: '-4', fullName: '-3', dateSigned: '-3', title: '-5', company: '-5', email: '-5' };
+/** A value prints 4.4pt right of its tab's left edge (Name and Date signed: 2.1pt), the tab 2.2pt right of its token: these
+ * put the value's first letter on the blank's left edge. Checkbox and radio: the box sits 4pt right of its token. */
+const X = { checkbox: '-4', radio: '-4', slot: '-6', title: '-6', company: '-6', email: '-6', fullName: '-4', dateSigned: '-4' };
+/** Every value a signer or sender types prints in this font: Docusign keeps no Georgia (it stores 'Georgia' as
+ * timesnewroman), and Times 11 matches the body's Georgia 10.5 best (x-height). A value set through the API without a
+ * font prints in the account default (LucidaConsole), so callers that fill tabs keep these. */
+export const TAB_FONT = { font: 'TimesNewRoman', fontSize: 'size11' };
 /** A blank's width in points: `.slot` is 1.9in, `.slot.cell` 1.2in (see the stylesheet below). */
-const SLOT_W = { field: '134', cell: '84', wide: '242' };
+const SLOT_W = { field: '134', cell: '84', wide: '242', line: '476' };
 /** Data Verification field groups as the editor saves them (assets/esign-templates/data-verification.json, harvest B10-6). */
 let dvCache;
 const dataVerification = () => (dvCache ??= JSON.parse(fs.readFileSync(path.join(ROOT, 'assets', 'esign-templates', 'data-verification.json'), 'utf8')));
+/** The house's legal entities (assets/company.json): a variant dropdown printing one of them is the house as a party. */
+let houseCache;
+const houseEntities = () => (houseCache ??= JSON.parse(fs.readFileSync(path.join(ROOT, 'assets', 'company.json'), 'utf8')).entities);
+/**
+ * A locked text tab's place: a long value (a party's description) gets lines of its own across the text width, since a tab
+ * does not reflow the words after it; a short one an inline box. Widths in points, Georgia 10pt at about 5.2pt a
+ * character; a party's room also takes a 40-character longer company name.
+ */
+const TEXT_W = 470;
+const fixedBox = (value, party) => {
+    const chars = value.length + (party ? 40 : 2);
+    if (value.length <= 40)
+        return { width: Math.ceil(chars * 5.2) + 6, lines: 1 };
+    return { width: TEXT_W, lines: Math.ceil((chars * 5.2) / TEXT_W) };
+};
 /**
  * A field token's options after its label, `;`-separated: `width=240`, `pattern=^\d{9}$`, `message=9 digits`,
  * `tooltip=…`, `maxLength=9`, `conceal` (masks the value on the document). → the tab's REST properties.
@@ -196,6 +220,10 @@ export function buildEsignTemplate(spec, o = {}) {
     // for an anchor, so /e001/ in two documents would be one tab placed twice.
     const anchors = [];
     let payer;
+    for (const t of spec.lockedText ?? [])
+        if (!t.text || !t.label)
+            err('lockedText: each entry has a text and a label');
+    const lockedFound = new Set();
     const renderDocument = (p, dt, n) => {
         const variant = p.variant ?? {};
         const fields = dt.fields;
@@ -245,7 +273,15 @@ export function buildEsignTemplate(spec, o = {}) {
         // A blank sized for the value it will hold: a text tab grows to fit its value and would run over
         // the words after a short blank, so a field whose example value is long gets a wide blank.
         const examples = (dt.examples?.[0]?.values ?? {});
+        // A wide blank holds about 44 characters of Times 11; a longer value gets a blank across the text width, on a line of
+        // its own, so it never runs over the words after it or past the margin.
         const wide = (k) => String(examples[k] ?? '').length > 24;
+        const line = (k) => String(examples[k] ?? '').length > 44;
+        // Styled inline, so a document without such a blank prints as before.
+        const slotClass = (k) => (line(k) ? 'slot" style="display: block; min-width: 0' : wide(k) ? 'slot wide' : 'slot');
+        // Punctuation right after such a blank stays on the blank's line, at its end, not alone on the next line.
+        const lineBlank = /<span class="slot" style="display: block; min-width: 0">(<span class="a">\/e\d+\/<\/span>)<\/span>([.,;:)]+)/g;
+        const keepPunctuation = (h) => h.replace(lineBlank, '<span style="display: flex"><span class="slot" style="flex: 1">$1</span>$2</span>');
         const slot = (k) => {
             if (!fields[k])
                 err(`the body uses {{${k}}}, which is not a field`);
@@ -253,11 +289,11 @@ export function buildEsignTemplate(spec, o = {}) {
                 return printed(k);
             const f = fields[k];
             if (ownerOf(k) === 'sender')
-                return `<span class="slot${wide(k) ? ' wide' : ''}">${mint({ kind: 'prefill', role: '', label: k, required: f.required !== false, inline: true, wide: wide(k) })}</span>`;
+                return `<span class="${slotClass(k)}">${mint({ kind: 'prefill', role: '', label: k, required: f.required !== false, inline: true, wide: wide(k), line: line(k) })}</span>`;
             const opts = p.radios?.[k];
             if (opts)
                 return opts.map((op) => `<span style="white-space: nowrap"><span class="box">${mint({ kind: 'radio', role: ownerOf(k), label: op, group: k, required: f.required !== false, options: opts })}</span> ${esc(op)}</span>`).join(' &#160; ');
-            return `<span class="slot${wide(k) ? ' wide' : ''}">${mint({ kind: 'text', role: ownerOf(k), label: f.label ?? k, field: k, required: f.required !== false, wide: wide(k) })}</span>`;
+            return `<span class="${slotClass(k)}">${mint({ kind: 'text', role: ownerOf(k), label: f.label ?? k, field: k, required: f.required !== false, wide: wide(k), line: line(k) })}</span>`;
         };
         const token = (t) => {
             const m = /^\[\[([a-z]+)(\?)?:([^\]]+)\]\]$/.exec(t);
@@ -327,15 +363,43 @@ export function buildEsignTemplate(spec, o = {}) {
                 default: return err(`unknown signer field [[${type}…]]`);
             }
         };
-        /** Inline text: **bold**, {{field}}, [[signer field]]. */
+        // Locked text (spec lockedText, and a variant dropdown that prints a house entity's description: the house as a party).
+        // A sender field (prefill tab) with its value: no recipient owns or changes it, and every recipient sees it on the page.
+        const raw = (k) => { const f = fields[k]; const v = variant[k]; return f.type === 'select' ? (f.optionValues?.[v] ?? v) : v; };
+        const locked = [
+            ...Object.keys(variant).filter((k) => fields[k]?.type === 'select' && fields[k].optionValues && houseEntities().some((e) => raw(k).startsWith(e))).map((k) => ({ text: raw(k), label: n > 1 ? `${k} ${n}` : k, party: true })),
+            ...(spec.lockedText ?? []).map((t) => ({ ...t, party: houseEntities().some((e) => (t.value ?? t.text).startsWith(e)) })),
+        ].sort((a, b) => b.text.length - a.text.length);
+        const fixedTab = (t) => {
+            const value = t.value ?? t.text;
+            const other = anchors.find((a) => a.kind === 'fixed' && a.label === t.label && a.value !== value);
+            if (other)
+                err(`lockedText: the label "${t.label}" holds "${other.value}" and "${value}" — one label, one value`);
+            lockedFound.add(t.text);
+            const box = fixedBox(value, t.party);
+            const a = mint({ kind: 'fixed', role: '', label: t.label, required: false, inline: true, value, ...box });
+            // Room for the tab, the token at its top as in a slot: lines of their own (a party's description), or an inline box.
+            // Styled inline, so a document without locked text prints as before.
+            return box.lines > 1 ? `<span style="display: block; height: ${box.lines * 14}pt; line-height: 1">${a}</span>`
+                : `<span style="display: inline-block; min-width: ${box.width}pt; height: 1.15em; vertical-align: baseline; line-height: 1">${a}</span>`;
+        };
+        const PLACEHOLDER = String.raw `\{\{\s*[A-Za-z][A-Za-z0-9_]*\s*\}\}|\[\[[a-z]+\??:[^\]]+\]\]`;
+        const splitter = new RegExp(`(${[...locked.map((t) => t.text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), PLACEHOLDER].join('|')})`);
+        /** Inline text: **bold**, {{field}}, [[signer field]], locked text. */
         // Bold around a placeholder (`**{{customer}}**`) would split across the slot and print as asterisks: a slot is never bold.
-        const inline = (s0) => s0.replace(/\*\*(\{\{\s*[A-Za-z][A-Za-z0-9_]*\s*\}\})\*\*/g, '$1').split(/(\{\{\s*[A-Za-z][A-Za-z0-9_]*\s*\}\}|\[\[[a-z]+\??:[^\]]+\]\])/).map((part) => {
+        // A field the variant fixes is put in as text first, so locked text can run across it ("{{currency}}2,000,000").
+        const inline = (s0) => s0.replace(/\*\*(\{\{\s*[A-Za-z][A-Za-z0-9_]*\s*\}\})\*\*/g, '$1')
+            .replace(/\{\{\s*([A-Za-z][A-Za-z0-9_]*)\s*\}\}/g, (all, k) => (fields[k] && variant[k] !== undefined && locked.length ? raw(k) : all))
+            .split(splitter).map((part, i) => {
+            if (i % 2 === 0)
+                return esc(part).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+            const t = locked.find((x) => x.text === part);
+            if (t)
+                return fixedTab(t);
             const f = /^\{\{\s*([A-Za-z][A-Za-z0-9_]*)\s*\}\}$/.exec(part);
             if (f)
                 return slot(f[1]);
-            if (part.startsWith('[['))
-                return token(part);
-            return esc(part).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+            return token(part);
         }).join('');
         const html = [];
         const renderSign = (b) => {
@@ -343,7 +407,7 @@ export function buildEsignTemplate(spec, o = {}) {
             if (!roles.includes(r))
                 err(`a signature block for "${r}", which does not sign`);
             const line = (label, kind, tabLabel) => `<div class="sl"><div class="sline">${mint({ kind, role: r, label: tabLabel, required: true })}</div><div class="slabel">${esc(label)}</div></div>`;
-            html.push(`<div class="sig"><div class="who">${esc(r)}</div>${line('Signature', 'signHere', 'Signature')}${line('Name', 'fullName', 'Name')}${b.title ? line('Title', 'title', 'Title') : ''}${b.company ? line('Company', 'company', 'Company') : ''}${b.email ? line('Email', 'email', 'Email') : ''}${line('Date', 'dateSigned', 'Date signed')}</div>`);
+            html.push(`<div class="sig"><div class="who">${esc(dt.signerLabels?.[r] ?? r)}</div>${line('Signature', 'signHere', 'Signature')}${line('Name', 'fullName', 'Name')}${b.title ? line('Title', 'title', 'Title') : ''}${b.company ? line('Company', 'company', 'Company') : ''}${b.email ? line('Email', 'email', 'Email') : ''}${line('Date', 'dateSigned', 'Date signed')}</div>`);
         };
         const render = (bs) => {
             for (const b of bs) {
@@ -423,12 +487,15 @@ export function buildEsignTemplate(spec, o = {}) {
   .slabel { font-size: 8pt; color: #555; margin-bottom: .08in; }
 </style></head>
 <body>
-${html.join('\n')}
+${keepPunctuation(html.join('\n'))}
 </body></html>
 `;
         return { title, html: html_ };
     };
     const docs = parts.map((p, k) => renderDocument(p, dts[k], k + 1));
+    for (const t of spec.lockedText ?? [])
+        if (!lockedFound.has(t.text))
+            err(`lockedText "${t.text}" is printed nowhere in the documents`);
     // A role whose every line sits in rules the variant leaves out (the Co-Buyer of a "One buyer" variant) is not a
     // recipient of this template: one document template gives a template per signer count (row optional-extra-signer).
     const roles = declared.filter((r) => anchors.some((a) => a.role === r));
@@ -575,7 +642,6 @@ ${html.join('\n')}
         const tabs = {};
         const push = (type, t) => { const w = spec.tabWidths?.[t.tabLabel]; (tabs[type] ??= []).push(w ? { ...t, width: String(w) } : t); };
         const withProps = (a, t) => (a.props ? { ...t, ...a.props } : t);
-        const X = { checkbox: '-4', radio: '-4' };
         const at = (a, kind = a.kind) => ({ anchorString: a.anchor, anchorUnits: 'pixels', anchorXOffset: X[kind] ?? '0', anchorYOffset: Y[kind] ?? Y.default, anchorIgnoreIfNotPresent: 'false', documentId: String(a.doc), recipientId: recipientIdOf(r) });
         const groups = new Map();
         for (const a of anchors.filter((x) => x.role === r)) {
@@ -588,44 +654,44 @@ ${html.join('\n')}
                     push('initialHereTabs', { ...at(a), tabLabel: a.label, optional: a.required ? 'false' : 'true' });
                     break;
                 case 'fullName':
-                    push('fullNameTabs', { ...at(a), tabLabel: a.label });
+                    push('fullNameTabs', { ...at(a), tabLabel: a.label, ...TAB_FONT });
                     break;
                 case 'dateSigned':
-                    push('dateSignedTabs', { ...at(a), tabLabel: a.label });
+                    push('dateSignedTabs', { ...at(a), tabLabel: a.label, ...TAB_FONT });
                     break;
                 case 'title':
-                    push('titleTabs', { ...at(a), tabLabel: a.label, required: req });
+                    push('titleTabs', { ...at(a), tabLabel: a.label, required: req, ...TAB_FONT });
                     break;
                 case 'company':
-                    push('companyTabs', withProps(a, { ...at(a, a.inline ? 'slot' : 'company'), tabLabel: a.label, required: req, ...(a.inline ? { width: SLOT_W.field } : {}) }));
+                    push('companyTabs', withProps(a, { ...at(a, a.inline ? 'slot' : 'company'), tabLabel: a.label, required: req, ...TAB_FONT, ...(a.inline ? { width: SLOT_W.field } : {}) }));
                     break;
                 case 'email':
-                    push('emailTabs', withProps(a, { ...at(a, a.inline ? 'slot' : 'email'), tabLabel: a.label, required: req, ...(a.inline ? { width: SLOT_W.field } : {}) }));
+                    push('emailTabs', withProps(a, { ...at(a, a.inline ? 'slot' : 'email'), tabLabel: a.label, required: req, ...TAB_FONT, ...(a.inline ? { width: SLOT_W.field } : {}) }));
                     break;
                 case 'date':
-                    push('dateTabs', withProps(a, { ...at(a, 'slot'), tabLabel: a.label, required: req, width: SLOT_W.field }));
+                    push('dateTabs', withProps(a, { ...at(a, 'slot'), tabLabel: a.label, required: req, ...TAB_FONT, width: SLOT_W.field }));
                     break;
                 case 'formula':
-                    push('formulaTabs', { ...at(a, 'slot'), tabLabel: a.label, formula: spec.formulas[a.label].formula, roundDecimalPlaces: String(spec.formulas[a.label].decimals ?? 2), locked: 'true', required: 'false', hidden: 'false', width: SLOT_W.field });
+                    push('formulaTabs', { ...at(a, 'slot'), tabLabel: a.label, formula: spec.formulas[a.label].formula, roundDecimalPlaces: String(spec.formulas[a.label].decimals ?? 2), locked: 'true', required: 'false', hidden: 'false', ...TAB_FONT, width: SLOT_W.field });
                     break;
                 case 'number':
-                    push('numberTabs', withProps(a, { ...at(a, 'slot'), tabLabel: a.label, required: req, width: SLOT_W.field }));
+                    push('numberTabs', withProps(a, { ...at(a, 'slot'), tabLabel: a.label, required: req, ...TAB_FONT, width: SLOT_W.field }));
                     break;
                 case 'ssn':
-                    push('ssnTabs', withProps(a, { ...at(a, 'slot'), tabLabel: a.label, required: req, width: SLOT_W.field }));
+                    push('ssnTabs', withProps(a, { ...at(a, 'slot'), tabLabel: a.label, required: req, ...TAB_FONT, width: SLOT_W.field }));
                     break;
                 case 'dvAddress': {
                     const d = dataVerification().postalAddress[a.label];
                     // One extensionGroupId per placed group (the editor mints one), the same for the group's five tabs.
                     const groupId = crypto.createHash('sha256').update(`${spec.id}:${r}:postalAddress`).digest('hex').replace(/^(.{8})(.{4})(.{4})(.{4})(.{12}).*$/, '$1-$2-$3-$4-$5');
-                    push(d.tabs, { ...structuredClone(d.tab), ...at(a, 'slot'), width: d.tabs === 'listTabs' ? '156' : SLOT_W.field, extensionData: { extensionGroupId: groupId, ...d.tab.extensionData } });
+                    push(d.tabs, { ...structuredClone(d.tab), ...at(a, 'slot'), ...TAB_FONT, width: d.tabs === 'listTabs' ? '156' : SLOT_W.field, extensionData: { extensionGroupId: groupId, ...d.tab.extensionData } });
                     break;
                 }
                 case 'zip':
-                    push('zipTabs', withProps(a, { ...at(a, 'slot'), tabLabel: a.label, required: req, width: SLOT_W.field }));
+                    push('zipTabs', withProps(a, { ...at(a, 'slot'), tabLabel: a.label, required: req, ...TAB_FONT, width: SLOT_W.field }));
                     break;
                 case 'list':
-                    push('listTabs', { ...at(a, 'slot'), tabLabel: a.label, required: req, width: SLOT_W.field, listItems: a.options.map((x) => ({ text: x, value: x })) });
+                    push('listTabs', { ...at(a, 'slot'), tabLabel: a.label, required: req, ...TAB_FONT, width: SLOT_W.field, listItems: a.options.map((x) => ({ text: x, value: x })) });
                     break;
                 case 'stamp':
                     push('signHereTabs', { ...at(a, 'signerAttachment'), tabLabel: a.label, stampType: 'stamp', optional: a.required ? 'false' : 'true' });
@@ -670,12 +736,12 @@ ${html.join('\n')}
                     const amt = spec.payment.amount;
                     // A computed amount is a calculated field over the payer's number tabs; the line item reads it.
                     if (isFormula(amt))
-                        push('formulaTabs', { ...at(a, 'slot'), tabLabel: 'PaymentAmount', formula: amt.formula, roundDecimalPlaces: String(amt.decimals ?? 2), locked: 'true', required: 'false', hidden: 'false', font: 'georgia', fontSize: 'size10', width: SLOT_W.cell, height: '14' });
+                        push('formulaTabs', { ...at(a, 'slot'), tabLabel: 'PaymentAmount', formula: amt.formula, roundDecimalPlaces: String(amt.decimals ?? 2), locked: 'true', required: 'false', hidden: 'false', ...TAB_FONT, width: SLOT_W.cell, height: '14' });
                     else
-                        push('numberTabs', { ...at(a, 'slot'), tabLabel: 'PaymentAmount', ...(amt === 'per-envelope' ? {} : { value: String(amt) }), locked: 'true', required: 'true', font: 'georgia', fontSize: 'size10', width: SLOT_W.cell, height: '14' });
+                        push('numberTabs', { ...at(a, 'slot'), tabLabel: 'PaymentAmount', ...(amt === 'per-envelope' ? {} : { value: String(amt) }), locked: 'true', required: 'true', ...TAB_FONT, width: SLOT_W.cell, height: '14' });
                     break;
                 }
-                default: push('textTabs', withProps(a, { ...at(a, 'slot'), tabLabel: a.field ?? a.label, required: req, locked: a.field && spec.lockedFields?.includes(a.field) ? 'true' : 'false', font: 'georgia', fontSize: 'size10', width: a.cell ? SLOT_W.cell : a.wide ? SLOT_W.wide : SLOT_W.field, height: '14' }));
+                default: push('textTabs', withProps(a, { ...at(a, 'slot'), tabLabel: a.field ?? a.label, required: req, locked: a.field && spec.lockedFields?.includes(a.field) ? 'true' : 'false', ...TAB_FONT, width: a.cell ? SLOT_W.cell : a.line ? SLOT_W.line : a.wide ? SLOT_W.wide : SLOT_W.field, height: '14' }));
             }
         }
         if (groups.size)
@@ -775,7 +841,10 @@ ${html.join('\n')}
         documents: docs.map((d, k) => {
             const pdf = o.pdfs?.[k];
             const title = k === 0 ? name : d.title;
-            const prefill = anchors.filter((a) => a.kind === 'prefill' && a.doc === k + 1).map((a) => ({ anchorString: a.anchor, anchorUnits: 'pixels', anchorXOffset: '0', anchorYOffset: Y.default, anchorIgnoreIfNotPresent: 'false', documentId: String(k + 1), tabLabel: a.label, required: a.required ? 'true' : 'false' }));
+            // A sender field sits in a blank like a signer's text tab, its token at the blank's top: the slot offsets and font.
+            const prefill = anchors.filter((a) => (a.kind === 'prefill' || a.kind === 'fixed') && a.doc === k + 1).map((a) => ({ anchorString: a.anchor, anchorUnits: 'pixels', anchorXOffset: X.slot, anchorYOffset: Y.slot, anchorIgnoreIfNotPresent: 'false', documentId: String(k + 1), tabLabel: a.label, required: a.required ? 'true' : 'false', ...TAB_FONT,
+                // Locked text: the value prints on the page as the body's own words would.
+                ...(a.kind === 'fixed' ? { value: a.value, width: String(a.width), height: String(a.lines * 14) } : a.line ? { width: SLOT_W.line } : {}) }));
             return { documentId: String(k + 1), name: `${title.replace(/[^\w\s().,-]/g, '')}.pdf`, fileExtension: 'pdf', order: String(k + 1), ...(pdf ? { documentBase64: pdf.toString('base64') } : {}), ...(prefill.length ? { tabs: { prefillTabs: { textTabs: prefill } } } : {}) };
         }),
         recipients: {

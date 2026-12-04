@@ -57,18 +57,21 @@
     "Employee",
     "Fontara"
   ],
+  "signerLabels": {
+    "Fontara": "Company"
+  },
   "body": [
     {
       "title": "SEPARATION AGREEMENT AND GENERAL RELEASE"
     },
     {
-      "p": "This Agreement is between Fontara, Inc., a Delaware corporation (\"Fontara\"), and **{{employee}}** (\"Employee\"). Employee’s employment ends on {{separation}} (the \"Separation Date\"). Fontara will pay Employee’s final wages and accrued, unused paid time off on the Separation Date whether or not Employee signs this Agreement."
+      "p": "This Agreement is between Fontara, Inc., a Delaware corporation (the \"Company\"), and **{{employee}}** (\"Employee\"). Employee’s employment ends on {{separation}} (the \"Separation Date\"). The Company will pay Employee’s final wages and accrued, unused paid time off on the Separation Date whether or not Employee signs this Agreement."
     },
     {
       "h": "1. Severance"
     },
     {
-      "p": "In exchange for the release below, Fontara will pay Employee US${{severance}}, less applicable withholdings, within 30 days after this Agreement becomes effective."
+      "p": "In exchange for the release below, the Company will pay Employee US${{severance}}, less applicable withholdings, within 30 days after this Agreement becomes effective."
     },
     {
       "if": {
@@ -117,7 +120,7 @@
       },
       "then": [
         {
-          "p": "Fontara will also pay Employee’s COBRA premiums for {{weeks}} weeks after the Separation Date, or until Employee becomes eligible for another employer’s group health plan, if sooner."
+          "p": "The Company will also pay Employee’s COBRA premiums for {{weeks}} weeks after the Separation Date, or until Employee becomes eligible for another employer’s group health plan, if sooner."
         }
       ]
     },
@@ -125,7 +128,7 @@
       "h": "2. General Release"
     },
     {
-      "p": "Employee releases Fontara and its officers, employees and agents from all claims arising from Employee’s employment or its end, known or unknown, including claims under Title VII of the Civil Rights Act, the Age Discrimination in Employment Act and the California Fair Employment and Housing Act, except claims that cannot be released by law."
+      "p": "Employee releases the Company and its officers, employees and agents from all claims arising from Employee’s employment or its end, known or unknown, including claims under Title VII of the Civil Rights Act, the Age Discrimination in Employment Act and the California Fair Employment and Housing Act, except claims that cannot be released by law."
     },
     {
       "p": "Employee initials acknowledging Section 2 (General Release): [[initials:Employee]]"
@@ -140,13 +143,13 @@
       "h": "4. Protected Rights"
     },
     {
-      "p": "Nothing in this Agreement prevents Employee from filing a charge with, reporting possible violations of law to, or participating in an investigation by the Equal Employment Opportunity Commission, the National Labor Relations Board, the Securities and Exchange Commission or any other government agency; from discussing or disclosing information about unlawful acts in the workplace, such as harassment or discrimination or any other conduct that Employee has reason to believe is unlawful; or from discussing wages and other terms and conditions of employment. Employee need not notify Fontara before doing so. Employee waives any right to recover individual monetary relief from Fontara in a charge or action brought by Employee or on Employee's behalf, to the extent the law permits, but not an award from a government agency for information provided to it. Nothing in this Agreement waives rights that cannot be waived by law, including claims for unemployment or workers' compensation benefits, or rights that arise after Employee signs."
+      "p": "Nothing in this Agreement prevents Employee from filing a charge with, reporting possible violations of law to, or participating in an investigation by the Equal Employment Opportunity Commission, the National Labor Relations Board, the Securities and Exchange Commission or any other government agency; from discussing or disclosing information about unlawful acts in the workplace, such as harassment or discrimination or any other conduct that Employee has reason to believe is unlawful; or from discussing wages and other terms and conditions of employment. Employee need not notify the Company before doing so. Employee waives any right to recover individual monetary relief from the Company in a charge or action brought by Employee or on Employee's behalf, to the extent the law permits, but not an award from a government agency for information provided to it. Nothing in this Agreement waives rights that cannot be waived by law, including claims for unemployment or workers' compensation benefits, or rights that arise after Employee signs."
     },
     {
       "h": "5. Non-Disparagement"
     },
     {
-      "p": "Employee will not make statements that disparage Fontara or its products, officers or employees, and Fontara will instruct its executive leadership team not to disparage Employee. Nothing in this Agreement prevents Employee from discussing or disclosing information about unlawful acts in the workplace, such as harassment or discrimination or any other conduct that Employee has reason to believe is unlawful."
+      "p": "Employee will not make statements that disparage the Company or its products, officers or employees, and the Company will instruct its executive leadership team not to disparage Employee. Nothing in this Agreement prevents Employee from discussing or disclosing information about unlawful acts in the workplace, such as harassment or discrimination or any other conduct that Employee has reason to believe is unlawful."
     },
     {
       "h": "6. No Admission"
@@ -158,7 +161,7 @@
       "h": "7. Cooperation and Unemployment"
     },
     {
-      "p": "Employee will reasonably cooperate with Fontara, at mutually convenient times and at Fontara's expense, in transitioning Employee's work and in any legal matter of which Employee has knowledge. Fontara will not contest an application by Employee for unemployment insurance benefits, but will answer any agency inquiry truthfully."
+      "p": "Employee will reasonably cooperate with the Company, at mutually convenient times and at the Company's expense, in transitioning Employee's work and in any legal matter of which Employee has knowledge. The Company will not contest an application by Employee for unemployment insurance benefits, but will answer any agency inquiry truthfully."
     },
     {
       "h": "8. Medicare"
@@ -192,7 +195,7 @@
       ]
     },
     {
-      "p": "Employee may revoke this Agreement within 7 days after signing it by written notice to Fontara’s General Counsel; it becomes effective on the eighth day after Employee signs it, if not revoked."
+      "p": "Employee may revoke this Agreement within 7 days after signing it by written notice to the Company’s General Counsel; it becomes effective on the eighth day after Employee signs it, if not revoked."
     },
     {
       "p": "[[check:Employee:Advised to consult an attorney:group=Acknowledgments;min=2]] I was advised to consult an attorney and given the review period stated above to consider this Agreement."
@@ -207,7 +210,7 @@
       "h": "10. Continuing Obligations"
     },
     {
-      "p": "Employee’s Confidentiality and Invention Assignment Agreement continues in effect. Employee will return all Fontara property by the Separation Date."
+      "p": "Employee’s Confidentiality and Invention Assignment Agreement continues in effect. Employee will return all Company property by the Separation Date."
     },
     {
       "h": "11. Governing Law and Disputes"

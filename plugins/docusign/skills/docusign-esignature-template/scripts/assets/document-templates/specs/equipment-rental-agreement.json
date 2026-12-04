@@ -41,8 +41,8 @@
       "type": "select",
       "options": [
         "Customer collects",
-        "Fontara delivers",
-        "Fontara delivers and installs"
+        "We deliver",
+        "We deliver and install"
       ],
       "required": true
     },
@@ -51,7 +51,7 @@
       "type": "select",
       "options": [
         "Customer insurance",
-        "Fontara cover"
+        "Our cover"
       ],
       "required": true
     }
@@ -60,16 +60,22 @@
     "Customer",
     "Fontara"
   ],
+  "signerLabels": {
+    "Fontara": "Company"
+  },
   "body": [
-    {
-      "image": "assets/document-templates/images/fontara-logo.png",
-      "align": "left"
-    },
     {
       "title": "EQUIPMENT RENTAL AGREEMENT"
     },
     {
-      "p": "Fontara, Inc. (\"Fontara\") rents to {{customer}} (the \"Customer\") {{units}} units of {{equipment}} from {{start}} for {{weeks}} weeks. The Customer pays a refundable deposit of ${{deposit}} before handover."
+      "p": "Fontara, Inc. (the \"Company\") rents to {{customer}} (the \"Customer\") {{units}} units of {{equipment}} from {{start}} for {{weeks}} weeks. The Customer pays a refundable deposit of ${{deposit}} before handover."
+    },
+    {
+      "image": "assets/document-templates/images/equipment-placement.png",
+      "align": "left"
+    },
+    {
+      "p": "The units as placed on the Customer's site (illustration)."
     },
     {
       "h": "1. Customer Duties"
@@ -77,8 +83,8 @@
     {
       "ol": [
         "Use the equipment only at the Customer's own site and only for its business.",
-        "Keep the equipment in good condition and follow Fontara's operating instructions.",
-        "Report any damage or loss to Fontara within two business days.",
+        "Keep the equipment in good condition and follow the Company's operating instructions.",
+        "Report any damage or loss to the Company within two business days.",
         "Return the equipment, complete and clean, by the end of the rental."
       ]
     },
@@ -92,7 +98,7 @@
       },
       "then": [
         {
-          "p": "Fontara delivers the equipment to the Customer's site and collects it at the end of the rental. The Customer gives Fontara safe access at agreed times."
+          "p": "The Company delivers the equipment to the Customer's site and collects it at the end of the rental. The Customer gives the Company safe access at agreed times."
         }
       ]
     },
@@ -103,7 +109,7 @@
       },
       "then": [
         {
-          "p": "The Customer collects the equipment from Fontara's depot and returns it there, at its own cost and risk in transit."
+          "p": "The Customer collects the equipment from the Company's depot and returns it there, at its own cost and risk in transit."
         }
       ]
     },
@@ -117,12 +123,12 @@
       },
       "then": [
         {
-          "p": "The Customer insures the equipment for its full replacement value from handover until return and names Fontara as loss payee."
+          "p": "The Customer insures the equipment for its full replacement value from handover until return and names the Company as loss payee."
         }
       ],
       "else": [
         {
-          "p": "Fontara's cover applies. The Customer pays the first $500 of any claim and remains liable for loss caused by its willful misconduct."
+          "p": "The Company's cover applies. The Customer pays the first $500 of any claim and remains liable for loss caused by its willful misconduct."
         }
       ]
     },
@@ -143,7 +149,7 @@
           "h": "4. Large or Long Rental"
         },
         {
-          "p": "For a rental of more than 10 units or more than 12 weeks, Fontara inspects the equipment on site once a quarter, at no extra cost."
+          "p": "For a rental of more than 10 units or more than 12 weeks, the Company inspects the equipment on site once a quarter, at no extra cost."
         }
       ]
     },
@@ -151,17 +157,17 @@
       "if": [
         {
           "field": "handover",
-          "is": "Fontara delivers and installs"
+          "is": "We deliver and install"
         },
         {
           "field": "insurance",
-          "is": "Fontara cover"
+          "is": "Our cover"
         }
       ],
       "match": "all",
       "then": [
         {
-          "p": "Installation note: Fontara's cover includes the installation work."
+          "p": "Installation note: The Company's cover includes the installation work."
         }
       ]
     },
@@ -186,12 +192,12 @@
         "deposit": "4800",
         "start": "11/09/2026",
         "weeks": "6",
-        "handover": "Fontara delivers and installs",
-        "insurance": "Fontara cover"
+        "handover": "We deliver and install",
+        "insurance": "Our cover"
       },
       "expect": [
-        "Fontara delivers the equipment",
-        "Fontara's cover applies",
+        "The Company delivers the equipment",
+        "The Company's cover applies",
         "Large or Long Rental",
         "Installation note",
         "24",
@@ -199,7 +205,7 @@
       ],
       "absent": [
         "The Customer collects",
-        "names Fontara as loss payee"
+        "names the Company as loss payee"
       ]
     },
     {
@@ -215,12 +221,12 @@
       },
       "expect": [
         "The Customer collects",
-        "names Fontara as loss payee",
+        "names the Company as loss payee",
         "label printers"
       ],
       "absent": [
-        "Fontara delivers the equipment",
-        "Fontara's cover applies",
+        "The Company delivers the equipment",
+        "The Company's cover applies",
         "Large or Long Rental",
         "Installation note"
       ]

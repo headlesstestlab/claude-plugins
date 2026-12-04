@@ -5,7 +5,7 @@
   "description": "A referral or resale partnership: the program and tiers, brand use, term and commission tail, confidentiality, anti-bribery, data, liability — and where payouts go.",
   "fields": {
     "fontara_entity": {
-      "label": "Fontara contracting entity",
+      "label": "Contracting entity",
       "type": "select",
       "options": [
         "Fontara, Inc.",
@@ -83,12 +83,15 @@
     "Partner",
     "Fontara"
   ],
+  "signerLabels": {
+    "Fontara": "Company"
+  },
   "body": [
     {
       "title": "PARTNER PROGRAM AGREEMENT"
     },
     {
-      "p": "This Partner Program Agreement (this \"Agreement\") is entered into as of {{effective}} between {{fontara_entity}} (\"Fontara\"), and **{{partner}}**, {{partner_entity}} with its principal place of business at {{partner_address}}, {{partner_city}}, {{partner_region}} {{partner_postal}} (\"Partner\")."
+      "p": "This Partner Program Agreement (this \"Agreement\") is entered into as of {{effective}} between {{fontara_entity}} (the \"Company\"), and **{{partner}}**, {{partner_entity}} with its principal place of business at {{partner_address}}, {{partner_city}}, {{partner_region}} {{partner_postal}} (\"Partner\")."
     },
     {
       "h": "1. Program"
@@ -100,7 +103,7 @@
       },
       "then": [
         {
-          "p": "Partner will refer prospective customers to Fontara. For each referral that becomes a paying customer within twelve months, Fontara will pay Partner a commission of {{rate}}% of the customer’s first-year fees, within 45 days after Fontara receives payment."
+          "p": "Partner will refer prospective customers to the Company. For each referral that becomes a paying customer within twelve months, the Company will pay Partner a commission of {{rate}}% of the customer’s first-year fees, within 45 days after the Company receives payment."
         }
       ]
     },
@@ -111,7 +114,7 @@
       },
       "then": [
         {
-          "p": "Partner may resell Fontara subscriptions to its customers at a discount of {{rate}}% from Fontara’s list price. Partner sets its own resale prices, bills its customers and pays Fontara within 30 days of Fontara’s invoice."
+          "p": "Partner may resell the Company’s subscriptions to its customers at a discount of {{rate}}% from the Company’s list price. Partner sets its own resale prices, bills its customers and pays the Company within 30 days of the Company’s invoice."
         }
       ]
     },
@@ -142,7 +145,7 @@
       "h": "2. Brand"
     },
     {
-      "p": "Each party may use the other’s name and logo only as approved in writing and in line with the other’s brand guidelines. Partner shall make no representation or warranty about Fontara's products beyond Fontara's published documentation."
+      "p": "Each party may use the other’s name and logo only as approved in writing and in line with the other’s brand guidelines. Partner shall make no representation or warranty about the Company's products beyond the Company's published documentation."
     },
     {
       "h": "3. Term and Termination"
@@ -157,7 +160,7 @@
       },
       "then": [
         {
-          "p": "No commission is payable, and no resale may be completed, after this Agreement ends, except for orders Fontara accepted before the end date."
+          "p": "No commission is payable, and no resale may be completed, after this Agreement ends, except for orders the Company accepted before the end date."
         }
       ]
     },
@@ -168,7 +171,7 @@
       },
       "then": [
         {
-          "p": "For {{tail}} after this Agreement ends, Fontara shall pay commission on referrals Partner registered before the end date that become paying customers in that period, and Partner may complete resales of opportunities it registered before the end date."
+          "p": "For {{tail}} after this Agreement ends, the Company shall pay commission on referrals Partner registered before the end date that become paying customers in that period, and Partner may complete resales of opportunities it registered before the end date."
         }
       ]
     },
@@ -179,7 +182,7 @@
       },
       "then": [
         {
-          "p": "For {{tail}} after this Agreement ends, Fontara shall pay commission on referrals Partner registered before the end date that become paying customers in that period, and Partner may complete resales of opportunities it registered before the end date."
+          "p": "For {{tail}} after this Agreement ends, the Company shall pay commission on referrals Partner registered before the end date that become paying customers in that period, and Partner may complete resales of opportunities it registered before the end date."
         }
       ]
     },
@@ -193,7 +196,7 @@
       "h": "5. Anti-Bribery and Compliance"
     },
     {
-      "p": "Partner shall comply with the US Foreign Corrupt Practices Act, the UK Bribery Act 2010 and all other applicable anti-bribery and anti-corruption laws, and with applicable export control and sanctions laws. Partner shall not offer, promise, give or accept anything of value, directly or through others, to improperly influence any person, including any government official, to obtain or retain business. Partner shall keep accurate books and records of its activities under this Agreement, certify its compliance annually on request, and permit Fontara to audit those records on reasonable notice."
+      "p": "Partner shall comply with the US Foreign Corrupt Practices Act, the UK Bribery Act 2010 and all other applicable anti-bribery and anti-corruption laws, and with applicable export control and sanctions laws. Partner shall not offer, promise, give or accept anything of value, directly or through others, to improperly influence any person, including any government official, to obtain or retain business. Partner shall keep accurate books and records of its activities under this Agreement, certify its compliance annually on request, and permit the Company to audit those records on reasonable notice."
     },
     {
       "h": "6. Data Protection"
@@ -372,7 +375,7 @@
         "Form W-8BEN-E"
       ],
       "absent": [
-        "resell Fontara subscriptions",
+        "resell the Company's subscriptions",
         "No commission is payable"
       ]
     },

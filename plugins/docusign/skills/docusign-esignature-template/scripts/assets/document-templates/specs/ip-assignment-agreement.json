@@ -5,7 +5,7 @@
   "description": "Assign specific intellectual property (Schedule A) to the company, with moral-rights waiver, warranties, further assurances, a power of attorney and an optional notary acknowledgment.",
   "fields": {
     "fontara_entity": {
-      "label": "Fontara contracting entity",
+      "label": "Contracting entity",
       "type": "select",
       "options": [
         "Fontara, Inc.",
@@ -29,7 +29,7 @@
         "€"
       ],
       "required": true,
-      "description": "The signing entity’s: US$ for Fontara, Inc., £ for Fontara UK Ltd, € for Fontara Europe Ltd"
+      "description": "The signing entity’s: US$ for the US entity, £ for the UK entity, € for the Europe entity"
     },
     "effective": {
       "bind": {
@@ -90,6 +90,9 @@
     "Assignor",
     "Fontara"
   ],
+  "signerLabels": {
+    "Fontara": "Assignee"
+  },
   "body": [
     {
       "title": "INTELLECTUAL PROPERTY ASSIGNMENT AGREEMENT"

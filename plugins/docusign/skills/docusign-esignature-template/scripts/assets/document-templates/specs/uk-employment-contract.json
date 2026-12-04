@@ -106,6 +106,9 @@
     "Employee",
     "Fontara"
   ],
+  "signerLabels": {
+    "Fontara": "Company"
+  },
   "body": [
     {
       "title": "CONTRACT OF EMPLOYMENT"
@@ -233,7 +236,7 @@
       "h": "13. Confidentiality and Intellectual Property"
     },
     {
-      "p": "The Employee shall not use or disclose the confidential information of the Company or of any Fontara group company, during or after employment, except in performing their duties or as the law requires. Nothing prevents a protected disclosure under the Public Interest Disclosure Act 1998 or a report to a regulator. Intellectual property the Employee creates in the course of employment belongs to the Company, and the Employee waives their moral rights in it to the extent the law permits."
+      "p": "The Employee shall not use or disclose the confidential information of the Company or of any group company, during or after employment, except in performing their duties or as the law requires. Nothing prevents a protected disclosure under the Public Interest Disclosure Act 1998 or a report to a regulator. Intellectual property the Employee creates in the course of employment belongs to the Company, and the Employee waives their moral rights in it to the extent the law permits."
     },
     {
       "h": "14. Restrictive Covenants"

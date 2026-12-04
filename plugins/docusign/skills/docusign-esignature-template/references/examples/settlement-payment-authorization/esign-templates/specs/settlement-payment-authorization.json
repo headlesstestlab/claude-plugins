@@ -27,13 +27,13 @@
         "title": "SETTLEMENT PAYMENT AUTHORIZATION"
       },
       {
-        "p": "Matter: {{matter}}. Under the settlement agreement dated {{settlement_date}}, Fontara, Inc. will pay ${{amount}} (the \"Settlement Payment\")."
+        "p": "Matter: {{matter}}. Under the settlement agreement dated {{settlement_date}}, Fontara, Inc. (the \"Payer\") will pay ${{amount}} (the \"Settlement Payment\")."
       },
       {
         "h": "1. Authorization"
       },
       {
-        "p": "I, the claimant, authorize Fontara, Inc. to pay the Settlement Payment into my counsel's client trust account below, and I agree that payment there discharges Fontara's payment obligation."
+        "p": "I, the claimant, authorize the Payer to pay the Settlement Payment into my counsel's client trust account below, and I agree that payment there discharges the Payer's payment obligation."
       },
       {
         "h": "2. Trust Account"
@@ -68,6 +68,17 @@
   "owners": {
     "default": "Claimant"
   },
+  "lockedText": [
+    {
+      "text": "Fontara, Inc.",
+      "label": "party"
+    },
+    {
+      "text": "$",
+      "label": "currency",
+      "value": "USD"
+    }
+  ],
   "auth": {
     "Claimant": {
       "idv": "IDV (Standard)"

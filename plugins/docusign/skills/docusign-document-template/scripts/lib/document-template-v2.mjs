@@ -478,7 +478,8 @@ class V2 {
         if (!this.signers.has(b.sign))
             throw new Error(`${this.spec.id}: { sign: "${b.sign}" } names no signer`);
         const line = (label, type, required) => this.p([label, this.eTag(b.sign, type, `${b.sign} ${type}`, required), ' ']);
-        return [this.p([{ bold: b.sign }]), line('Signature: ', 'signHere', true), line('Name: ', 'fullName', false),
+        // The caption is the document's word for the signer (signerLabels); the role stays the binding.
+        return [this.p([{ bold: this.spec.signerLabels?.[b.sign] ?? b.sign }]), line('Signature: ', 'signHere', true), line('Name: ', 'fullName', false),
             ...(b.title ? [line('Title: ', 'title', true)] : []), ...(b.company ? [line('Company: ', 'company', true)] : []),
             ...(b.email ? [line('Email: ', 'emailAddress', true)] : []), line('Date: ', 'dateSigned', false)];
     }

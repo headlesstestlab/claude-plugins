@@ -100,13 +100,13 @@
       "h": "1. Services"
     },
     {
-      "p": "The Provider shall provide the Recipient with the following services (the \"Services\"): {{services}}. The Provider shall perform the Services with reasonable skill and care, to the standard it applies to its own operations, and may use other Fontara group companies to perform them."
+      "p": "The Provider shall provide the Recipient with the following services (the \"Services\"): {{services}}. The Provider shall perform the Services with reasonable skill and care, to the standard it applies to its own operations, and may use other group companies to perform them."
     },
     {
       "h": "2. Service Fee"
     },
     {
-      "p": "The Recipient shall pay a service fee equal to the Provider's Costs of providing the Services plus a markup of {{markup}}% (the \"Service Fee\"). \"Costs\" means the Provider's direct and indirect costs of providing the Services, determined under US GAAP and allocated on the allocation keys in the Fontara group's transfer pricing documentation, excluding interest and income taxes; third-party costs the Provider incurs on the Recipient's behalf are recharged at cost, without markup."
+      "p": "The Recipient shall pay a service fee equal to the Provider's Costs of providing the Services plus a markup of {{markup}}% (the \"Service Fee\"). \"Costs\" means the Provider's direct and indirect costs of providing the Services, determined under US GAAP and allocated on the allocation keys in the group's transfer pricing documentation, excluding interest and income taxes; third-party costs the Provider incurs on the Recipient's behalf are recharged at cost, without markup."
     },
     {
       "h": "3. Invoicing and Payment"
@@ -130,7 +130,7 @@
       "h": "6. Term and Termination"
     },
     {
-      "p": "This Agreement continues until either party terminates it by 90 days' written notice, and ends automatically if either party ceases to be a member of the Fontara group."
+      "p": "This Agreement continues until either party terminates it by 90 days' written notice, and ends automatically if either party ceases to be a member of the group."
     },
     {
       "h": "7. Liability"

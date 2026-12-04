@@ -5,7 +5,7 @@
   "agreementType": "Amendment",
   "fields": {
     "fontara_entity": {
-      "label": "Fontara contracting entity",
+      "label": "Contracting entity",
       "type": "select",
       "options": [
         "Fontara, Inc.",
@@ -29,7 +29,7 @@
         "€"
       ],
       "required": true,
-      "description": "The signing entity’s: US$ for Fontara, Inc., £ for Fontara UK Ltd, € for Fontara Europe Ltd"
+      "description": "The signing entity’s: US$ for the US entity, £ for the UK entity, € for the Europe entity"
     },
     "customer": {
       "bind": {
@@ -102,7 +102,7 @@
       "type": "select",
       "options": [
         "Balanced",
-        "Favours Fontara",
+        "Favours us",
         "Favours the counterparty"
       ],
       "required": true,
@@ -119,6 +119,9 @@
     "Customer",
     "Fontara"
   ],
+  "signerLabels": {
+    "Fontara": "Vendor"
+  },
   "body": [
     {
       "title": "ADDENDUM"
@@ -152,7 +155,7 @@
     {
       "if": {
         "field": "position",
-        "is": "Favours Fontara"
+        "is": "Favours us"
       },
       "then": [
         {
@@ -240,7 +243,7 @@
         "additional": "UK data residency for all Customer data",
         "inputs": "a list of Customer's UK business units",
         "fees": "24000",
-        "position": "Favours Fontara",
+        "position": "Favours us",
         "fontara_entity": "Fontara UK Ltd",
         "currency": "£",
         "customer_city": "Cambridge",

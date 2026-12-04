@@ -2,7 +2,7 @@
   "id": "legal-hold-notice",
   "name": "Legal Hold Notice and Acknowledgment",
   "summary": "Issues a legal hold notice to a custodian and tracks their signed acknowledgment.",
-  "description": "Fontara Legal issues a legal hold notice to one custodian: the notice is generated from the matter details (Legal picks the Fontara entity at preview), the custodian acknowledges it by signing, and Legal Operations is told whether they did. Closes the gap the vault's legal-hold process names: no acknowledgment tracking. Pattern: generate, send, branch on the Envelope Status.",
+  "description": "Legal issues a legal hold notice to one custodian: the notice is generated from the matter details (Legal picks the signing entity at preview), the custodian acknowledges it by signing, and Legal Operations is told whether they did. Closes the gap the vault's legal-hold process names: no acknowledgment tracking. Pattern: generate, send, branch on the Envelope Status.",
   "participants": [
     {
       "role": "Custodian",

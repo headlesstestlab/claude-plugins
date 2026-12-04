@@ -5,7 +5,7 @@
   "description": "Two organizations record a shared objective, each side’s responsibilities and contacts — non-binding except confidentiality, costs and governing law.",
   "fields": {
     "fontara_entity": {
-      "label": "Fontara contracting entity",
+      "label": "Contracting entity",
       "type": "select",
       "options": [
         "Fontara, Inc.",
@@ -59,7 +59,7 @@
       "required": true
     },
     "fontara_role": {
-      "label": "Fontara’s responsibilities",
+      "label": "Our responsibilities",
       "required": true
     },
     "partner_role": {
@@ -84,12 +84,15 @@
     "Partner",
     "Fontara"
   ],
+  "signerLabels": {
+    "Fontara": "Company"
+  },
   "body": [
     {
       "title": "MEMORANDUM OF UNDERSTANDING"
     },
     {
-      "p": "This Memorandum of Understanding (this \"memorandum\"), effective {{effective}}, records the shared understanding of {{fontara_entity}} (\"Fontara\"), and **{{partner}}**, {{partner_entity}} with its principal place of business at {{partner_address}}, {{partner_city}}, {{partner_region}} {{partner_postal}} (the \"Partner\")."
+      "p": "This Memorandum of Understanding (this \"memorandum\"), effective {{effective}}, records the shared understanding of {{fontara_entity}} (the \"Company\"), and **{{partner}}**, {{partner_entity}} with its principal place of business at {{partner_address}}, {{partner_city}}, {{partner_region}} {{partner_postal}} (the \"Partner\")."
     },
     {
       "h": "1. Objective"
@@ -108,7 +111,7 @@
         ],
         "rows": [
           [
-            "Fontara",
+            "Company",
             "{{fontara_role}}"
           ],
           [

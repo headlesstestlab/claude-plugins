@@ -37,7 +37,7 @@
       "required": true
     },
     "phi": {
-      "label": "PHI Fontara handles",
+      "label": "PHI we handle",
       "required": true
     },
     "breach_days": {
@@ -55,7 +55,7 @@
       "type": "select",
       "options": [
         "Balanced",
-        "Favours Fontara",
+        "Favours us",
         "Favours the counterparty"
       ],
       "required": true,
@@ -72,6 +72,9 @@
     "Customer",
     "Fontara"
   ],
+  "signerLabels": {
+    "Fontara": "Business Associate"
+  },
   "body": [
     {
       "title": "BUSINESS ASSOCIATE AGREEMENT"
@@ -114,7 +117,7 @@
     {
       "if": {
         "field": "position",
-        "is": "Favours Fontara"
+        "is": "Favours us"
       },
       "then": [
         {

@@ -1,7 +1,7 @@
 {
   "id": "penetration-test-authorization",
   "name": "Penetration Test Authorization",
-  "description": "An authorization and rules of engagement for a security test, signed by the testing firm, Fontara's CISO and the hosting provider before testing begins.",
+  "description": "An authorization and rules of engagement for a security test, signed by the testing firm, our CISO and the hosting provider before testing begins.",
   "pages": [
     {
       "title": "Penetration Test Authorization",
@@ -18,7 +18,7 @@
             "provision": "Party"
           },
           "required": true,
-          "description": "The testing firm's legal name, as on its agreement with Fontara."
+          "description": "The testing firm's legal name, as on its agreement with us."
         },
         {
           "key": "related",
@@ -151,7 +151,7 @@
         {
           "key": "fontara_emergency",
           "type": "text",
-          "label": "Fontara emergency contact",
+          "label": "Our emergency contact",
           "bind": {
             "custom": "IntakeEmergencyContact",
             "label": "Fontara Emergency Contact"
@@ -178,7 +178,7 @@
             "custom": "BusinessOwnerName"
           },
           "required": true,
-          "description": "The Fontara person accountable for the test, who gets the daily status. Name and title."
+          "description": "The person on our side accountable for the test, who gets the daily status. Name and title."
         },
         {
           "key": "cost_center",

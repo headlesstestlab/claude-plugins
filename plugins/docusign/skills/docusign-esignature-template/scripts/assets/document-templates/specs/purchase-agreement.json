@@ -5,7 +5,7 @@
   "agreementType": "Purchase",
   "fields": {
     "fontara_entity": {
-      "label": "Fontara contracting entity",
+      "label": "Contracting entity",
       "type": "select",
       "options": [
         "Fontara, Inc.",
@@ -29,7 +29,7 @@
         "€"
       ],
       "required": true,
-      "description": "The signing entity’s: US$ for Fontara, Inc., £ for Fontara UK Ltd, € for Fontara Europe Ltd"
+      "description": "The signing entity’s: US$ for the US entity, £ for the UK entity, € for the Europe entity"
     },
     "effective": {
       "bind": {
@@ -144,6 +144,9 @@
     "Seller",
     "Fontara"
   ],
+  "signerLabels": {
+    "Fontara": "Buyer"
+  },
   "body": [
     {
       "title": "PURCHASE ORDER TERMS"
@@ -430,7 +433,7 @@
         "US sales and use tax",
         "No master agreement applies",
         "UK Bribery Act 2010",
-        "Fontara Purchase Order Terms",
+        "Purchase Order Terms",
         "Confidential · Page 1 of",
         "Seller acceptance of this Purchase Order"
       ],
@@ -498,7 +501,7 @@
     }
   ],
   "format": "word",
-  "header": "Fontara Purchase Order Terms",
+  "header": "Purchase Order Terms",
   "footer": "Confidential · Page {page} of {pages}",
   "source": "vault: Contracts/Clauses/Purchase Order"
 }

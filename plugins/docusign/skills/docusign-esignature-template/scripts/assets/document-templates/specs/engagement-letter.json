@@ -34,7 +34,7 @@
       "required": true
     },
     "client_contact": {
-      "label": "Fontara contact",
+      "label": "Our contact",
       "required": true
     },
     "fee_type": {
@@ -64,6 +64,9 @@
     "Firm",
     "Fontara"
   ],
+  "signerLabels": {
+    "Fontara": "Client"
+  },
   "body": [
     {
       "title": "ENGAGEMENT LETTER"

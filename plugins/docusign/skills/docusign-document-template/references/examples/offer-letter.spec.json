@@ -83,6 +83,9 @@
     "Fontara",
     "Candidate"
   ],
+  "signerLabels": {
+    "Fontara": "Company"
+  },
   "body": [
     {
       "title": "OFFER OF EMPLOYMENT"
@@ -94,7 +97,7 @@
       "p": "Dear {{candidate}},"
     },
     {
-      "p": "We are delighted to offer you the position of **{{title}}** at Fontara, Inc. (\"Fontara\"), reporting to {{manager}} and based in {{location}}, with an anticipated start date of {{start}}."
+      "p": "We are delighted to offer you the position of **{{title}}** at the company named above (the \"Company\"), reporting to {{manager}} and based in {{location}}, with an anticipated start date of {{start}}."
     },
     {
       "h": "Compensation"
@@ -128,7 +131,7 @@
       },
       "then": [
         {
-          "p": "You will be eligible for an annual performance bonus with a target of {{bonus_target}}% of your base salary under Fontara's bonus plan as in effect each year. Any bonus is at Fontara's discretion, and you must be employed on the payment date to receive it."
+          "p": "You will be eligible for an annual performance bonus with a target of {{bonus_target}}% of your base salary under the Company's bonus plan as in effect each year. Any bonus is at the Company's discretion, and you must be employed on the payment date to receive it."
         }
       ]
     },
@@ -139,7 +142,7 @@
       },
       "then": [
         {
-          "p": "Subject to approval by Fontara's Board of Directors, you will be granted an option to purchase {{equity}} shares of Fontara's common stock under Fontara's 2024 Equity Incentive Plan, at an exercise price equal to the fair market value on the grant date, vesting over four years with 25% vesting on the first anniversary of your start date and the rest quarterly after that, subject to the plan and your option agreement."
+          "p": "Subject to approval by the Company's Board of Directors, you will be granted an option to purchase {{equity}} shares of the Company's common stock under the Company's 2024 Equity Incentive Plan, at an exercise price equal to the fair market value on the grant date, vesting over four years with 25% vesting on the first anniversary of your start date and the rest quarterly after that, subject to the plan and your option agreement."
         }
       ]
     },
@@ -164,7 +167,7 @@
       },
       "then": [
         {
-          "p": "This is a full-time, exempt position, eligible for Fontara’s medical, dental, vision and 401(k) plans and for paid time off under Fontara’s policy."
+          "p": "This is a full-time, exempt position, eligible for the Company’s medical, dental, vision and 401(k) plans and for paid time off under the Company’s policy."
         }
       ]
     },
@@ -208,15 +211,15 @@
       },
       "then": [
         {
-          "p": "You will work remotely from your home in {{location}}, and travel to Fontara offices as reasonably required."
+          "p": "You will work remotely from your home in {{location}}, and travel to Company offices as reasonably required."
         }
       ]
     },
     {
-      "p": "Your employment is at will: either you or Fontara may end it at any time, with or without cause or notice. This offer is contingent on a satisfactory background check; on proof of your eligibility to work in the United States, for which you must complete Form I-9 and provide the required documents within three business days after your start date; and on your signing Fontara’s Employee Confidentiality and Invention Assignment Agreement and its Mutual Arbitration Agreement."
+      "p": "Your employment is at will: either you or the Company may end it at any time, with or without cause or notice. This offer is contingent on a satisfactory background check; on proof of your eligibility to work in the United States, for which you must complete Form I-9 and provide the required documents within three business days after your start date; and on your signing the Company’s Employee Confidentiality and Invention Assignment Agreement and its Mutual Arbitration Agreement."
     },
     {
-      "p": "This letter, with the agreements it refers to, is the entire agreement about the terms of your employment and supersedes any prior representations or agreements, written or oral. It may be changed only in a writing signed by you and an authorized officer of Fontara, although Fontara may change your compensation, benefits and duties from time to time."
+      "p": "This letter, with the agreements it refers to, is the entire agreement about the terms of your employment and supersedes any prior representations or agreements, written or oral. It may be changed only in a writing signed by you and an authorized officer of the Company, although the Company may change your compensation, benefits and duties from time to time."
     },
     {
       "p": "This offer expires on {{expires}}."

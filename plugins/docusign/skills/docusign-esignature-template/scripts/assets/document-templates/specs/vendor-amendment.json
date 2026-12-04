@@ -5,7 +5,7 @@
   "agreementType": "Amendment",
   "fields": {
     "fontara_entity": {
-      "label": "Fontara contracting entity",
+      "label": "Contracting entity",
       "type": "select",
       "options": [
         "Fontara, Inc.",
@@ -29,7 +29,7 @@
         "€"
       ],
       "required": true,
-      "description": "The signing entity’s: US$ for Fontara, Inc., £ for Fontara UK Ltd, € for Fontara Europe Ltd"
+      "description": "The signing entity’s: US$ for the US entity, £ for the UK entity, € for the Europe entity"
     },
     "vendor": {
       "bind": {
@@ -132,6 +132,9 @@
     "Vendor",
     "Fontara"
   ],
+  "signerLabels": {
+    "Fontara": "Customer"
+  },
   "body": [
     {
       "title": "AMENDMENT"

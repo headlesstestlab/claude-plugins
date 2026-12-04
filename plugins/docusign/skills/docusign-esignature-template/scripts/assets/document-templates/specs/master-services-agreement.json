@@ -5,7 +5,7 @@
   "agreementType": "Msa",
   "fields": {
     "fontara_entity": {
-      "label": "Fontara contracting entity",
+      "label": "Contracting entity",
       "type": "select",
       "options": [
         "Fontara, Inc.",
@@ -29,7 +29,7 @@
         "€"
       ],
       "required": true,
-      "description": "The signing entity’s: US$ for Fontara, Inc., £ for Fontara UK Ltd, € for Fontara Europe Ltd"
+      "description": "The signing entity’s: US$ for the US entity, £ for the UK entity, € for the Europe entity"
     },
     "customer": {
       "bind": {
@@ -60,14 +60,14 @@
       "description": "For example: an Illinois corporation"
     },
     "governing_law": {
-      "label": "Governing law (Fontara, Inc.)",
+      "label": "Governing law (US entity)",
       "required": true,
-      "description": "Written after \"the laws of\": the State of Delaware unless the deal names another, e.g. the State of Illinois. Not printed under Fontara UK Ltd or Fontara Europe Ltd."
+      "description": "Written after \"the laws of\": the State of Delaware unless the deal names another, e.g. the State of Illinois. Not printed under the UK or Europe entity."
     },
     "venue": {
-      "label": "Arbitration seat (Fontara, Inc.)",
+      "label": "Arbitration seat (US entity)",
       "required": true,
-      "description": "For example: San Francisco, California. Not printed under Fontara UK Ltd or Fontara Europe Ltd."
+      "description": "For example: San Francisco, California. Not printed under the UK or Europe entity."
     },
     "notice_days": {
       "label": "Non-renewal notice (days)",
@@ -111,7 +111,7 @@
       "type": "select",
       "options": [
         "Balanced",
-        "Favours Fontara",
+        "Favours us",
         "Favours the counterparty"
       ],
       "required": true,
@@ -165,6 +165,9 @@
     "Customer",
     "Fontara"
   ],
+  "signerLabels": {
+    "Fontara": "Vendor"
+  },
   "body": [
     {
       "title": "MASTER SERVICES AGREEMENT"
@@ -229,7 +232,7 @@
     {
       "if": {
         "field": "position",
-        "is": "Favours Fontara"
+        "is": "Favours us"
       },
       "then": [
         {
@@ -300,7 +303,7 @@
     {
       "if": {
         "field": "position",
-        "is": "Favours Fontara"
+        "is": "Favours us"
       },
       "then": [
         {
@@ -336,7 +339,7 @@
     {
       "if": {
         "field": "position",
-        "is": "Favours Fontara"
+        "is": "Favours us"
       },
       "then": [
         {
@@ -356,7 +359,7 @@
       ]
     },
     {
-      "p": "Initials acknowledging Section 10 (Limitation of Liability) — Customer: [[initials:Customer]]   Fontara: [[initials:Fontara]]"
+      "p": "Initials acknowledging Section 10 (Limitation of Liability) — Customer: [[initials:Customer]]   Vendor: [[initials:Fontara]]"
     },
     {
       "h": "11. Insurance"
@@ -461,7 +464,7 @@
       "p": "Written notice may be delivered by email (with written acknowledgment of receipt) or overnight courier to the addresses specified in the agreement. Notice by courier is effective upon confirmed delivery. Email is sufficient for routine operational notices; notices of breach, termination, or legal claims require courier delivery."
     },
     {
-      "p": "Fontara's address for notices: its address stated above, Attention: General Counsel."
+      "p": "Vendor's address for notices: its address stated above, Attention: General Counsel."
     },
     {
       "p": "Customer's address for notices: [[text:Customer:Notice address]]"
@@ -600,7 +603,7 @@
         "payment_terms": "net 30 days",
         "price_cap": "3% a year",
         "liability_cap": "fees paid in the prior 3 months",
-        "position": "Favours Fontara",
+        "position": "Favours us",
         "governing_law": "the Commonwealth of Massachusetts",
         "venue": "Boston, Massachusetts",
         "notice_days": "60",

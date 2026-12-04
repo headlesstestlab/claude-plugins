@@ -5,7 +5,7 @@
   "agreementType": "Nda",
   "fields": {
     "fontara_entity": {
-      "label": "Fontara contracting entity",
+      "label": "Contracting entity",
       "type": "select",
       "options": [
         "Fontara, Inc.",
@@ -26,7 +26,7 @@
       "description": "The agency that employs you, for example: Pathway Placers, LLC"
     },
     "manager": {
-      "label": "Your Fontara manager",
+      "label": "Your manager",
       "required": true
     }
   },
@@ -38,43 +38,43 @@
       "title": "CONTRACTOR CONFIDENTIALITY AND ACCEPTABLE USE ACKNOWLEDGMENT"
     },
     {
-      "p": "I am placed with {{fontara_entity}} (\"Fontara\") by {{agency}} (the \"Agency\"), which employs me. My Fontara manager is {{manager}}. I give this acknowledgment to Fontara directly, because my assignment gives me access to Fontara's systems and to information about Fontara's customers and their users."
+      "p": "I am placed with {{fontara_entity}} (the \"Company\") by {{agency}} (the \"Agency\"), which employs me. My manager at the Company is {{manager}}. I give this acknowledgment to the Company directly, because my assignment gives me access to the Company's systems and to information about the Company's customers and their users."
     },
     {
       "h": "1. Confidential Information"
     },
     {
-      "p": "I will keep confidential all non-public information I learn through my assignment, including Fontara's business information and its customers' data: the names, contact details, messages and files in support tickets, account settings and any data I handle in an implementation or migration. I will use it only to do the work Fontara assigns me, and I will not copy it, send it or keep it outside the systems Fontara provides. This duty continues after my assignment ends."
+      "p": "I will keep confidential all non-public information I learn through my assignment, including the Company's business information and its customers' data: the names, contact details, messages and files in support tickets, account settings and any data I handle in an implementation or migration. I will use it only to do the work the Company assigns me, and I will not copy it, send it or keep it outside the systems the Company provides. This duty continues after my assignment ends."
     },
     {
       "h": "2. Acceptable Use of Accounts and Systems"
     },
     {
-      "p": "My Fontara accounts are for me alone. I will not share a password or a sign-in code, I will use multi-factor authentication where Fontara requires it, and I will access only the customers, tickets and records my work needs. I will not paste customer data into a tool or service Fontara has not approved, including an AI service, and I will not try to get around a security control. Fontara may monitor my use of its systems."
+      "p": "My Company accounts are for me alone. I will not share a password or a sign-in code, I will use multi-factor authentication where the Company requires it, and I will access only the customers, tickets and records my work needs. I will not paste customer data into a tool or service the Company has not approved, including an AI service, and I will not try to get around a security control. The Company may monitor my use of its systems."
     },
     {
       "h": "3. Devices"
     },
     {
-      "p": "I will work on customer data only on a device Fontara provides or approves, keep it locked and updated, and not use it for personal downloads or software Fontara has not approved. I will report a lost or stolen device to Fontara at once."
+      "p": "I will work on customer data only on a device the Company provides or approves, keep it locked and updated, and not use it for personal downloads or software the Company has not approved. I will report a lost or stolen device to the Company at once."
     },
     {
       "h": "4. End of Assignment"
     },
     {
-      "p": "On my last day, or earlier if Fontara or the Agency asks, I will return every Fontara device and any copy of Fontara or customer information I hold, and my access to Fontara's systems will end. I will tell my Fontara manager if my assignment's end date changes."
+      "p": "On my last day, or earlier if the Company or the Agency asks, I will return every Company device and any copy of Company or customer information I hold, and my access to the Company's systems will end. I will tell my manager at the Company if my assignment's end date changes."
     },
     {
       "h": "5. Reporting an Incident"
     },
     {
-      "p": "I will report to Fontara's security team, within 24 hours of noticing it, anything that suggests customer data or a Fontara account has been seen, taken or used by someone not allowed to, including a request from anyone, inside or outside Fontara, to collect customer data for them."
+      "p": "I will report to the Company's security team, within 24 hours of noticing it, anything that suggests customer data or a Company account has been seen, taken or used by someone not allowed to, including a request from anyone, inside or outside the Company, to collect customer data for them."
     },
     {
       "h": "6. My Employment"
     },
     {
-      "p": "This acknowledgment does not make me an employee of Fontara or change my employment with the Agency or the agreement between Fontara and the Agency. If I do not follow it, Fontara may end my access and ask the Agency to end my assignment with Fontara."
+      "p": "This acknowledgment does not make me an employee of the Company or change my employment with the Agency or the agreement between the Company and the Agency. If I do not follow it, the Company may end my access and ask the Agency to end my assignment with the Company."
     },
     {
       "p": "[[check:Contractor:Accepts the acknowledgment]] I have read this acknowledgment and agree to follow it from the date I sign it."
@@ -96,7 +96,7 @@
         "placed with Fontara, Inc.",
         "Pathway Placers, LLC",
         "within 24 hours of noticing it",
-        "My Fontara manager is Valentina Osei"
+        "My manager at the Company is Valentina Osei"
       ]
     }
   ],

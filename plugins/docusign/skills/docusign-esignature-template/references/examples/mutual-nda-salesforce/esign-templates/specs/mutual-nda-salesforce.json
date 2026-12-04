@@ -8,7 +8,7 @@
     "confidentiality_period": "3 years"
   },
   "variantLabel": "Fontara, Inc.",
-  "summary": "The mutual NDA (Fontara, Inc.) as an eSignature for Salesforce envelope template on the Opportunity: the counterparty is the opportunity's primary Decision Maker contact role, Fontara's sender countersigns, and the signed NDA is saved to the opportunity's Files.",
+  "summary": "The mutual NDA (Fontara, Inc.) as an eSignature for Salesforce envelope template on the Opportunity: the counterparty is the opportunity's primary Decision Maker contact role, the company's sender countersigns, and the signed NDA is saved to the opportunity's Files.",
   "owners": {
     "default": "Counterparty",
     "fields": {

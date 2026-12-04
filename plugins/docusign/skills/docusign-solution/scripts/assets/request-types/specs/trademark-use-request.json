@@ -1,7 +1,7 @@
 {
   "id": "trademark-use-request",
   "name": "Trademark and Brand Use",
-  "description": "Use of Fontara's marks by a third party, or of a third party's marks by Fontara: logos on websites, case studies, events and co-branding.",
+  "description": "Use of our marks by a third party, or of a third party's marks by us: logos on websites, case studies, events and co-branding.",
   "pages": [
     {
       "title": "Trademark and Brand Use",
@@ -113,7 +113,7 @@
         {
           "key": "entity",
           "type": "dropdown",
-          "label": "Fontara contracting entity",
+          "label": "Contracting entity",
           "bind": {
             "custom": "DeskFontaraEntity",
             "label": "Contracting Entity",
@@ -126,7 +126,7 @@
             "Fontara Europe Ltd"
           ],
           "required": true,
-          "description": "The Fontara company that signs. US business: Fontara, Inc. UK: Fontara UK Ltd. EU: Fontara Europe Ltd."
+          "description": "Which of our companies signs: the parent company for US business, the UK company for UK business, the European company for EU business."
         },
         {
           "key": "owner",
@@ -154,7 +154,7 @@
             "Urgent (24 hours, VP approval)"
           ],
           "required": true,
-          "description": "Standard is five business days. Urgent needs a VP's approval: name them in the reason. Urgency changes how fast Legal Operations (Maya Patel) works the request, not who approves the deal, which follows Fontara's escalation matrix."
+          "description": "Standard is five business days. Urgent needs a VP's approval: name them in the reason. Urgency changes how fast Legal Operations (Maya Patel) works the request, not who approves the deal, which follows the escalation matrix."
         },
         {
           "key": "urgency_reason",

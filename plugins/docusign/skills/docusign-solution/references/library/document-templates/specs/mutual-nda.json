@@ -5,7 +5,7 @@
   "agreementType": "Nda",
   "fields": {
     "fontara_entity": {
-      "label": "Fontara contracting entity",
+      "label": "Contracting entity",
       "type": "select",
       "options": [
         "Fontara, Inc.",
@@ -84,12 +84,15 @@
     "Counterparty",
     "Fontara"
   ],
+  "signerLabels": {
+    "Fontara": "Company"
+  },
   "body": [
     {
       "title": "MUTUAL NON-DISCLOSURE AGREEMENT"
     },
     {
-      "p": "This Mutual Non-Disclosure Agreement (the \"Agreement\") is entered into as of {{effective}} (the \"Effective Date\") between {{fontara_entity}} (\"Fontara\"), and **{{counterparty}}**, {{counterparty_entity}} with its principal place of business at {{counterparty_address}}, {{counterparty_city}}, {{counterparty_region}} {{counterparty_postal}} (the \"Counterparty\"). Each party may act as the \"Disclosing Party\" or the \"Receiving Party\"."
+      "p": "This Mutual Non-Disclosure Agreement (the \"Agreement\") is entered into as of {{effective}} (the \"Effective Date\") between {{fontara_entity}} (the \"Company\"), and **{{counterparty}}**, {{counterparty_entity}} with its principal place of business at {{counterparty_address}}, {{counterparty_city}}, {{counterparty_region}} {{counterparty_postal}} (the \"Counterparty\"). Each party may act as the \"Disclosing Party\" or the \"Receiving Party\"."
     },
     {
       "p": "The parties wish to exchange Confidential Information for the following purpose: {{purpose}} (the \"Purpose\")."

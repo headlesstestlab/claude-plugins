@@ -73,7 +73,7 @@
         {
           "key": "entity",
           "type": "dropdown",
-          "label": "Fontara contracting entity",
+          "label": "Contracting entity",
           "bind": {
             "custom": "DeskFontaraEntity",
             "label": "Contracting Entity",
@@ -86,7 +86,7 @@
             "Fontara Europe Ltd"
           ],
           "required": true,
-          "description": "The Fontara company that signs. US business: Fontara, Inc. UK: Fontara UK Ltd. EU: Fontara Europe Ltd."
+          "description": "Which of our companies signs: the parent company for US business, the UK company for UK business, the European company for EU business."
         },
         {
           "key": "country",
@@ -172,7 +172,7 @@
             "type": "Dropdown",
             "accountWideOptions": true
           },
-          "description": "Routes the approval by Fontara's escalation matrix: over 1,000,000 USD goes to the VP of Sales (Corey Ikso) and the CFO (Marcus Chen). If this disagrees with the total contract value, the deal desk is flagged 🟡."
+          "description": "Routes the approval by the escalation matrix: over 1,000,000 USD goes to the VP of Sales (Corey Ikso) and the CFO (Marcus Chen). If this disagrees with the total contract value, the deal desk is flagged 🟡."
         },
         {
           "key": "approver",
@@ -254,7 +254,7 @@
             "Enterprise"
           ],
           "required": true,
-          "description": "The Fontara plan on the order form."
+          "description": "Our plan on the order form."
         },
         {
           "key": "overage_rate",
@@ -300,7 +300,7 @@
             "Counterparty's paper"
           ],
           "required": true,
-          "description": "Our template means Fontara's standard on file. Counterparty's paper means their draft, which Legal reviews in full."
+          "description": "Our template means our standard on file. Counterparty's paper means their draft, which Legal reviews in full."
         },
         {
           "key": "their_draft",
@@ -337,7 +337,7 @@
         {
           "key": "personal_data",
           "type": "dropdown",
-          "label": "Will the customer give Fontara personal data to process?",
+          "label": "Will the customer give us personal data to process?",
           "bind": {
             "custom": "DeskPersonalData",
             "label": "Personal Data Involved",
@@ -394,7 +394,7 @@
             "Confidential",
             "Restricted (special-category, children's or financial data)"
           ],
-          "description": "The highest class of Fontara data involved. Restricted data needs Security/IT's vendor risk review before signature."
+          "description": "The highest class of our data involved. Restricted data needs Security/IT's vendor risk review before signature."
         },
         {
           "key": "privacy_note",
@@ -427,7 +427,7 @@
             "Urgent (24 hours, VP approval)"
           ],
           "required": true,
-          "description": "Standard is five business days. Urgent needs a VP's approval: name them in the reason. Urgency changes how fast Legal Operations (Maya Patel) works the request, not who approves the deal, which follows Fontara's escalation matrix."
+          "description": "Standard is five business days. Urgent needs a VP's approval: name them in the reason. Urgency changes how fast Legal Operations (Maya Patel) works the request, not who approves the deal, which follows the escalation matrix."
         },
         {
           "key": "urgency_reason",

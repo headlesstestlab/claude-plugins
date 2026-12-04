@@ -5,7 +5,7 @@
   "agreementType": "Nda",
   "fields": {
     "fontara_entity": {
-      "label": "Fontara contracting entity",
+      "label": "Contracting entity",
       "type": "select",
       "options": [
         "Fontara, Inc.",
@@ -84,15 +84,18 @@
     "Recipient",
     "Fontara"
   ],
+  "signerLabels": {
+    "Fontara": "Company"
+  },
   "body": [
     {
       "title": "NON-DISCLOSURE AGREEMENT"
     },
     {
-      "p": "This Non-Disclosure Agreement (the \"Agreement\") is entered into as of {{effective}} (the \"Effective Date\") between {{fontara_entity}} (\"Fontara\" or the \"Disclosing Party\"), and **{{recipient}}**, {{recipient_entity}} with its principal place of business at {{recipient_address}}, {{recipient_city}}, {{recipient_region}} {{recipient_postal}} (the \"Recipient\" or the \"Receiving Party\")."
+      "p": "This Non-Disclosure Agreement (the \"Agreement\") is entered into as of {{effective}} (the \"Effective Date\") between {{fontara_entity}} (the \"Company\" or the \"Disclosing Party\"), and **{{recipient}}**, {{recipient_entity}} with its principal place of business at {{recipient_address}}, {{recipient_city}}, {{recipient_region}} {{recipient_postal}} (the \"Recipient\" or the \"Receiving Party\")."
     },
     {
-      "p": "Fontara will disclose Confidential Information to the Recipient solely for: {{purpose}} (the \"Purpose\")."
+      "p": "The Company will disclose Confidential Information to the Recipient solely for: {{purpose}} (the \"Purpose\")."
     },
     {
       "h": "1. Definition of Confidential Information"
@@ -104,7 +107,7 @@
       "h": "2. Nature of This Agreement"
     },
     {
-      "p": "This Agreement is one-way. Fontara is the Disclosing Party and the Recipient is the Receiving Party. The Recipient is not required to disclose anything, and nothing the Recipient discloses is Confidential Information under this Agreement."
+      "p": "This Agreement is one-way. The Company is the Disclosing Party and the Recipient is the Receiving Party. The Recipient is not required to disclose anything, and nothing the Recipient discloses is Confidential Information under this Agreement."
     },
     {
       "h": "3. Obligations of the Receiving Party"
@@ -122,7 +125,7 @@
       "h": "5. Disclosure Period"
     },
     {
-      "p": "Fontara may disclose Confidential Information under this Agreement for {{disclosure_period}} from the Effective Date (the \"Disclosure Period\"). Either party may end the Disclosure Period earlier by 30 days' written notice, and this Agreement expires when the Disclosure Period ends. Expiry or termination does not affect the obligations that continue under the Term & Survival section."
+      "p": "The Company may disclose Confidential Information under this Agreement for {{disclosure_period}} from the Effective Date (the \"Disclosure Period\"). Either party may end the Disclosure Period earlier by 30 days' written notice, and this Agreement expires when the Disclosure Period ends. Expiry or termination does not affect the obligations that continue under the Term & Survival section."
     },
     {
       "h": "6. Term & Survival"
@@ -140,7 +143,7 @@
       "h": "8. No License, Warranty or Commitment"
     },
     {
-      "p": "All Confidential Information remains the property of Fontara. No license under any patent, copyright, trade secret or other right is granted by this Agreement or by any disclosure, except the limited right to use Confidential Information for the Purpose. Confidential Information is provided \"AS IS\", without any warranty as to its accuracy or completeness. Nothing in this Agreement obliges either party to disclose any information, or to enter into any further agreement or transaction."
+      "p": "All Confidential Information remains the property of the Company. No license under any patent, copyright, trade secret or other right is granted by this Agreement or by any disclosure, except the limited right to use Confidential Information for the Purpose. Confidential Information is provided \"AS IS\", without any warranty as to its accuracy or completeness. Nothing in this Agreement obliges either party to disclose any information, or to enter into any further agreement or transaction."
     },
     {
       "h": "9. Notices"
@@ -233,7 +236,7 @@
       },
       "expect": [
         "2 years after this Agreement",
-        "Fontara is the Disclosing Party",
+        "The Company is the Disclosing Party",
         "The Receiving Party acknowledges"
       ],
       "absent": [

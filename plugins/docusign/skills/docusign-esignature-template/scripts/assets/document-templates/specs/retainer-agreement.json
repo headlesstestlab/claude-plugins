@@ -5,7 +5,7 @@
   "description": "A monthly retainer for ongoing advisory services: what it covers, the fee and overage rate, unused hours, invoicing, work product, confidentiality, liability and term.",
   "fields": {
     "fontara_entity": {
-      "label": "Fontara contracting entity",
+      "label": "Contracting entity",
       "type": "select",
       "options": [
         "Fontara, Inc.",
@@ -29,7 +29,7 @@
         "€"
       ],
       "required": true,
-      "description": "The signing entity’s: US$ for Fontara, Inc., £ for Fontara UK Ltd, € for Fontara Europe Ltd"
+      "description": "The signing entity’s: US$ for the US entity, £ for the UK entity, € for the Europe entity"
     },
     "effective": {
       "bind": {
@@ -111,6 +111,9 @@
     "Advisor",
     "Fontara"
   ],
+  "signerLabels": {
+    "Fontara": "Client"
+  },
   "body": [
     {
       "title": "RETAINER AGREEMENT"

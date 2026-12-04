@@ -5,7 +5,7 @@
   "description": "Legal's written preservation notice to one custodian: the matter, what to preserve and from when, the ban on deleting or altering anything, and the custodian's signed acknowledgment.",
   "fields": {
     "fontara_entity": {
-      "label": "Fontara contracting entity",
+      "label": "Contracting entity",
       "type": "select",
       "options": [
         "Fontara, Inc.",
@@ -69,7 +69,7 @@
       "p": "To: {{custodian}}"
     },
     {
-      "p": "From: Legal Department, {{fontara_entity}} (\"Fontara\")"
+      "p": "From: Legal Department, {{fontara_entity}} (the \"Company\")"
     },
     {
       "p": "Re: {{matter}} (Matter {{matter_id}})"
@@ -78,7 +78,7 @@
       "h": "1. Why you are receiving this notice"
     },
     {
-      "p": "Fontara reasonably anticipates litigation or a formal proceeding concerning {{matter}}. Fontara has a legal duty to preserve all information that may be relevant to it. You have been identified as a custodian: a person who may hold such information. This notice takes effect immediately and overrides any retention or deletion schedule that would otherwise apply."
+      "p": "The Company reasonably anticipates litigation or a formal proceeding concerning {{matter}}. The Company has a legal duty to preserve all information that may be relevant to it. You have been identified as a custodian: a person who may hold such information. This notice takes effect immediately and overrides any retention or deletion schedule that would otherwise apply."
     },
     {
       "h": "2. What you must preserve"
@@ -88,8 +88,8 @@
     },
     {
       "list": [
-        "Email, chat and messaging (including Slack, Teams and text messages on any device used for Fontara business)",
-        "Documents and files on Fontara systems, shared drives, cloud services and personal devices",
+        "Email, chat and messaging (including Slack, Teams and text messages on any device used for Company business)",
+        "Documents and files on Company systems, shared drives, cloud services and personal devices",
         "Agreements, amendments, drafts and signature records, including documents that were never signed or countersigned",
         "Invoices, billing and system records, calendars, notes and paper files"
       ]
@@ -98,25 +98,25 @@
       "h": "3. What you must not do"
     },
     {
-      "p": "Do not delete, discard, alter, overwrite, re-sign, amend or correct any of this material, and do not change auto-delete settings to shorten them. Do not move material out of Fontara systems. If you are unsure whether something is covered, preserve it."
+      "p": "Do not delete, discard, alter, overwrite, re-sign, amend or correct any of this material, and do not change auto-delete settings to shorten them. Do not move material out of Company systems. If you are unsure whether something is covered, preserve it."
     },
     {
       "h": "4. How long this applies"
     },
     {
-      "p": "This hold remains in effect until Fontara Legal releases it in writing, even if you change roles or leave Fontara. Before you leave, tell Fontara Legal so your data can be preserved before your accounts are closed. You may receive periodic reminders."
+      "p": "This hold remains in effect until the Company's Legal Department releases it in writing, even if you change roles or leave the Company. Before you leave, tell the Legal Department so your data can be preserved before your accounts are closed. You may receive periodic reminders."
     },
     {
       "h": "5. Questions"
     },
     {
-      "p": "Contact {{legal_contact}} with any question about this notice. Do not discuss the matter with anyone outside Fontara."
+      "p": "Contact {{legal_contact}} with any question about this notice. Do not discuss the matter with anyone outside the Company."
     },
     {
       "h": "Acknowledgment"
     },
     {
-      "p": "[[check:Custodian:I have read this notice, I understand it, and I will preserve all material it covers until Fontara Legal releases the hold in writing]] I have read this notice, I understand it, and I will preserve all material it covers until Fontara Legal releases the hold in writing."
+      "p": "[[check:Custodian:I have read this notice, I understand it, and I will preserve all material it covers until the Legal Department releases the hold in writing]] I have read this notice, I understand it, and I will preserve all material it covers until the Legal Department releases the hold in writing."
     },
     {
       "sign": "Custodian"
@@ -138,7 +138,7 @@
         "LEGAL HOLD NOTICE",
         "LIT-2027-014",
         "premium support fees",
-        "until Fontara Legal releases it in writing"
+        "until the Company's Legal Department releases it in writing"
       ],
       "absent": []
     }

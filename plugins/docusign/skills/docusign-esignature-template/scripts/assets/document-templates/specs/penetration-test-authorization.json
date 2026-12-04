@@ -52,11 +52,11 @@
       "required": true
     },
     "business_owner": {
-      "label": "Fontara business owner",
+      "label": "Our business owner",
       "required": true
     },
     "fontara_emergency": {
-      "label": "Fontara emergency contact",
+      "label": "Our emergency contact",
       "required": true
     },
     "firm_emergency": {
@@ -69,6 +69,9 @@
     "Fontara",
     "Hosting provider"
   ],
+  "signerLabels": {
+    "Fontara": "Company"
+  },
   "body": [
     {
       "title": "PENETRATION TEST AUTHORIZATION AND RULES OF ENGAGEMENT"
@@ -77,10 +80,10 @@
       "p": "Date: {{issued}}"
     },
     {
-      "p": "This Penetration Test Authorization and Rules of Engagement (this \"Authorization\") is given by **Fontara, Inc.**, a Delaware corporation with its principal place of business at 1500 Harbor Boulevard, Suite 1200, San Francisco, CA 94111 (\"Fontara\"), to **{{firm}}** (the \"Testing Firm\"), and is approved by **{{host}}** (the \"Hosting Provider\"), which hosts the systems in scope. The Testing Firm performs the test under {{agreement}} (the \"Agreement\")."
+      "p": "This Penetration Test Authorization and Rules of Engagement (this \"Authorization\") is given by **Fontara, Inc.**, a Delaware corporation with its principal place of business at 1500 Harbor Boulevard, Suite 1200, San Francisco, CA 94111 (the \"Company\"), to **{{firm}}** (the \"Testing Firm\"), and is approved by **{{host}}** (the \"Hosting Provider\"), which hosts the systems in scope. The Testing Firm performs the test under {{agreement}} (the \"Agreement\")."
     },
     {
-      "p": "**Purpose.** The test looks for security weaknesses in the systems in scope, the way an outside attacker would, so that Fontara can fix them. This Authorization sets the limits of the test and the rules the test team must follow. It does not change the Agreement, but where they differ on how the test is performed, this Authorization applies."
+      "p": "**Purpose.** The test looks for security weaknesses in the systems in scope, the way an outside attacker would, so that the Company can fix them. This Authorization sets the limits of the test and the rules the test team must follow. It does not change the Agreement, but where they differ on how the test is performed, this Authorization applies."
     },
     {
       "h": "1. Scope"
@@ -92,19 +95,19 @@
       "p": "**Out of scope.** {{out_of_scope}}"
     },
     {
-      "p": "Any system, address, account or application not listed as in scope is out of scope. If a target turns out to belong to a third party or to a system out of scope, the test team stops testing it and tells Fontara's emergency contact."
+      "p": "Any system, address, account or application not listed as in scope is out of scope. If a target turns out to belong to a third party or to a system out of scope, the test team stops testing it and tells the Company's emergency contact."
     },
     {
       "h": "2. Schedule"
     },
     {
-      "p": "Testing may take place only from {{start}} to {{end}}, during these hours: {{hours}}. Testing outside this window needs Fontara's prior written approval. A retest of fixed findings outside the window needs a new authorization or Fontara's written extension of this one."
+      "p": "Testing may take place only from {{start}} to {{end}}, during these hours: {{hours}}. Testing outside this window needs the Company's prior written approval. A retest of fixed findings outside the window needs a new authorization or the Company's written extension of this one."
     },
     {
       "h": "3. Test team and source IP addresses"
     },
     {
-      "p": "Only these employees of the Testing Firm may perform the test: [[text:Testing firm:Test team members:width=360]]. All test traffic comes only from these source IP addresses: {{source_ips}}. The Testing Firm tells Fontara before any change to the team or the addresses; traffic from any other address is not authorized and will be treated as an attack."
+      "p": "Only these employees of the Testing Firm may perform the test: [[text:Testing firm:Test team members:width=360]]. All test traffic comes only from these source IP addresses: {{source_ips}}. The Testing Firm tells the Company before any change to the team or the addresses; traffic from any other address is not authorized and will be treated as an attack."
     },
     {
       "h": "4. Permitted techniques"
@@ -112,9 +115,9 @@
     {
       "list": [
         "Discovery and scanning of the systems in scope (port, service and vulnerability scans) at rates that do not degrade the service",
-        "Manual testing of the web applications and APIs in scope, including authentication, session management, access control, input validation and business-logic tests, using the test accounts Fontara provides",
+        "Manual testing of the web applications and APIs in scope, including authentication, session management, access control, input validation and business-logic tests, using the test accounts the Company provides",
         "Exploiting a vulnerability only as far as needed to prove it (for example, reading one record or showing that a command runs), including privilege escalation and lateral movement between systems in scope",
-        "Tests of whether one customer's account or one role can reach another's data, using Fontara's test accounts only"
+        "Tests of whether one customer's account or one role can reach another's data, using the Company's test accounts only"
       ]
     },
     {
@@ -124,27 +127,27 @@
       "list": [
         "Denial of service, stress or load testing, or any test meant to exhaust resources or reduce availability",
         "Testing the Hosting Provider's shared infrastructure (hypervisors, shared networks, management consoles) or any environment of its other customers",
-        "Social engineering of anyone, including phishing and phone pretexting, at Fontara or the Hosting Provider",
-        "Physical entry to any Fontara or Hosting Provider site",
+        "Social engineering of anyone, including phishing and phone pretexting, at the Company or the Hosting Provider",
+        "Physical entry to any Company or Hosting Provider site",
         "Copying, downloading or keeping real personal data or customer data beyond the minimum needed to prove a finding",
         "Changing or deleting production data, installing persistent access, or leaving tools, accounts or files behind after the test",
-        "Any other technique not listed in section 4, unless Fontara approves it in writing in advance"
+        "Any other technique not listed in section 4, unless the Company approves it in writing in advance"
       ]
     },
     {
       "h": "6. Test data handling"
     },
     {
-      "p": "The Testing Firm collects only the minimum data needed to prove a finding and keeps no copy of personal data beyond that proof (for example, a redacted screenshot). Test data, notes and evidence are stored encrypted, on the Testing Firm's systems only, and only the test team can reach them. Within 30 days after it delivers the final report, the Testing Firm securely destroys all Fontara data and evidence it holds from the test and confirms the destruction to Fontara in writing."
+      "p": "The Testing Firm collects only the minimum data needed to prove a finding and keeps no copy of personal data beyond that proof (for example, a redacted screenshot). Test data, notes and evidence are stored encrypted, on the Testing Firm's systems only, and only the test team can reach them. Within 30 days after it delivers the final report, the Testing Firm securely destroys all Company data and evidence it holds from the test and confirms the destruction to the Company in writing."
     },
     {
       "h": "7. Incidents and stopping the test"
     },
     {
-      "p": "The test team stops testing at once and calls Fontara's emergency contact if (a) a test causes, or seems to cause, an outage, a slowdown or a change to data; (b) it finds signs that a real intruder is or has been in a Fontara system; or (c) it finds a critical vulnerability that exposes personal or customer data. Fontara or the Hosting Provider may stop the test at any time by telling the Testing Firm's emergency contact. Testing resumes only with Fontara's written approval."
+      "p": "The test team stops testing at once and calls the Company's emergency contact if (a) a test causes, or seems to cause, an outage, a slowdown or a change to data; (b) it finds signs that a real intruder is or has been in a Company system; or (c) it finds a critical vulnerability that exposes personal or customer data. The Company or the Hosting Provider may stop the test at any time by telling the Testing Firm's emergency contact. Testing resumes only with the Company's written approval."
     },
     {
-      "p": "Fontara emergency contact: {{fontara_emergency}}"
+      "p": "The Company's emergency contact: {{fontara_emergency}}"
     },
     {
       "p": "Testing Firm emergency contact: {{firm_emergency}}"
@@ -153,19 +156,19 @@
       "h": "8. Communication and reporting"
     },
     {
-      "p": "On each testing day the Testing Firm sends Fontara's business owner, {{business_owner}}, a short status by email: what was tested, any critical finding, and what is planned next. A critical finding is also reported by phone the same day. The Testing Firm delivers its written findings report within 15 business days after testing ends. The report and every finding are Fontara's confidential information under the Agreement."
+      "p": "On each testing day the Testing Firm sends the Company's business owner, {{business_owner}}, a short status by email: what was tested, any critical finding, and what is planned next. A critical finding is also reported by phone the same day. The Testing Firm delivers its written findings report within 15 business days after testing ends. The report and every finding are the Company's confidential information under the Agreement."
     },
     {
       "h": "9. Hosting provider approval"
     },
     {
-      "p": "By signing below, the Hosting Provider approves the testing of Fontara's own environment on its services as described in this Authorization, under the customer security testing section of its Cloud Services Agreement with Fontara. The approval covers only Fontara's environment, the window in section 2 and the source IP addresses in section 3. Fontara remains responsible for the acts of its testers, and will share with the Hosting Provider any finding that affects the Hosting Provider's services."
+      "p": "By signing below, the Hosting Provider approves the testing of the Company's own environment on its services as described in this Authorization, under the customer security testing section of its Cloud Services Agreement with the Company. The approval covers only the Company's environment, the window in section 2 and the source IP addresses in section 3. The Company remains responsible for the acts of its testers, and will share with the Hosting Provider any finding that affects the Hosting Provider's services."
     },
     {
       "h": "10. Authorization"
     },
     {
-      "p": "Fontara authorizes the test team named in section 3 to perform the activities in section 4 against the systems in section 1, during the window in section 2, and nothing else. This Authorization does not authorize any activity outside its terms. Each member of the test team carries a copy of this signed Authorization during the test and shows it on request. It ends at the end of the window, or earlier when Fontara withdraws it in writing."
+      "p": "The Company authorizes the test team named in section 3 to perform the activities in section 4 against the systems in section 1, during the window in section 2, and nothing else. This Authorization does not authorize any activity outside its terms. Each member of the test team carries a copy of this signed Authorization during the test and shows it on request. It ends at the end of the window, or earlier when the Company withdraws it in writing."
     },
     {
       "sign": "Testing firm",

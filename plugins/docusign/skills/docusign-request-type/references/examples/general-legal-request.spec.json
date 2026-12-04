@@ -31,7 +31,7 @@
         {
           "key": "privilege_note",
           "type": "description",
-          "text": "Disputes and investigations are privileged. Do not copy the other side or forward Legal's advice outside Fontara."
+          "text": "Disputes and investigations are privileged. Do not copy the other side or forward Legal's advice outside the company."
         },
         {
           "key": "department",
@@ -73,7 +73,7 @@
         {
           "key": "entity",
           "type": "dropdown",
-          "label": "Fontara contracting entity",
+          "label": "Contracting entity",
           "bind": {
             "custom": "DeskFontaraEntity",
             "label": "Contracting Entity",
@@ -86,7 +86,7 @@
             "Fontara Europe Ltd"
           ],
           "required": false,
-          "description": "The Fontara company involved, if any."
+          "description": "Which of our companies is involved, if any."
         },
         {
           "key": "owner",
@@ -114,7 +114,7 @@
             "Urgent (24 hours, VP approval)"
           ],
           "required": true,
-          "description": "Standard is five business days. Urgent needs a VP's approval: name them in the reason. Urgency changes how fast Legal Operations (Maya Patel) works the request, not who approves the deal, which follows Fontara's escalation matrix."
+          "description": "Standard is five business days. Urgent needs a VP's approval: name them in the reason. Urgency changes how fast Legal Operations (Maya Patel) works the request, not who approves the deal, which follows the escalation matrix."
         },
         {
           "key": "urgency_reason",

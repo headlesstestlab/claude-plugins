@@ -18,7 +18,7 @@
         {
           "key": "side",
           "type": "dropdown",
-          "label": "Is Fontara buying or selling?",
+          "label": "Are we buying or selling?",
           "bind": {
             "custom": "DeskDealSide",
             "label": "Buying or Selling",
@@ -67,7 +67,7 @@
         {
           "key": "entity",
           "type": "dropdown",
-          "label": "Fontara contracting entity",
+          "label": "Contracting entity",
           "bind": {
             "custom": "DeskFontaraEntity",
             "label": "Contracting Entity",
@@ -80,7 +80,7 @@
             "Fontara Europe Ltd"
           ],
           "required": true,
-          "description": "The Fontara company that signs. US business: Fontara, Inc. UK: Fontara UK Ltd. EU: Fontara Europe Ltd."
+          "description": "Which of our companies signs: the parent company for US business, the UK company for UK business, the European company for EU business."
         },
         {
           "key": "country",
@@ -157,7 +157,7 @@
             "Counterparty's paper"
           ],
           "required": true,
-          "description": "Our template means Fontara's standard on file. Counterparty's paper means their draft, which Legal reviews in full."
+          "description": "Our template means our standard on file. Counterparty's paper means their draft, which Legal reviews in full."
         },
         {
           "key": "their_draft",
@@ -188,7 +188,7 @@
             "provision": "GoverningLaw"
           },
           "label": "Governing law",
-          "description": "Leave blank to use Fontara's standard for the entity."
+          "description": "Leave blank to use our standard for the entity."
         },
         {
           "key": "effective",
@@ -287,7 +287,7 @@
             "Confidential",
             "Restricted (special-category, children's or financial data)"
           ],
-          "description": "The highest class of Fontara data involved. Restricted data needs Security/IT's vendor risk review before signature."
+          "description": "The highest class of our data involved. Restricted data needs Security/IT's vendor risk review before signature."
         },
         {
           "key": "privacy_note",
@@ -329,7 +329,7 @@
             "Urgent (24 hours, VP approval)"
           ],
           "required": true,
-          "description": "Standard is five business days. Urgent needs a VP's approval: name them in the reason. Urgency changes how fast Legal Operations (Maya Patel) works the request, not who approves the deal, which follows Fontara's escalation matrix."
+          "description": "Standard is five business days. Urgent needs a VP's approval: name them in the reason. Urgency changes how fast Legal Operations (Maya Patel) works the request, not who approves the deal, which follows the escalation matrix."
         },
         {
           "key": "urgency_reason",

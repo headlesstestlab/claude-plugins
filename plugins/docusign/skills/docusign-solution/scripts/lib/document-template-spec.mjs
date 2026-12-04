@@ -774,7 +774,8 @@ class Compiler {
             throw new Error(`${this.spec.id}: { sign: "${b.sign}" } names no signer (signers: ${[...this.signers.keys()].join(', ')})`);
         // Each line is its label then a builder field node, as the editor writes a placed field.
         const line = (label, type, _code, required) => this.p([this.text(label), this.builderTab(b.sign, type, `${b.sign} ${type}`, required), this.text('')]);
-        out.push(this.p([this.text(b.sign, { 'font-weight': 'bold' })], { 'margin-top': '18px' }));
+        // The caption is the document's word for the signer (signerLabels: "Vendor" for the role "Fontara"); the role stays the binding.
+        out.push(this.p([this.text(this.spec.signerLabels?.[b.sign] ?? b.sign, { 'font-weight': 'bold' })], { 'margin-top': '18px' }));
         out.push(line('Signature: ', 'signHere', 's', true));
         out.push(line('Name: ', 'fullName', 'n', false));
         if (b.title)

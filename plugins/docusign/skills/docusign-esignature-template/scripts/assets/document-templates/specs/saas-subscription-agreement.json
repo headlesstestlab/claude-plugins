@@ -5,7 +5,7 @@
   "agreementType": "Subscription",
   "fields": {
     "fontara_entity": {
-      "label": "Fontara contracting entity",
+      "label": "Contracting entity",
       "type": "select",
       "options": [
         "Fontara, Inc.",
@@ -29,7 +29,7 @@
         "€"
       ],
       "required": true,
-      "description": "The signing entity’s: US$ for Fontara, Inc., £ for Fontara UK Ltd, € for Fontara Europe Ltd"
+      "description": "The signing entity’s: US$ for the US entity, £ for the UK entity, € for the Europe entity"
     },
     "customer": {
       "bind": {
@@ -114,7 +114,7 @@
       "type": "select",
       "options": [
         "Balanced",
-        "Favours Fontara",
+        "Favours us",
         "Favours the counterparty"
       ],
       "required": true,
@@ -163,6 +163,9 @@
     "Customer",
     "Fontara"
   ],
+  "signerLabels": {
+    "Fontara": "Vendor"
+  },
   "body": [
     {
       "title": "SAAS SUBSCRIPTION AGREEMENT"
@@ -171,13 +174,13 @@
       "p": "This SaaS Subscription Agreement (the \"Agreement\") is entered into as of {{effective}} (the \"Effective Date\") between {{fontara_entity}} (\"Vendor\"), and **{{customer}}**, {{customer_entity}} with its principal place of business at {{customer_address}}, {{customer_city}}, {{customer_region}} {{customer_postal}} (\"Customer\"). Vendor and Customer are each a \"party\" and together the \"parties\"."
     },
     {
-      "p": "Customer subscribes to the Fontara platform on the terms of this Agreement and the Order Forms signed under it."
+      "p": "Customer subscribes to Vendor's platform on the terms of this Agreement and the Order Forms signed under it."
     },
     {
       "h": "1. Definitions"
     },
     {
-      "p": "\"Services\" means the Fontara subscription services Customer orders. \"Order Form\" means an ordering document the parties sign that refers to this Agreement. \"Users\" means the individuals Customer authorizes to use the Services. \"Confidential Information\" means information a party discloses that is marked confidential or that a reasonable person would understand to be confidential, other than information that is public, independently developed, or rightfully received from a third party."
+      "p": "\"Services\" means Vendor's subscription services Customer orders. \"Order Form\" means an ordering document the parties sign that refers to this Agreement. \"Users\" means the individuals Customer authorizes to use the Services. \"Confidential Information\" means information a party discloses that is marked confidential or that a reasonable person would understand to be confidential, other than information that is public, independently developed, or rightfully received from a third party."
     },
     {
       "h": "2. Ordering and Order Acceptance"
@@ -261,7 +264,7 @@
     {
       "if": {
         "field": "position",
-        "is": "Favours Fontara"
+        "is": "Favours us"
       },
       "then": [
         {
@@ -431,7 +434,7 @@
     {
       "if": {
         "field": "position",
-        "is": "Favours Fontara"
+        "is": "Favours us"
       },
       "then": [
         {
@@ -467,7 +470,7 @@
     {
       "if": {
         "field": "position",
-        "is": "Favours Fontara"
+        "is": "Favours us"
       },
       "then": [
         {
@@ -549,7 +552,7 @@
     {
       "if": {
         "field": "position",
-        "is": "Favours Fontara"
+        "is": "Favours us"
       },
       "then": [
         {
@@ -585,7 +588,7 @@
     {
       "if": {
         "field": "position",
-        "is": "Favours Fontara"
+        "is": "Favours us"
       },
       "then": [
         {
@@ -605,7 +608,7 @@
       ]
     },
     {
-      "p": "Initials acknowledging Section 13 (Limitation of Liability) — Customer: [[initials:Customer]]   Fontara: [[initials:Fontara]]"
+      "p": "Initials acknowledging Section 13 (Limitation of Liability) — Customer: [[initials:Customer]]   Vendor: [[initials:Fontara]]"
     },
     {
       "h": "14. Order of Precedence"
@@ -626,7 +629,7 @@
       "p": "Notices under this Agreement must be in writing and delivered by hand, by recognized overnight courier or by email to the addresses stated in this Agreement or later notified in writing. A notice is effective on confirmed delivery or, for email, when the recipient acknowledges it. Notices of breach, termination or a legal claim must be sent by courier, with a copy by email."
     },
     {
-      "p": "Fontara's address for notices: its address stated above, Attention: General Counsel."
+      "p": "Vendor's address for notices: its address stated above, Attention: General Counsel."
     },
     {
       "p": "Customer's address for notices: [[text:Customer:Notice address]]"

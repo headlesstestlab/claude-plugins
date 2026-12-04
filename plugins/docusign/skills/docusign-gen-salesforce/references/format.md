@@ -186,7 +186,7 @@ describe before it writes.
   "documents": [{ "gen": "order-form-opportunity", "sendAfterGenerate": true }],
   "recipients": [
     { "role": "Customer", "from": { "relatedList": "OpportunityContactRoles", "filter": "Role = 'Decision Maker' AND IsPrimary = true", "max": 1 } },
-    { "role": "Fontara", "from": { "fixed": { "name": "Fontara Deal Desk", "email": "fontara.deal-desk@example.com" } } }
+    { "role": "Fontara", "from": { "fixed": { "name": "Deal Desk", "email": "fontara.deal-desk@example.com" } } }
   ],
   "onEvents": { "sent": { "Opportunity.StageName": "Negotiation/Review" }, "completed": { "Opportunity.StageName": "Closed Won" } },
   "writeBack": { "nameFormat": "Name", "includeCertificateOfCompletion": true },

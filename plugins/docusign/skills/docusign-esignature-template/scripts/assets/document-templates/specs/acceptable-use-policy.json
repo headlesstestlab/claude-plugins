@@ -1,11 +1,11 @@
 {
   "id": "acceptable-use-policy",
   "name": "Acceptable Use Policy Acknowledgment",
-  "description": "A customer accepts the Fontara Acceptable Use Policy for itself and its users: permitted uses, prohibited content and behavior, enforcement and suspension, responsibility for users.",
+  "description": "A customer accepts the company's Acceptable Use Policy for itself and its users: permitted uses, prohibited content and behavior, enforcement and suspension, responsibility for users.",
   "agreementType": "Subscription",
   "fields": {
     "fontara_entity": {
-      "label": "Fontara contracting entity",
+      "label": "Contracting entity",
       "type": "select",
       "options": [
         "Fontara, Inc.",
@@ -67,43 +67,43 @@
       "title": "ACCEPTABLE USE POLICY"
     },
     {
-      "p": "This Acceptable Use Policy (this \"Policy\"), effective {{effective}}, applies to **{{customer}}**, {{customer_entity}} with its principal place of business at {{customer_address}}, {{customer_city}}, {{customer_region}} {{customer_postal}} (\"Customer\"), and its authorized users in using the Fontara services (the \"Services\") that {{fontara_entity}} (\"Fontara\") provides under the {{agreement}} (the \"Agreement\"), and forms part of the Agreement."
+      "p": "This Acceptable Use Policy (this \"Policy\"), effective {{effective}}, applies to **{{customer}}**, {{customer_entity}} with its principal place of business at {{customer_address}}, {{customer_city}}, {{customer_region}} {{customer_postal}} (\"Customer\"), and its authorized users in using the services (the \"Services\") that {{fontara_entity}} (\"Vendor\") provides under the {{agreement}} (the \"Agreement\"), and forms part of the Agreement."
     },
     {
       "h": "1. Permitted Uses"
     },
     {
-      "p": "Customer and its users may use the Services only for Customer's legitimate internal business operations and in compliance with applicable law, including to create, send, sign, store and manage agreements and related records, and for similar lawful commercial purposes. Customer may ask Fontara to confirm in writing that a use not described here is permitted."
+      "p": "Customer and its users may use the Services only for Customer's legitimate internal business operations and in compliance with applicable law, including to create, send, sign, store and manage agreements and related records, and for similar lawful commercial purposes. Customer may ask Vendor to confirm in writing that a use not described here is permitted."
     },
     {
       "h": "2. Prohibited Content"
     },
     {
-      "p": "Customer shall not upload, store or transmit through the Services any content that (a) is illegal, including child sexual abuse material, malware or content that violates sanctions laws; (b) infringes a third party's intellectual property; or (c) violates applicable privacy laws. Customer is responsible for the content its users submit. Fontara will notify Customer before removing content, except illegal material that requires immediate removal."
+      "p": "Customer shall not upload, store or transmit through the Services any content that (a) is illegal, including child sexual abuse material, malware or content that violates sanctions laws; (b) infringes a third party's intellectual property; or (c) violates applicable privacy laws. Customer is responsible for the content its users submit. Vendor will notify Customer before removing content, except illegal material that requires immediate removal."
     },
     {
       "h": "3. Prohibited Behaviors"
     },
     {
-      "p": "Customer and its users shall not (a) scrape or harvest data from the Services by automated means without Fontara's consent; (b) share credentials beyond the licensed users; (c) circumvent or probe any technical access control or security measure; or (d) use the Services to facilitate illegal activity. This list is exhaustive."
+      "p": "Customer and its users shall not (a) scrape or harvest data from the Services by automated means without Vendor's consent; (b) share credentials beyond the licensed users; (c) circumvent or probe any technical access control or security measure; or (d) use the Services to facilitate illegal activity. This list is exhaustive."
     },
     {
       "h": "4. Enforcement and Suspension"
     },
     {
-      "p": "Fontara investigates complaints and gives Customer written notice of an alleged violation. Fontara may suspend access immediately only for illegal content or an active security threat, and may terminate the Services only for a repeated or material violation that Customer does not cure within 30 days after written notice."
+      "p": "Vendor investigates complaints and gives Customer written notice of an alleged violation. Vendor may suspend access immediately only for illegal content or an active security threat, and may terminate the Services only for a repeated or material violation that Customer does not cure within 30 days after written notice."
     },
     {
       "h": "5. Customer's Responsibility for Users"
     },
     {
-      "p": "Customer is responsible for its users' compliance with this Policy, and shall implement reasonable technical controls to prevent misuse. Fontara will notify Customer of a suspected violation before suspending any account, except in the case of active illegal activity."
+      "p": "Customer is responsible for its users' compliance with this Policy, and shall implement reasonable technical controls to prevent misuse. Vendor will notify Customer of a suspected violation before suspending any account, except in the case of active illegal activity."
     },
     {
       "h": "6. General"
     },
     {
-      "p": "This Policy forms part of the Agreement and is governed by the law that governs it, and any dispute under it is resolved in the manner the Agreement provides. Fontara may change this Policy only as the Agreement allows its terms to be changed, and a change does not apply to Customer until Customer has had the notice the Agreement requires."
+      "p": "This Policy forms part of the Agreement and is governed by the law that governs it, and any dispute under it is resolved in the manner the Agreement provides. Vendor may change this Policy only as the Agreement allows its terms to be changed, and a change does not apply to Customer until Customer has had the notice the Agreement requires."
     },
     {
       "p": "[[check:Customer:Accepts the Policy]] Customer has read and accepts this Policy and will make its users aware of it."

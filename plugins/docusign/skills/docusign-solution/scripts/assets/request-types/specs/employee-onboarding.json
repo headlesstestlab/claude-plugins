@@ -24,7 +24,7 @@
             "label": "Counterparty Signer Email"
           },
           "required": true,
-          "description": "Agreements are sent here for signature before the hire has a Fontara account."
+          "description": "Agreements are sent here for signature before the hire has a company account."
         },
         {
           "key": "job_title",
@@ -151,7 +151,7 @@
             "Urgent (24 hours, VP approval)"
           ],
           "required": true,
-          "description": "Standard is five business days. Urgent needs a VP's approval: name them in the reason. Urgency changes how fast Legal Operations (Maya Patel) works the request, not who approves the deal, which follows Fontara's escalation matrix."
+          "description": "Standard is five business days. Urgent needs a VP's approval: name them in the reason. Urgency changes how fast Legal Operations (Maya Patel) works the request, not who approves the deal, which follows the escalation matrix."
         },
         {
           "key": "urgency_reason",

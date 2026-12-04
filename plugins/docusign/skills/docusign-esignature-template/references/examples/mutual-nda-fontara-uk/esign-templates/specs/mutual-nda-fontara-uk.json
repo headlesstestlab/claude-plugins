@@ -7,7 +7,7 @@
     "confidentiality_period": "3 years"
   },
   "variantLabel": "Fontara UK Ltd",
-  "summary": "The same mutual NDA for Fontara's UK company — the variant changes the contracting entity and with it the governing-law and dispute clauses.",
+  "summary": "The same mutual NDA for the company's UK entity — the variant changes the contracting entity and with it the governing-law and dispute clauses.",
   "owners": {
     "default": "Counterparty",
     "fields": {

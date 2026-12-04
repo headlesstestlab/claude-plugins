@@ -2,7 +2,7 @@
   "id": "supply-order-acknowledgment",
   "from": {
     "name": "Supply Order Acknowledgment",
-    "description": "The customer and Fontara acknowledge a supply order; the customer enters the quantity and the total is calculated.",
+    "description": "The customer and the company acknowledge a supply order; the customer enters the quantity and the total is calculated.",
     "fields": {
       "order": {
         "label": "Order number",
@@ -13,6 +13,9 @@
       "Customer",
       "Fontara"
     ],
+    "signerLabels": {
+      "Fontara": "Supplier"
+    },
     "body": [
       {
         "title": "SUPPLY ORDER ACKNOWLEDGMENT"
@@ -45,7 +48,7 @@
     ]
   },
   "name": "Supply Order Acknowledgment",
-  "summary": "A NEW document inline: the customer types a quantity and a formula tab calculates the total ([Quantity] * 25); signing order is off, so the customer and Fontara sign at the same time. The order number is locked: the sender fills it, no signer can change it. The PO number tab checks its format (PO- and six digits) with a validation pattern, a message and a tooltip. The ship-to warehouse is a sender prefill field: the sender types it before sending, on the document itself, and no recipient owns it.",
+  "summary": "A NEW document inline: the customer types a quantity and a formula tab calculates the total ([Quantity] * 25); signing order is off, so the customer and the company sign at the same time. The order number is locked: the sender fills it, no signer can change it. The PO number tab checks its format (PO- and six digits) with a validation pattern, a message and a tooltip. The ship-to warehouse is a sender prefill field: the sender types it before sending, on the document itself, and no recipient owns it.",
   "owners": {
     "default": "Fontara"
   },

@@ -63,7 +63,7 @@
         {
           "key": "entity",
           "type": "dropdown",
-          "label": "Fontara contracting entity",
+          "label": "Contracting entity",
           "bind": {
             "custom": "DeskFontaraEntity",
             "label": "Contracting Entity",
@@ -76,7 +76,7 @@
             "Fontara Europe Ltd"
           ],
           "required": true,
-          "description": "The Fontara company that signs. US business: Fontara, Inc. UK: Fontara UK Ltd. EU: Fontara Europe Ltd."
+          "description": "Which of our companies signs: the parent company for US business, the UK company for UK business, the European company for EU business."
         },
         {
           "key": "country",
@@ -160,7 +160,7 @@
             "The counterparty's NDA"
           ],
           "required": true,
-          "description": "Our template means Fontara's standard mutual NDA on file. Counterparty's paper means their draft, which Legal reviews in full."
+          "description": "Our template means our standard mutual NDA on file. Counterparty's paper means their draft, which Legal reviews in full."
         },
         {
           "key": "their_draft",
@@ -212,7 +212,7 @@
             "Urgent: needed within 1 business day"
           ],
           "required": true,
-          "description": "Standard is five business days. Urgent needs a VP's approval: name them in the reason. Urgency changes how fast Legal Operations (Maya Patel) works the request, not who approves the deal, which follows Fontara's escalation matrix."
+          "description": "Standard is five business days. Urgent needs a VP's approval: name them in the reason. Urgency changes how fast Legal Operations (Maya Patel) works the request, not who approves the deal, which follows the escalation matrix."
         },
         {
           "key": "urgency_reason",

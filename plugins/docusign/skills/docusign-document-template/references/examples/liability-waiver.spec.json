@@ -42,7 +42,7 @@
       "title": "PARTICIPANT RELEASE AND WAIVER OF LIABILITY"
     },
     {
-      "p": "Activity: **{{activity}}**, on {{date}}, an optional activity offered to guests of {{event}}, organized by Fontara, Inc. (\"Fontara\")."
+      "p": "Activity: **{{activity}}**, on {{date}}, an optional activity offered to guests of {{event}}, organized by Fontara, Inc. (the \"Organizer\")."
     },
     {
       "p": "Participant name: [[text:Participant:Participant name]]  Date of birth: [[text:Participant:Date of birth]]"
@@ -63,19 +63,19 @@
       "h": "2. Release"
     },
     {
-      "p": "I release Fontara, its affiliates, employees and agents, the activity provider and the venue operator from claims arising from participation in the activity, except claims caused by their gross negligence or willful misconduct."
+      "p": "I release the Organizer, its affiliates, employees and agents, the activity provider and the venue operator from claims arising from participation in the activity, except claims caused by their gross negligence or willful misconduct."
     },
     {
       "h": "3. Indemnity"
     },
     {
-      "p": "I will indemnify Fontara against any claim by a third party arising from the participant's own negligent or wrongful conduct during the activity."
+      "p": "I will indemnify the Organizer against any claim by a third party arising from the participant's own negligent or wrongful conduct during the activity."
     },
     {
       "h": "4. Medical Treatment"
     },
     {
-      "p": "I authorize Fontara and the activity provider to obtain emergency medical treatment for the participant if they reasonably believe it is needed and I cannot be reached, and I am responsible for its cost."
+      "p": "I authorize the Organizer and the activity provider to obtain emergency medical treatment for the participant if they reasonably believe it is needed and I cannot be reached, and I am responsible for its cost."
     },
     {
       "h": "5. Emergency Contact"
@@ -87,7 +87,7 @@
       "h": "6. Photography"
     },
     {
-      "p": "Photo consent: [[radio:Participant:Media consent:I consent to Fontara using photos of the participant from the event|I do not consent to photos]]"
+      "p": "Photo consent: [[radio:Participant:Media consent:I consent to the Organizer using photos of the participant from the event|I do not consent to photos]]"
     },
     {
       "h": "7. Governing Law and Severability"

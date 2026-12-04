@@ -5,7 +5,7 @@
   "description": "Appoint a reseller in a territory, exclusive or not: discount tiers (Schedule A), resale-price freedom, end-user terms, reporting, marks, anti-bribery and export, and a renewal tail.",
   "fields": {
     "fontara_entity": {
-      "label": "Fontara contracting entity",
+      "label": "Contracting entity",
       "type": "select",
       "options": [
         "Fontara, Inc.",
@@ -29,7 +29,7 @@
         "€"
       ],
       "required": true,
-      "description": "The signing entity’s: US$ for Fontara, Inc., £ for Fontara UK Ltd, € for Fontara Europe Ltd"
+      "description": "The signing entity’s: US$ for the US entity, £ for the UK entity, € for the Europe entity"
     },
     "effective": {
       "bind": {
@@ -119,12 +119,15 @@
     "Reseller",
     "Fontara"
   ],
+  "signerLabels": {
+    "Fontara": "Company"
+  },
   "body": [
     {
       "title": "RESELLER AGREEMENT"
     },
     {
-      "p": "This Reseller Agreement (this \"Agreement\") is entered into as of {{effective}} between {{fontara_entity}} (\"Fontara\"), and **{{reseller}}**, {{reseller_entity}} with its principal place of business at {{reseller_address}}, {{reseller_city}}, {{reseller_region}} {{reseller_postal}} (\"Reseller\")."
+      "p": "This Reseller Agreement (this \"Agreement\") is entered into as of {{effective}} between {{fontara_entity}} (the \"Company\"), and **{{reseller}}**, {{reseller_entity}} with its principal place of business at {{reseller_address}}, {{reseller_city}}, {{reseller_region}} {{reseller_postal}} (\"Reseller\")."
     },
     {
       "h": "1. Appointment"
@@ -136,7 +139,7 @@
       },
       "then": [
         {
-          "p": "Fontara appoints Reseller as a non-exclusive authorized reseller of the Fontara subscription services in Fontara's then-current price list (the \"Products\") to end customers located in {{territory}} (the \"Territory\"). Fontara may appoint other resellers and sell directly in the Territory."
+          "p": "The Company appoints Reseller as a non-exclusive authorized reseller of the Company's subscription services in the Company's then-current price list (the \"Products\") to end customers located in {{territory}} (the \"Territory\"). The Company may appoint other resellers and sell directly in the Territory."
         }
       ]
     },
@@ -147,7 +150,7 @@
       },
       "then": [
         {
-          "p": "Fontara appoints Reseller as its exclusive authorized reseller of the Fontara subscription services in Fontara's then-current price list (the \"Products\") to end customers located in {{territory}} (the \"Territory\"), and will not appoint another reseller there while Reseller meets a minimum annual commitment of {{currency}}{{min_commit}} in Product purchases. Fontara may still sell directly to end customers in the Territory and to the global accounts it names in writing. If Reseller misses the minimum commitment in a contract year, Fontara may make the appointment non-exclusive by notice."
+          "p": "The Company appoints Reseller as its exclusive authorized reseller of the Company's subscription services in the Company's then-current price list (the \"Products\") to end customers located in {{territory}} (the \"Territory\"), and will not appoint another reseller there while Reseller meets a minimum annual commitment of {{currency}}{{min_commit}} in Product purchases. The Company may still sell directly to end customers in the Territory and to the global accounts it names in writing. If Reseller misses the minimum commitment in a contract year, the Company may make the appointment non-exclusive by notice."
         }
       ]
     },
@@ -155,31 +158,31 @@
       "h": "2. Orders, Pricing and Payment"
     },
     {
-      "p": "Reseller buys the Products from Fontara at Fontara's list price less the discount for Reseller's tier in Schedule A, set each contract year by Reseller's bookings in the prior year. Reseller is free to set its own resale prices. An order binds Fontara when Fontara accepts it; Fontara invoices on acceptance, and Reseller pays {{payment_terms}} from the invoice date, whether or not its customer has paid it."
+      "p": "Reseller buys the Products from the Company at the Company's list price less the discount for Reseller's tier in Schedule A, set each contract year by Reseller's bookings in the prior year. Reseller is free to set its own resale prices. An order binds the Company when the Company accepts it; the Company invoices on acceptance, and Reseller pays {{payment_terms}} from the invoice date, whether or not its customer has paid it."
     },
     {
       "h": "3. End-User Terms"
     },
     {
-      "p": "Reseller shall ensure that each end customer accepts Fontara's then-current end-user subscription terms before using the Products, and shall make no commitment about the Products inconsistent with those terms or Fontara's documentation. Fontara provides the Products and support to end customers under those terms."
+      "p": "Reseller shall ensure that each end customer accepts the Company's then-current end-user subscription terms before using the Products, and shall make no commitment about the Products inconsistent with those terms or the Company's documentation. The Company provides the Products and support to end customers under those terms."
     },
     {
       "h": "4. Reporting and Records"
     },
     {
-      "p": "Within 10 business days after each calendar quarter Reseller shall report to Fontara its pipeline and each sale (end customer, Products, quantities and term), and shall keep accurate records of its sales for 3 years, which Fontara may audit once a year on reasonable notice."
+      "p": "Within 10 business days after each calendar quarter Reseller shall report to the Company its pipeline and each sale (end customer, Products, quantities and term), and shall keep accurate records of its sales for 3 years, which the Company may audit once a year on reasonable notice."
     },
     {
       "h": "5. Trademarks"
     },
     {
-      "p": "Fontara grants Reseller a non-exclusive license during the term to use Fontara's trademarks in the Territory solely to market the Products, in line with Fontara's brand guidelines. Reseller shall not register any company name, domain name or trademark that includes a Fontara mark."
+      "p": "The Company grants Reseller a non-exclusive license during the term to use the Company's trademarks in the Territory solely to market the Products, in line with the Company's brand guidelines. Reseller shall not register any company name, domain name or trademark that includes a Company mark."
     },
     {
       "h": "6. Anti-Bribery, Export and Sanctions"
     },
     {
-      "p": "Reseller shall comply with the US Foreign Corrupt Practices Act, the UK Bribery Act 2010 and all other applicable anti-bribery and anti-corruption laws, and with applicable export control and sanctions laws. Reseller shall not offer, promise, give or accept anything of value, directly or through others, to improperly influence any person, including any government official, to obtain or retain business. Reseller shall keep accurate books and records of its activities under this Agreement, certify its compliance annually on request, and permit Fontara to audit those records on reasonable notice."
+      "p": "Reseller shall comply with the US Foreign Corrupt Practices Act, the UK Bribery Act 2010 and all other applicable anti-bribery and anti-corruption laws, and with applicable export control and sanctions laws. Reseller shall not offer, promise, give or accept anything of value, directly or through others, to improperly influence any person, including any government official, to obtain or retain business. Reseller shall keep accurate books and records of its activities under this Agreement, certify its compliance annually on request, and permit the Company to audit those records on reasonable notice."
     },
     {
       "p": "Reseller shall not sell the Products to any person, or for use in any country, that export control or sanctions laws prohibit."
@@ -194,7 +197,7 @@
       "h": "8. Data Protection"
     },
     {
-      "p": "Each party shall comply with the data protection laws that apply to personal data it shares with the other, and Fontara processes end-customer personal data under its own terms with each end customer."
+      "p": "Each party shall comply with the data protection laws that apply to personal data it shares with the other, and the Company processes end-customer personal data under its own terms with each end customer."
     },
     {
       "h": "9. Limitation of Liability"
@@ -212,7 +215,7 @@
       "h": "11. Effect of Termination"
     },
     {
-      "p": "When this Agreement ends, Reseller's appointment and trademark license end. End-customer subscriptions in effect continue for their current term. For {{tail}} after the end date Reseller may renew each of them once at its then-current discount, after which Fontara may serve those customers directly."
+      "p": "When this Agreement ends, Reseller's appointment and trademark license end. End-customer subscriptions in effect continue for their current term. For {{tail}} after the end date Reseller may renew each of them once at its then-current discount, after which the Company may serve those customers directly."
     },
     {
       "h": "12. Relationship of the Parties"

@@ -18,16 +18,16 @@
       "title": "AI ACCEPTABLE USE ACKNOWLEDGMENT"
     },
     {
-      "p": "Fontara, Inc., Fontara UK Ltd and Fontara Europe Ltd (\"Fontara\"): rules for AI writing assistants at work, effective {{policy_date}}."
+      "p": "Fontara, Inc., Fontara UK Ltd and Fontara Europe Ltd (the \"Company\"): rules for AI writing assistants at work, effective {{policy_date}}."
     },
     {
-      "p": "These rules apply to every employee who uses an AI writing assistant (a tool or feature that drafts, summarizes, translates or rewrites text) for Fontara work, and form part of Fontara's information security policy."
+      "p": "These rules apply to every employee who uses an AI writing assistant (a tool or feature that drafts, summarizes, translates or rewrites text) for Company work, and form part of the Company's information security policy."
     },
     {
       "h": "1. Use only approved tools"
     },
     {
-      "p": "Use only the AI tools on the approved list that IT & Security keeps, and only through your Fontara account (single sign-on). Do not use a personal account, a free trial or a browser extension for Fontara work. Free and consumer versions of these tools may train their models on what you type; Fontara's business versions are set up not to. To ask for a new tool, submit a New Software Request."
+      "p": "Use only the AI tools on the approved list that IT & Security keeps, and only through your Company account (single sign-on). Do not use a personal account, a free trial or a browser extension for Company work. Free and consumer versions of these tools may train their models on what you type; the Company's business versions are set up not to. To ask for a new tool, submit a New Software Request."
     },
     {
       "h": "2. What never goes into a tool that is not approved for it"
@@ -37,8 +37,8 @@
     },
     {
       "list": [
-        "Customer data, including anything a customer sends Fontara, and personal data about anyone",
-        "Passwords, API keys, access tokens or other credentials, and Fontara source code",
+        "Customer data, including anything a customer sends the Company, and personal data about anyone",
+        "Passwords, API keys, access tokens or other credentials, and Company source code",
         "A customer's or prospect's confidential documents, such as an RFP or a draft contract shared under an NDA"
       ]
     },
@@ -46,7 +46,7 @@
       "h": "3. Check every output, and say when AI was used"
     },
     {
-      "p": "You are responsible for everything you send. Before AI-assisted text goes to a customer, check its facts, figures, prices, product claims and citations (AI tools can invent them), and remove any commitment Fontara has not approved. Where a customer's contract or RFP asks, say that a deliverable was drafted with AI, in the way the customer asks."
+      "p": "You are responsible for everything you send. Before AI-assisted text goes to a customer, check its facts, figures, prices, product claims and citations (AI tools can invent them), and remove any commitment the Company has not approved. Where a customer's contract or RFP asks, say that a deliverable was drafted with AI, in the way the customer asks."
     },
     {
       "h": "4. Report problems"
@@ -58,10 +58,10 @@
       "h": "5. Why these rules"
     },
     {
-      "p": "Fontara supports its staff's AI literacy: knowing how to use these tools well and understanding their risks. Article 4 of the EU AI Act, on AI literacy, applies to Fontara Europe Ltd; Fontara applies the same rules across the group. Breaking these rules may lead to disciplinary action under Fontara's policies and local law."
+      "p": "The Company supports its staff's AI literacy: knowing how to use these tools well and understanding their risks. Article 4 of the EU AI Act, on AI literacy, applies to the Company's entity in the European Union; the Company applies the same rules across the group. Breaking these rules may lead to disciplinary action under the Company's policies and local law."
     },
     {
-      "p": "I have read these rules, I understand them, and I will follow them when I use AI tools for Fontara work. [[check:Employee:Agreed]]"
+      "p": "I have read these rules, I understand them, and I will follow them when I use AI tools for Company work. [[check:Employee:Agreed]]"
     },
     {
       "sign": "Employee",

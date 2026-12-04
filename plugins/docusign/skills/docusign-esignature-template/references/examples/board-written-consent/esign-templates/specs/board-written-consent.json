@@ -5,6 +5,12 @@
   "owners": {
     "default": "sender"
   },
+  "lockedText": [
+    {
+      "text": "Fontara, Inc., a Delaware corporation with its principal place of business at 1500 Harbor Boulevard, Suite 1200, San Francisco, CA 94111",
+      "label": "party"
+    }
+  ],
   "routingOrder": {
     "Director 1": 1,
     "Director 2": 1,

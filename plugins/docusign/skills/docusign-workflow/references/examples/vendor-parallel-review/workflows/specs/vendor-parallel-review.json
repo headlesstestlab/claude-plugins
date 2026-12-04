@@ -7,7 +7,7 @@
   "steps": [
     { "owner": { "user": "fontara.gideon.tamura-price@example.com" } },
     { "parallel": [
-      [ { "approval": { "title": "Security review", "description": "Review the vendor's security questionnaire, SOC 2 report and data handling before Fontara shares any data.", "approvers": [{ "user": "fontara.tomasz.wierzbicki@example.com" }], "mode": "any" } } ],
+      [ { "approval": { "title": "Security review", "description": "Review the vendor's security questionnaire, SOC 2 report and data handling before we share any data.", "approvers": [{ "user": "fontara.tomasz.wierzbicki@example.com" }], "mode": "any" } } ],
       [ { "message": { "to": [{ "email": "fontara.ap-vendors@example.com" }], "body": "Start vendor setup for {{TicketTitle}}: create the supplier record, collect the W-9 or W-8 and bank details through the supplier portal." } } ]
     ] },
     { "if": { "approved": "Security review" },
