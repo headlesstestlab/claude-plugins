@@ -85,6 +85,8 @@ export const LAB_PROVISIONS = {
     AnnualValue: { path: 'com.docusign.platform.provisions.financial@1/AnnualValue/value', label: 'Annual Contract Value', type: 'number' },
     LiabilityCap: { path: 'com.docusign.platform.provisions.financial@1/LiabilityCap/fixedAmount', label: 'Limitation of Liability Cap', type: 'number' },
 };
+/** A spec's signature-block captions: its `signBlockLabels` over the English ones. */
+export const signBlockWords = (spec) => ({ signature: 'Signature', name: 'Name', title: 'Title', company: 'Company', email: 'Email', date: 'Date', ...spec.signBlockLabels });
 /**
  * Salesforce connections, per account — read from a template made in the editor (export of default's
  * e08cb251, 2026-10-27). A Salesforce path's namespace is `com.docusign.connecteddata._<base64url JSON
@@ -776,15 +778,16 @@ class Compiler {
         const line = (label, type, _code, required) => this.p([this.text(label), this.builderTab(b.sign, type, `${b.sign} ${type}`, required), this.text('')]);
         // The caption is the document's word for the signer (signerLabels: "Vendor" for the role "Fontara"); the role stays the binding.
         out.push(this.p([this.text(this.spec.signerLabels?.[b.sign] ?? b.sign, { 'font-weight': 'bold' })], { 'margin-top': '18px' }));
-        out.push(line('Signature: ', 'signHere', 's', true));
-        out.push(line('Name: ', 'fullName', 'n', false));
+        const w = signBlockWords(this.spec);
+        out.push(line(`${w.signature}: `, 'signHere', 's', true));
+        out.push(line(`${w.name}: `, 'fullName', 'n', false));
         if (b.title)
-            out.push(line('Title: ', 'title', 't', true));
+            out.push(line(`${w.title}: `, 'title', 't', true));
         if (b.company)
-            out.push(line('Company: ', 'company', 'o', true));
+            out.push(line(`${w.company}: `, 'company', 'o', true));
         if (b.email)
-            out.push(line('Email: ', 'emailAddress', 'm', true));
-        out.push(line('Date: ', 'dateSigned', 'd', false));
+            out.push(line(`${w.email}: `, 'emailAddress', 'm', true));
+        out.push(line(`${w.date}: `, 'dateSigned', 'd', false));
     }
 }
 /**

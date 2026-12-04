@@ -27,7 +27,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { imageDataUri } from './document-template-spec.mjs';
+import { imageDataUri, signBlockWords } from './document-template-spec.mjs';
 import { NAME_LIMITS, fitName } from './names.mjs';
 import { bulkExampleEmail, bulkLabelProblem, bulkRoleProblem, csvOf } from './esign-bulk-send.mjs';
 import { deleteWebLinks, sendingUrl, webLinkFiles } from './salesforce-weblink.mjs';
@@ -407,7 +407,8 @@ export function buildEsignTemplate(spec, o = {}) {
             if (!roles.includes(r))
                 err(`a signature block for "${r}", which does not sign`);
             const line = (label, kind, tabLabel) => `<div class="sl"><div class="sline">${mint({ kind, role: r, label: tabLabel, required: true })}</div><div class="slabel">${esc(label)}</div></div>`;
-            html.push(`<div class="sig"><div class="who">${esc(dt.signerLabels?.[r] ?? r)}</div>${line('Signature', 'signHere', 'Signature')}${line('Name', 'fullName', 'Name')}${b.title ? line('Title', 'title', 'Title') : ''}${b.company ? line('Company', 'company', 'Company') : ''}${b.email ? line('Email', 'email', 'Email') : ''}${line('Date', 'dateSigned', 'Date signed')}</div>`);
+            const w = signBlockWords(dt);
+            html.push(`<div class="sig"><div class="who">${esc(dt.signerLabels?.[r] ?? r)}</div>${line(w.signature, 'signHere', 'Signature')}${line(w.name, 'fullName', 'Name')}${b.title ? line(w.title, 'title', 'Title') : ''}${b.company ? line(w.company, 'company', 'Company') : ''}${b.email ? line(w.email, 'email', 'Email') : ''}${line(w.date, 'dateSigned', 'Date signed')}</div>`);
         };
         const render = (bs) => {
             for (const b of bs) {

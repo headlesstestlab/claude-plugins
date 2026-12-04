@@ -28,7 +28,7 @@
  */
 import { encodeAdfV2 } from './adf.mjs';
 import { buildDocx } from './docx.mjs';
-import { BUILDER_KIND, BUILDER_PROPS, builderAnchor, cssOf, guid, nodeProps, recipientId, resolve, sfNamespace, signerProps, uuid, SF_CONNECTIONS, SF_CONNECTOR, } from './document-template-spec.mjs';
+import { BUILDER_KIND, BUILDER_PROPS, builderAnchor, cssOf, guid, nodeProps, recipientId, resolve, sfNamespace, signBlockWords, signerProps, uuid, SF_CONNECTIONS, SF_CONNECTOR, } from './document-template-spec.mjs';
 const VALUE_TYPE = { text: 'string', date: 'date', number: 'number', select: 'string' };
 const FORM_TYPE = { text: 'TextBox', date: 'Date', number: 'Number', select: 'Select' };
 /** Signer field kinds the builder format places differently (a checkbox group, a white anchor), named for the tab label. */
@@ -479,9 +479,10 @@ class V2 {
             throw new Error(`${this.spec.id}: { sign: "${b.sign}" } names no signer`);
         const line = (label, type, required) => this.p([label, this.eTag(b.sign, type, `${b.sign} ${type}`, required), ' ']);
         // The caption is the document's word for the signer (signerLabels); the role stays the binding.
-        return [this.p([{ bold: this.spec.signerLabels?.[b.sign] ?? b.sign }]), line('Signature: ', 'signHere', true), line('Name: ', 'fullName', false),
-            ...(b.title ? [line('Title: ', 'title', true)] : []), ...(b.company ? [line('Company: ', 'company', true)] : []),
-            ...(b.email ? [line('Email: ', 'emailAddress', true)] : []), line('Date: ', 'dateSigned', false)];
+        const w = signBlockWords(this.spec);
+        return [this.p([{ bold: this.spec.signerLabels?.[b.sign] ?? b.sign }]), line(`${w.signature}: `, 'signHere', true), line(`${w.name}: `, 'fullName', false),
+            ...(b.title ? [line(`${w.title}: `, 'title', true)] : []), ...(b.company ? [line(`${w.company}: `, 'company', true)] : []),
+            ...(b.email ? [line(`${w.email}: `, 'emailAddress', true)] : []), line(`${w.date}: `, 'dateSigned', false)];
     }
 }
 const pathName = (p, seed) => `${p.replace(/^[^/]*\//, '').replace(/[^A-Za-z0-9_]/g, (ch) => ('/:@'.includes(ch) ? '_' : `_${ch.charCodeAt(0).toString(16)}`))}_${guid(seed, 6)}`;

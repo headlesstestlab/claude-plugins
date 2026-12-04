@@ -363,7 +363,9 @@ Both bulk lists are proven (`esign-template.setting.powerforms-bulk`, `doc-templ
     and most of continental Europe dd/MM/yyyy, 1.234,56 (France and Switzerland group with a space, which Docusign's
     templates do not offer: use 1.234,56); Japan, China, Korea yyyy/MM/dd, 1,234.56;
   - the texts (labels, help, documents, agent instructions, emails) in the region's language and with its amounts
-    ("600.000 €"). The README says what Docusign keeps in English or US format: shared dropdown options and status
+    ("600.000 €"); a document template or eSignature template in another language also sets `signBlockLabels`
+    (`{ "signature": "Unterschrift", "name": "Name", "title": "Position", "company": "Firma", "email": "E-Mail", "date":
+    "Datum" }`) so its signature blocks print in that language. The README says what Docusign keeps in English or US format: shared dropdown options and status
     names, the web form's own controls (each person's Docusign language), Agent Studio (documented for North America and
     English), and Docusign's own screens (the user's My Preferences ▸ Regional Settings). Pass that on in the hand-off.
 - **Name objects for what they are, not for the company**: folders (`/Contracts`), attributes (`Legal Entity`),
