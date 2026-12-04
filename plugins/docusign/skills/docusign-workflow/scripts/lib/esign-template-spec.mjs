@@ -391,8 +391,11 @@ export function buildEsignTemplate(spec, o = {}) {
         const inline = (s0) => s0.replace(/\*\*(\{\{\s*[A-Za-z][A-Za-z0-9_]*\s*\}\})\*\*/g, '$1')
             .replace(/\{\{\s*([A-Za-z][A-Za-z0-9_]*)\s*\}\}/g, (all, k) => (fields[k] && variant[k] !== undefined && locked.length ? raw(k) : all))
             .split(splitter).map((part, i) => {
+            // The document format's inline marks (document-template-spec.ts): bold, *italic*, ++underline++, [text](url) and
+            // [text]{css}; they printed as typed before (skills-loop round 14: the SOW's schedule showed "++no written rejection++").
             if (i % 2 === 0)
-                return esc(part).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+                return esc(part).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\*([^*]+)\*/g, '<i>$1</i>').replace(/\+\+(.+?)\+\+/g, '<u>$1</u>')
+                    .replace(/\[([^[\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2">$1</a>').replace(/\[([^[\]]+)\]\{([^}]+)\}/g, '<span style="$2">$1</span>');
             const t = locked.find((x) => x.text === part);
             if (t)
                 return fixedTab(t);
@@ -440,7 +443,20 @@ export function buildEsignTemplate(spec, o = {}) {
                     const cs = [].concat(b.if);
                     if ((b.match ?? 'all') === 'all' ? cs.every((c) => holds(c, variant)) : cs.some((c) => holds(c, variant)))
                         render(b.then);
+                    else if (b.else)
+                        render(b.else);
                 }
+                else if ('ol' in b)
+                    html.push(`<ol>${b.ol.map((x) => `<li>${inline(x)}</li>`).join('')}</ol>`);
+                else if ('h1' in b || 'h2' in b)
+                    html.push(`<h2>${inline('h1' in b ? b.h1 : b.h2)}</h2>`);
+                else if ('h3' in b)
+                    html.push(`<h3>${inline(b.h3)}</h3>`);
+                else if ('pagebreak' in b)
+                    html.push('<div style="break-after: page"></div>');
+                // A block the PDF would leave out without a word (skills-loop round 14: a pagebreak printed nothing).
+                else
+                    err(`a "${Object.keys(b)[0]}" block is not printed in an eSignature template's document`);
             }
         };
         render(dt.body);

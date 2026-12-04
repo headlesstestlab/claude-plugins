@@ -17,6 +17,19 @@ import { buildEsignTemplate, esignPdfPath } from './esign-template-spec.mjs';
 const BROWSERS = ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Chromium.app/Contents/MacOS/Chromium',
     'google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser', 'chrome'];
 /** Headless Chrome or Chromium: `$CHROME`, then the usual places. */
+/**
+ * The spec's `header` and `footer` in the page margins: Chrome's command line prints no header or footer template
+ * (captures/esign-template-docs.ts passes Playwright's), so they go in as CSS page-margin boxes, `{page}` and `{pages}`
+ * as its counters (skills-loop round 14: a Dutch consent form's header and page numbers were missing from the PDF).
+ */
+export function withMarginText(html, header, footer) {
+    if (!header && !footer)
+        return html;
+    const content = (t) => t.split(/(\{pages?\})/).filter(Boolean)
+        .map((x) => (x === '{page}' ? 'counter(page)' : x === '{pages}' ? 'counter(pages)' : `"${x.replace(/[\\"]/g, '\\$&').replace(/\n/g, ' ')}"`)).join(' ');
+    const box = (at, t) => (t ? `@${at} { content: ${content(t)}; font: 8pt Georgia, serif; color: #555; }` : '');
+    return html.replace('</head>', `<style>@page { ${box('top-center', header)} ${box('bottom-center', footer)} }</style></head>`);
+}
 export function findBrowser() {
     return [process.env.CHROME, ...BROWSERS].filter((b) => !!b).find((b) => spawnSync(b, ['--version'], { encoding: 'utf8' }).status === 0);
 }
@@ -39,7 +52,7 @@ export function printEsignPdfs(project, o = {}) {
                 continue;
             const html = pdf.replace(/\.pdf$/, '.html');
             fs.mkdirSync(path.dirname(html), { recursive: true });
-            fs.writeFileSync(html, d.html);
+            fs.writeFileSync(html, withMarginText(d.html, d.header, d.footer));
             if (browser === undefined)
                 browser = findBrowser() ?? null;
             if (browser)
