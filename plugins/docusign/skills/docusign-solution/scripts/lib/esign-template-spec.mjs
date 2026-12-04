@@ -392,10 +392,11 @@ export function buildEsignTemplate(spec, o = {}) {
             .replace(/\{\{\s*([A-Za-z][A-Za-z0-9_]*)\s*\}\}/g, (all, k) => (fields[k] && variant[k] !== undefined && locked.length ? raw(k) : all))
             .split(splitter).map((part, i) => {
             // The document format's inline marks (document-template-spec.ts): bold, *italic*, ++underline++, [text](url) and
-            // [text]{css}; they printed as typed before (skills-loop round 14: the SOW's schedule showed "++no written rejection++").
+            // [text]{css}, and a line break; they printed as typed before (skills-loop round 14: the SOW's schedule showed
+            // "++no written rejection++"; round 15: a paragraph's lines ran together).
             if (i % 2 === 0)
                 return esc(part).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\*([^*]+)\*/g, '<i>$1</i>').replace(/\+\+(.+?)\+\+/g, '<u>$1</u>')
-                    .replace(/\[([^[\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2">$1</a>').replace(/\[([^[\]]+)\]\{([^}]+)\}/g, '<span style="$2">$1</span>');
+                    .replace(/\[([^[\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2">$1</a>').replace(/\[([^[\]]+)\]\{([^}]+)\}/g, '<span style="$2">$1</span>').replace(/\n/g, '<br>');
             const t = locked.find((x) => x.text === part);
             if (t)
                 return fixedTab(t);
