@@ -845,7 +845,8 @@ ${keepPunctuation(html.join('\n'))}
             // A sender field sits in a blank like a signer's text tab, its token at the blank's top: the slot offsets and font.
             const prefill = anchors.filter((a) => (a.kind === 'prefill' || a.kind === 'fixed') && a.doc === k + 1).map((a) => ({ anchorString: a.anchor, anchorUnits: 'pixels', anchorXOffset: X.slot, anchorYOffset: Y.slot, anchorIgnoreIfNotPresent: 'false', documentId: String(k + 1), tabLabel: a.label, required: a.required ? 'true' : 'false', ...TAB_FONT,
                 // Locked text: the value prints on the page as the body's own words would.
-                ...(a.kind === 'fixed' ? { value: a.value, width: String(a.width), height: String(a.lines * 14) } : a.line ? { width: SLOT_W.line } : {}) }));
+                // A blank to fill is as wide as a signer's (r4 12-04: a prefill tab with no width showed as a sliver the sender could hardly find).
+                ...(a.kind === 'fixed' ? { value: a.value, width: String(a.width), height: String(a.lines * 14) } : { width: String(spec.tabWidths?.[a.label] ?? (a.cell ? SLOT_W.cell : a.line ? SLOT_W.line : a.wide ? SLOT_W.wide : SLOT_W.field)), height: '14' }) }));
             return { documentId: String(k + 1), name: `${title.replace(/[^\w\s().,-]/g, '')}.pdf`, fileExtension: 'pdf', order: String(k + 1), ...(pdf ? { documentBase64: pdf.toString('base64') } : {}), ...(prefill.length ? { tabs: { prefillTabs: { textTabs: prefill } } } : {}) };
         }),
         recipients: {

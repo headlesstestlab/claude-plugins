@@ -146,6 +146,9 @@ Template keep both documents, the copy, reminders, expiration and the locked bra
   the role gets its signing link by text message or WhatsApp (`deliveryMethod` `SMS` / `WhatsApp`, `phoneNumber`).
   Without `number` the sender types the phone at send. Needs SMS / WhatsApp delivery on the account (on for
   the lab account). Proven 2026-11-04 (library spec `volunteer-waiver-sms`: stored, uploaded and drafted as written; nothing sent).
+  When sending from the template (Use ▸ Set Up Envelope), the role's **Delivery** row offers Email, SMS (Text) and
+  WhatsApp as checkboxes: the sender can tick Email as well, or instead (Test 5, 2026-12-04, skills-loop round 4: an
+  `sms` role re-ticked to Email and sent). So "by text and email" needs no second template: the README says to tick both.
 - A workflow's Send step sets its own order and does not read the template's (`src/workflow-spec.ts`).
 - **A role that fills fields signs no later than the others.** In sequence, a signer before it would sign with
   those fields blank, unless they are prefilled at send (a workflow's Prepare step fills and locks them), which
