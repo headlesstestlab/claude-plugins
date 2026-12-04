@@ -2,7 +2,7 @@
 name: docusign-gen-salesforce
 description: Builds Docusign Gen for Salesforce templates (Docusign Apps Launcher, namespace dfsle) as files - the Word document with every Gen merge tag (Content, TableRow, Repeat, Conditional, Signature anchors), the Object Mappings JSON (fields, lookups, related lists with SOQL filters) and the dfsle__GenTemplate__c record - and lints a Gen Word file against its mapping. Use it when someone wants to create, fix or check a Gen template, or a quote, order form, SOW or contract generated from a Salesforce record with Gen. Not for IAM document templates fed by Salesforce (docusign-document-template), CLM Doc Gen (docusign-clm), or a Salesforce process with a workflow (docusign-solution).
 metadata:
-  version: "v2026.12.03.2"
+  version: "v2026.12.04"
 ---
 
 # Docusign Gen for Salesforce builder
@@ -32,8 +32,11 @@ files over beside its bundle.
 ### 1. Understand the document
 Pin down: the **source object** (the record the button or Flow runs on), the fields and parties it prints, the
 tables (which related list, filter, order, how many rows), the clauses that switch on data, and who signs.
-Infer the obvious; ask only what changes a file. Read the org's real field API names (Setup ▸ Object Manager,
-or `sf sobject describe`): Gen names are **case-sensitive API names**, never labels.
+Infer the obvious; ask only what changes a file. Gen names are **case-sensitive API names**, never labels, and one
+missing field fails the whole generation, so **before writing the spec** get the org's real names: ask for
+`sf sobject describe` output (one per object the document reads), or list every custom field you would use (object,
+proposed API name, type, formula if any) and ask the user to confirm or correct them. Build on proposed names only
+when the user says so; then the compile's "not checked against the customer's org" warning goes in your reply.
 
 ### 2. Write the spec
 Start from the closest example in `references/examples/` (a fictional company, "Fontara": use their shape,

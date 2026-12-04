@@ -266,6 +266,20 @@ export function mappedElements(m) {
         l.set('Id', { type: 'ID', name: 'Id' });
     return { root: String(rootBlock?.key ?? m.name), fields, lists };
 }
+/**
+ * The custom fields (unmanaged `__c`) a mapping reads, as `<block>.<field>`. Compiled against a describe not read from
+ * the customer's org, their API names are a guess until the user confirms them, and one missing field fails the whole
+ * generation (skills-loop round 7: a quote built on six assumed field names, none asked about first).
+ */
+export function fieldsToConfirm(m) {
+    const out = [];
+    for (const b of m.fieldMappings) {
+        for (const f of b.fields)
+            if (/^[A-Za-z]\w*__c$/.test(f.name) && !/__\w+__c$/.test(f.name))
+                out.push(`${b.key}.${f.name}`);
+    }
+    return out;
+}
 // ---------------------------------------------------------------------------------------------
 // Word: tags and blocks
 // ---------------------------------------------------------------------------------------------

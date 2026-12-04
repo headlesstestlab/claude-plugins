@@ -21,7 +21,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { compileSfGenTemplate, lintGenDocx, lintMappings, loadDescribe, slimDescribe } from './lib/salesforce-gen-spec.mjs';
+import { compileSfGenTemplate, fieldsToConfirm, lintGenDocx, lintMappings, loadDescribe, slimDescribe } from './lib/salesforce-gen-spec.mjs';
 
 const args = process.argv.slice(2);
 const flag = (name) => { const i = args.indexOf(name); return i >= 0 ? args.splice(i, 2)[1] : undefined; };
@@ -49,11 +49,13 @@ function describe() {
     }
     // A related list or lookup to an object that was not described is unknown to the compiler: keep only lists between described objects.
     for (const o of Object.values(objects)) o.children = Object.fromEntries(Object.entries(o.children).filter(([, c]) => objects[c.object]));
-    return { objects };
+    return { objects, org: `sObject describes in ${describeArg}` };
   }
   return readJson(describeArg, 'describe');
 }
 const d = describe();
+/** Read from the customer's org: a folder of sObject describes, or a slim describe naming a real org (not the bundled one or a copy of it). */
+const fromOrg = Boolean(d.org) && d.org !== 'SET-YOUR-SALESFORCE-ORG-ID';
 
 if (lintFile) {
   if (!specArg && !mappingsArg) { console.error('usage: node compile.mjs --lint <file.docx> (--spec <spec.json> | --mappings <ObjectMappings.json>)'); process.exit(1); }
@@ -88,6 +90,8 @@ for (const file of args) {
     fs.writeFileSync(path.join(dir, 'mappings.json'), `${JSON.stringify(c.mappings, null, 2)}\n`);
     console.log(`wrote ${dir}: Gen template "${c.name}" on ${spec.sourceObject}, ${c.documents.length} Word file(s), ${c.signers.length} signer(s)`);
     for (const w of c.lint.warnings) console.log(`WARNING ${w}`);
+    const guessed = fromOrg ? [] : fieldsToConfirm(c.mappings);
+    if (guessed.length) console.log(`WARNING not checked against the customer's org: ${guessed.join(', ')}. Ask the user to confirm these API names (or send \`sf sobject describe\` output for --describe) before handing off; one missing field fails the whole generation.`);
   } catch (e) {
     console.error(`ERROR   ${file}: ${e.message}`);
     failed++;
