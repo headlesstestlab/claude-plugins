@@ -167,6 +167,16 @@ N. <what to do when the thing is not found or a value is missing>
 - <audience, wording, "review support, not legal advice">
 ```
 
+**A clause the agent did not find is not a finding.** From search results or excerpts (Find Agreements, Party
+Insights), a term that does not show (no liability cap, no renewal clause) is unknown: the agent says it cannot confirm it
+from the documents found and names them; it never concludes the opposite from the absence ("no cap found, so uncapped").
+Only a document the agent read whole (Review Documents, or the text a workflow hands it) can show that a clause is absent,
+and then the answer says "not in the agreement" (the library's NDA checks: an absent non-solicit is a Pass). Give the agent
+"cannot confirm" as one of its answers and a Rules line: "Never conclude from a clause you could not find in the search
+results: answer 'cannot confirm from the documents found'." (skills-loop 12-04: a supplier rated "uncapped" only because
+its cap clause was not in the search results. The library's 44 agents were checked: their absence rules read whole
+documents or keep a separate "Not found" answer.)
+
 **An output that counts or sums up other outputs** (a flag count, an overall verdict, a colour): tell the agent to
 write the itemised results FIRST and derive the summary from them, in those words: "Write findings first. Then set
 flagged_count by counting the FLAG and MISSING results you wrote in findings." A count set before the items, or from

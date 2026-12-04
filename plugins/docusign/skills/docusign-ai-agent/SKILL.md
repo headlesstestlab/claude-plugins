@@ -2,7 +2,7 @@
 name: docusign-ai-agent
 description: Designs a Docusign AI agent (Agent Studio, Automations ▸ Agents) and produces a validated build sheet for Agent Studio's editor - capabilities, instructions, chat starter prompts, workflow outputs and knowledge files - with optional entry in the user's signed-in browser. Use it when someone wants just the agent - a chat assistant that answers from signed agreements, or the agent of an Execute AI Agent step (triage, NDA check, obligation extraction, summaries, risk scoring) - even if they only describe what it should do. Not when the agent is one step of a process that also needs a workflow, request type or documents built - use docusign-solution.
 metadata:
-  version: "v2026.11.30.2"
+  version: "v2026.12.04"
 ---
 
 # Docusign AI agent builder
@@ -73,7 +73,9 @@ Conventions:
   Rules):
   - "You are …" and the job, in one or two sentences, plus when to use the tools;
   - `## Core workflow`: numbered steps, including what to do when something isn't found;
-  - `## Rules`: output rules, "Never invent …", and "Always set every output" for workflow agents;
+  - `## Rules`: output rules, "Never invent …", "Always set every output" for workflow agents, and for an agent that
+    searches: "Never conclude from a clause you could not find in the search results: answer 'cannot confirm from the
+    documents found'" (`references/spec-format.md`, *Writing instructions*);
   - `## Voice and tone`.
   - Write `instructions` as an array, one item per line. The compiler joins items so headings and
     lists render. There are no tables in the editor, so use lists: the compiler refuses a markdown
