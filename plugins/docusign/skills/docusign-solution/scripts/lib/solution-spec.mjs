@@ -1159,13 +1159,13 @@ function renderReadme(s, sol, steps, builtBy, unprovenUsed = []) {
         L.push(`### ${st.n}. ${st.kind}: ${st.name}`, '', `- **File:** ${st.files.map((f) => `\`${f}\``).join(', ')}`, `- **Upload:** ${st.how} [Upload guide, with screens](${UPLOAD_GUIDES}#${GUIDE_ANCHOR[st.kind]})`, ...st.notes.map((x) => `- ${x}`), '');
         const mine = placeholders.filter((c) => c.text.includes(`the workflow "${st.name}"`));
         if (st.after?.length || mine.length) {
-            L.push('**Then, in the imported draft (before publishing), in this order:**', '');
+            L.push('**Then, in the imported draft (before publishing), in this order** (after an import by hand; Demo Hydrator\'s Load a bundle does these itself, Test 5 2026-12-04):', '');
             st.after?.forEach((x, k) => L.push(`${k + 1}. ${x}`));
             mine.forEach((c, k) => L.push(`${(st.after?.length ?? 0) + k + 1}. ${stop(c.text)}. ${stop(c.how).replace(/^./, (x) => x.toUpperCase())}.`));
             L.push('');
         }
     }
-    L.push('## After the uploads', '', '- Publish the workflows last, starting with the ones others depend on (Review and Publish; it checks every step first). Publishing can ask for consent to the steps\' access (once per publisher).', '');
+    L.push('## After the uploads', '', '- Publish the workflows last, starting with the ones others depend on (Review and Publish; it checks every step first; after Demo Hydrator\'s Load a bundle, its Publish beside each workflow). Publishing can ask for consent to the steps\' access (once per publisher).', '');
     const runs = steps.filter((x) => x.run);
     if (runs.length) {
         L.push('## Running it', '');
