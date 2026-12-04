@@ -622,7 +622,11 @@ function compile(s, v, root, builtBy, caps = []) {
         const c = typeof e === 'string' ? compileEsignTemplate(id, { namePrefix: pre }) : esignWith(id, e.set, pre);
         for (const w of c.warnings ?? [])
             compileWarnings.push(`esign-templates/${id}: ${w}`);
-        used.set(`esign-templates/${id}`, { dir: 'esign-templates', id, spec: readEsign(id) });
+        // `summary` is a gallery tile's line, never compiled: a project's template then took its first document's description (skills-loop r4, 12-04).
+        const own = readEsign(id);
+        if (esignBase(id) !== ASSETS && own.summary && !own.description)
+            compileWarnings.push(`esign-templates/${id}: "summary" is never compiled, so the template's description is its first document's: write the template's description in "description"`);
+        used.set(`esign-templates/${id}`, { dir: 'esign-templates', id, spec: own });
         add('eSignature template', c.name, HOW.esignTemplate, [[`esign-template-${id}.json`, json(c.template)], ...(c.bulkSend ? [[`esign-template-${id}.bulk-send.csv`, Buffer.from(c.bulkSend.csv)]] : []), ...(c.envelopeShares ? [[`esign-template-${id}.envelope-shares.json`, json(c.envelopeShares)]] : [])], [
             ...(c.bulkSend ? [BULK_NOTE] : []),
             ...(c.envelopeShares ? [SHARE_NOTE] : []),
