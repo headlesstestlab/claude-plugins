@@ -150,7 +150,7 @@ function addRunRecord(r, run) {
         r.warnings.push(NO_RUN_RECORD);
         return;
     }
-    const problems = [...(run.problems ?? []), ...(run.record === undefined ? [] : runRecordProblems(run.record))];
+    const problems = [...(run.problems ?? []), ...(run.record === undefined ? [] : runRecordProblems(run.record, run.now))];
     for (const p of problems)
         r.warnings.push(`run.json: ${p}`);
     r.bundle = withRunRecord(r.bundle, finishRunRecord(run.record, { skill: run.skill, skillVersion: run.skillVersion, plugin: run.plugin, built: r.bundle.steps, warnings: [...r.warnings], problems, now: run.now ?? new Date() }));

@@ -13,7 +13,7 @@ const CLAUDE_KEYS = ['schema', 'surface', 'startedAt', 'endedAt', 'prompt', 'fol
 const COMPILE_KEYS = ['skill', 'plugin', 'built', 'warnings', 'compiledAt', 'problems'];
 const ASSUMPTION_TEXTS = ['customer', 'industry', 'region', 'baseStory'];
 /** What is wrong with Claude's part of a run record; the record is carried all the same. */
-export function runRecordProblems(x) {
+export function runRecordProblems(x, now = new Date()) {
     if (!x || typeof x !== 'object' || Array.isArray(x))
         return ['run.json is not a JSON object'];
     const r = x;
@@ -28,6 +28,10 @@ export function runRecordProblems(x) {
         out.push(`surface is one of ${SURFACES.join(', ')}`);
     time('startedAt');
     time('endedAt');
+    // A guessed start (12-04: "2026-12-03T00:00:00Z" for a run begun 2026-12-04T07:35Z) makes the run's length meaningless.
+    const started = Date.parse(r.startedAt);
+    if (started > now.getTime() + 5 * 60_000 || now.getTime() - started > 24 * 3600_000)
+        out.push('startedAt is when the run began, read from the clock (`date -u +%Y-%m-%dT%H:%M:%SZ`), not a guessed day');
     if (typeof r.prompt !== 'string' || !r.prompt.trim())
         out.push("prompt is the user's first request, verbatim");
     strings('followUps', r.followUps);
