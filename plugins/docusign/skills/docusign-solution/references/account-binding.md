@@ -1,11 +1,11 @@
 # Your account's values for connected-app steps
 
-Workflow steps that use a connected app (Read from Salesforce, Store files in Salesforce, Use Salesforce Files, Read from
-Stripe, Archive to CLM, Start CLM Workflow) and Word document templates with Salesforce fields name the Docusign
-account they run on and its app connections. The compiler cannot know yours, so it reads them from a JSON file:
-`$DOCUSIGN_ACCOUNT_BINDING`, or `account-binding.json` in the folder you run the compiler from. Without the file
-the packages carry placeholders (the connection named `SET-YOUR-SALESFORCE-CONNECTION`, ids of zeros): **set your Salesforce
-connection** (and the other values your steps use) before you import such a package.
+Some workflow steps use a connected app. They are Read from Salesforce, Store files in Salesforce, Use Salesforce
+Files, Read from Stripe, Archive to CLM and Start CLM Workflow. These steps, and Word document templates with Salesforce fields,
+name the Docusign account they run on and its app connections. The compiler cannot know yours, so it reads them from a
+JSON file: `$DOCUSIGN_ACCOUNT_BINDING`, or `account-binding.json` in the folder you run the compiler from.
+Without the file, the packages carry placeholders: the connection named `SET-YOUR-SALESFORCE-CONNECTION`, and ids of
+zeros. Before you import such a package, **set your Salesforce connection** and the other values your steps use.
 
 ```json
 {

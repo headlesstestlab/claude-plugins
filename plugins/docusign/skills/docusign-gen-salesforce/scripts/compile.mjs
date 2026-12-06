@@ -91,7 +91,7 @@ for (const file of args) {
     console.log(`wrote ${dir}: Gen template "${c.name}" on ${spec.sourceObject}, ${c.documents.length} Word file(s), ${c.signers.length} signer(s)`);
     for (const w of c.lint.warnings) console.log(`WARNING ${w}`);
     const guessed = fromOrg ? [] : fieldsToConfirm(c.mappings);
-    if (guessed.length) console.log(`WARNING not checked against the customer's org: ${guessed.join(', ')}. Ask the user to confirm these API names (or send \`sf sobject describe\` output for --describe) before handing off; one missing field fails the whole generation.`);
+    if (guessed.length) console.log(`WARNING not checked against the customer's org: ${guessed.join(', ')}. Ask the user to confirm these API names before the hand-off, or to send \`sf sobject describe\` output for --describe. One missing field fails the whole generation.`);
   } catch (e) {
     console.error(`ERROR   ${file}: ${e.message}`);
     failed++;

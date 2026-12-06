@@ -2,7 +2,7 @@
 name: docusign-workflow
 description: Builds one Docusign Workflow Builder (formerly Maestro) workflow as an Import Workflow .zip - steps, approvals, parallel reviews, branches, identity checks and the start (link, Salesforce Flow, API call, envelope event or schedule), with optional upload in the user's signed-in browser. Use it when the request is only the automation and every document already exists or is uploaded at send time - notify people when an envelope completes or is declined, route a contract through a chain of approvers (any number, in order or in parallel), send a PDF a system already produced, have someone upload a file for another to acknowledge, a scheduled reminder or report. Not when a document, agreement, form, request type or AI agent must be built as well (a policy to acknowledge, an agreement with deal data, an intake form) - use docusign-solution.
 metadata:
-  version: "v2026.12.05"
+  version: "v2026.12.06"
 ---
 
 # Docusign workflow builder
@@ -133,11 +133,12 @@ inspect only. **Never publish or run the workflow**; those stay the user's.
 ## Hand-off (always the last step)
 
 Do this every time you finish, without being asked: the user must never have to ask where the file is.
+Write each line the user reads (this block, a question, an error) to `references/writing.md`.
 
 1. **Name it** `<customer>-<process>-workflow.zip` (lowercase words and hyphens, for example `acme-contract-approval-workflow.zip`): pass it to `--out`. Never a bare name such as `bundle.zip`.
 2. **Share it as a file**, in each way your surface has:
-   - a folder the user picked or named (Cowork): write it there;
-   - `/mnt/user-data/outputs/` exists (the Claude app, claude.ai): copy it there and share it with your file-sharing
+   - a folder the user selected or named (Cowork): write it there;
+   - `/mnt/user-data/outputs/` exists (the Claude app, claude.ai): copy it there. Share it with your file-sharing
      (present files) tool, so the chat shows a file card with a download arrow. A file only in your workspace
      (`/home/claude/…`) cannot be downloaded;
    - otherwise (Claude Code, on the user's computer): it is on their disk already; print its absolute path.

@@ -2,7 +2,7 @@
 name: docusign-webform
 description: Builds a Docusign Web Form as an importable configuration .json (Start ▸ Web Forms ▸ Upload Configuration) - intake, registration, survey, application, onboarding or claims forms with pages, fields, uploads, validation and show/hide rules, with optional upload and activation in the user's signed-in browser. Use it when someone wants only a data-collection form - create, convert or fix a web form, a web form JSON or form config, or clean an exported form for re-upload. Not when anyone signs on or after the form, or the submission must generate a document, send an email or route approvals - that needs a template or workflow as well, so use docusign-solution.
 metadata:
-  version: "v2026.12.05"
+  version: "v2026.12.06"
 ---
 
 # Docusign Web Form builder
@@ -135,11 +135,12 @@ without a second explicit OK.
 ## Hand-off (always the last step)
 
 Do this every time you finish, without being asked: the user must never have to ask where the file is.
+Write each line the user reads (this block, a question, an error) to `references/writing.md`.
 
 1. **Name it** `<customer>-<form>.webform.json` (lowercase words and hyphens, for example `acme-vendor-intake.webform.json`): pass it to `--out`. Never a bare name such as `bundle.zip`.
 2. **Share it as a file**, in each way your surface has:
-   - a folder the user picked or named (Cowork): write it there;
-   - `/mnt/user-data/outputs/` exists (the Claude app, claude.ai): copy it there and share it with your file-sharing
+   - a folder the user selected or named (Cowork): write it there;
+   - `/mnt/user-data/outputs/` exists (the Claude app, claude.ai): copy it there. Share it with your file-sharing
      (present files) tool, so the chat shows a file card with a download arrow. A file only in your workspace
      (`/home/claude/…`) cannot be downloaded;
    - otherwise (Claude Code, on the user's computer): it is on their disk already; print its absolute path.

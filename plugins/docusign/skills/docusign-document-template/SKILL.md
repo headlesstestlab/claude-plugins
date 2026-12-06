@@ -2,7 +2,7 @@
 name: docusign-document-template
 description: Builds a Docusign document template, the generated-agreement kind (Templates ▸ Document Templates, Agreement Template Builder), as an importable .zip - NDAs, MSAs, SOWs, offers, leases, order forms and proposals with merge fields, conditional clauses, line-item tables, formulas and signer fields, with optional upload in the user's signed-in browser. Use it when someone asks only for the template - create, draft or convert a doc-gen template, a table of pasted rows, or rework one downloaded with Download ▸ Zip. Not when the request also says who signs in what order, who sends it, or what starts it - a generated document is sent by a workflow, so use docusign-solution. For Gen for Salesforce use docusign-gen-salesforce; for CLM Doc Gen use docusign-clm.
 metadata:
-  version: "v2026.12.05"
+  version: "v2026.12.06"
 ---
 
 # Docusign document template builder
@@ -111,11 +111,12 @@ browser, never their credentials, and no publishing or sending without a second 
 ## Hand-off (always the last step)
 
 Do this every time you finish, without being asked: the user must never have to ask where the file is.
+Write each line the user reads (this block, a question, an error) to `references/writing.md`.
 
 1. **Name it** `<customer>-<document>-template.zip` (lowercase words and hyphens, for example `acme-mutual-nda-template.zip`): pass it to `--out`. Never a bare name such as `bundle.zip`.
 2. **Share it as a file**, in each way your surface has:
-   - a folder the user picked or named (Cowork): write it there;
-   - `/mnt/user-data/outputs/` exists (the Claude app, claude.ai): copy it there and share it with your file-sharing
+   - a folder the user selected or named (Cowork): write it there;
+   - `/mnt/user-data/outputs/` exists (the Claude app, claude.ai): copy it there. Share it with your file-sharing
      (present files) tool, so the chat shows a file card with a download arrow. A file only in your workspace
      (`/home/claude/…`) cannot be downloaded;
    - otherwise (Claude Code, on the user's computer): it is on their disk already; print its absolute path.

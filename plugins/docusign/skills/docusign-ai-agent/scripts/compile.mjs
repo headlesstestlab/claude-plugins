@@ -55,7 +55,7 @@ if (caps.some((c) => c.interactive) && outputs.length) warn.push('**Ask the User
 for (const c of caps.filter((c) => c.needs)) warn.push(`**${c.label} needs ${c.needs}** in the account, or the agent's searches return nothing.`);
 
 const steps = [];
-steps.push(`1. Open **Automations ▸ Agents** and choose **Create New**. If it offers **✦ Create Agent** (the AI builder), skip it: the builder writes instructions of its own, and this sheet already has them. Fill in the editor directly.`);
+steps.push(`1. Open **Automations ▸ Agents** and press **Create New**. If it offers **✦ Create Agent** (the AI builder), skip it. The builder writes instructions of its own, and this sheet already has them. Fill in the editor directly.`);
 steps.push(`2. **Name:** \`${spec.name}\`\n   **Description:**\n   > ${spec.description || '(leave empty)'}`);
 let n = 3;
 if (prompts.length) steps.push(`${n++}. Under **Define what starts this agent**, open **In chat** and add these conversation starter prompts, then **Save**:\n${prompts.map((p) => `   - ${p}`).join('\n')}`);
@@ -69,7 +69,7 @@ steps.push(`${n++}. **Save draft.** Nothing runs until it is published.`);
 steps.push(spec.testPrompt
   ? `${n++}. **Test** (a live run against the account's real data). Ask:\n   > ${spec.testPrompt}\n${spec.testExpect ? `   A good answer contains: ${[spec.testExpect].flat().map((x) => `"${x}"`).join(', ')}.` : ''}${caps.some((c) => c.acts) ? '\n   This agent can change data: test it only on records you can afford to change.' : ''}`
   : `${n++}. **Test** it with a question about real data in the account. It's a live run, not a simulation${caps.some((c) => c.acts) ? ', and this agent can change data' : ''}.`);
-steps.push(`${n++}. **Publish** when the answers are right. Only a published agent can be picked in a workflow's **Execute AI Agent** step${outputs.length ? `, whose later steps then read the outputs as \`<step name>.<output>\`` : ''}.`);
+steps.push(`${n++}. **Publish** when the answers are right. Only a published agent shows in a workflow's **Execute AI Agent** step${outputs.length ? `, whose later steps then read the outputs as \`<step name>.<output>\`` : ''}.`);
 
 const sheet = [
   `# Agent Studio build sheet: ${spec.name}`,

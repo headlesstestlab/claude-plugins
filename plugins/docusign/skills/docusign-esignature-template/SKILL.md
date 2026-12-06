@@ -2,7 +2,7 @@
 name: docusign-esignature-template
 description: Builds a classic Docusign eSignature (envelope) template as the JSON that Templates ▸ Upload Template takes, with the PDF and every tab placed - signer roles and signing order, parallel signers, access codes and IDV, witnesses, notary, in-person signers, CCs, conditional and calculated fields, payment tab, PowerForm, signing groups, SMS delivery, several documents, and the account settings each needs. Use it when the request is one fixed document and who signs it, how and in what order, including bulk send to a list from a CSV, signing inside your own portal, and a classic Send with Docusign button in Salesforce. Not when each send fills the document with deal data from a person or system (names, amounts, terms), when sending starts automatically from a system, schedule or form, when there are approvals, or when something must happen around the signing (verify identity first, notify a team after) - that is a generated document plus a workflow, use docusign-solution.
 metadata:
-  version: "v2026.12.05"
+  version: "v2026.12.06"
 ---
 
 # Docusign eSignature template builder
@@ -131,11 +131,12 @@ only. **Never send an envelope.**
 ## Hand-off (always the last step)
 
 Do this every time you finish, without being asked: the user must never have to ask where the file is.
+Write each line the user reads (this block, a question, an error) to `references/writing.md`.
 
 1. **Name it** `<customer>-<document>.esign-template.json` (lowercase words and hyphens, for example `acme-lease.esign-template.json`): pass it to `--out`. Never a bare name such as `bundle.zip`.
 2. **Share it as a file**, in each way your surface has:
-   - a folder the user picked or named (Cowork): write it there;
-   - `/mnt/user-data/outputs/` exists (the Claude app, claude.ai): copy it there and share it with your file-sharing
+   - a folder the user selected or named (Cowork): write it there;
+   - `/mnt/user-data/outputs/` exists (the Claude app, claude.ai): copy it there. Share it with your file-sharing
      (present files) tool, so the chat shows a file card with a download arrow. A file only in your workspace
      (`/home/claude/…`) cannot be downloaded;
    - otherwise (Claude Code, on the user's computer): it is on their disk already; print its absolute path.

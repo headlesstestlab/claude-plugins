@@ -15,9 +15,9 @@ fields (`dfsle__templateLocale__c` and the `USER` currency fields) generation fa
 passed in payload". Note the new record id.
 
 ## 2. Attach each Word file
-POST a `ContentVersion` per file: `Title` and `PathOnClient` from `content-versions.json`, `VersionData` = the
-.docx in base64, **`FirstPublishLocationId` = the template id**, and the `dfsle__Generated…` and `dfsle__Rule__c`
-fields from `content-versions.json`. A later edit is a new `ContentVersion` with the same `ContentDocumentId`
+POST a `ContentVersion` per file. Take `Title`, `PathOnClient`, and the `dfsle__Generated…` and `dfsle__Rule__c`
+fields from `content-versions.json`. Set `VersionData` = the .docx in base64, and **`FirstPublishLocationId` = the
+template id**. A later edit is a new `ContentVersion` with the same `ContentDocumentId`
 (Gen reads the latest version).
 
 ## 3. Generate on a record
@@ -40,12 +40,12 @@ Open the file (or extract its text) and look for red error text: `XPathException
 each conditional clause appeared or disappeared as the record's data says.
 
 ## 5. Sending
-To send after generating, link the Gen template to an Apps Launcher envelope template (same source object;
-`dfsle__GenTemplate__c.dfsle__EnvelopeConfiguration__c`) whose signer roles are named `Signer 1`, `Signer 2` …
-so the anchors become tabs. With Send Now and *launch automatically*, a scheduled job sends the generated file,
+To send after generating, link the Gen template to an Apps Launcher envelope template of the same source object
+(`dfsle__GenTemplate__c.dfsle__EnvelopeConfiguration__c`). Name its signer roles `Signer 1`, `Signer 2` … so the
+anchors become tabs. With Send Now and *launch automatically*, a scheduled job sends the generated file,
 typically within 3–25 minutes.
 
 ## Debugging the data Gen sees
-Gen evaluates any XPath 1.0 in a Content tag, so you can print the merge XML's shape:
-`<# <Content Select="name(/Opportunity/*[3])" Optional="true"/> #>` prints the third element's name, and
+Gen evaluates any XPath 1.0 in a Content tag, so you can print the merge XML's shape.
+`<# <Content Select="name(/Opportunity/*[3])" Optional="true"/> #>` prints the third element's name.
 `name(./*[2])` does the same inside a row.

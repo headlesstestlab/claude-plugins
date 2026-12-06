@@ -13,7 +13,7 @@ The agents of Demo Hydrator's library, by the name the app shows. A prompt that 
 | Compliance Notes Agent | `references/library/compliance-notes-agent.spec.json` | Run it in Chat with request on the Agreement Desk request that holds the signed supplier agreement: its Send Message posts on that request. |
 | Contract Intake Questioner | `references/library/contract-intake-questioner.spec.json` | Ask the User: a chat-only agent (Ask the User is refused in a workflow step) that asks one question at a time. |
 | Contract System Verification | `references/library/contract-system-verification.spec.json` | The contract against the billing system: what drifted, and why. (its knowledge files are not here: add your own beside the copy, or drop `knowledge`) |
-| Counterparty Brief Fontara copy | `references/library/counterparty-brief-fontara.spec.json` | A customized copy of a Featured (ready-to-deploy) agent: Duplicate, then Fontara's own instructions. |
+| Counterparty Brief Fontara copy | `references/library/counterparty-brief-fontara.spec.json` | A customized copy of a Featured (ready-to-deploy) agent: Duplicate, then our own instructions. |
 | Relationship Next Action | `references/library/counterparty-brief.spec.json` | A relationship brief for an approver or account owner, from the agreement repository. |
 | Data Use Rights Checker | `references/library/data-use-rights-checker.spec.json` | Can this vendor train on our data? From the clause. |
 | Deal Desk CRM Check | `references/library/deal-desk-crm-check.spec.json` | Needs a connected Salesforce org: checks the paper against the CRM before it goes out. |
@@ -27,8 +27,8 @@ The agents of Demo Hydrator's library, by the name the app shows. A prompt that 
 | Legal Hold Builder | `references/library/legal-hold-builder.spec.json` | Who and what a legal hold must cover, from the agreements. |
 | MFN Check | `references/library/mfn-check.spec.json` | Does this discount trigger a most-favoured-customer clause? |
 | Milestone Acceptance Reader | `references/library/milestone-acceptance-reader.spec.json` | Delivered milestones: accepted, deemed accepted, or waiting — and billable? (its knowledge files are not here: add your own beside the copy, or drop `knowledge`) |
-| MSA Positions Guide | `references/library/msa-positions-guide.spec.json` | Ask what Fontara will accept on an MSA clause before you negotiate. (its knowledge files are not here: add your own beside the copy, or drop `knowledge`) |
-| NDA Deviation Review | `references/library/nda-deviation-review.spec.json` | Compares a counterparty NDA in Agreement Manager with Fontara's standard positions on term, governing law, non-solicitation and residuals, clause by clause. |
+| MSA Positions Guide | `references/library/msa-positions-guide.spec.json` | Ask what we will accept on an MSA clause before you negotiate. (its knowledge files are not here: add your own beside the copy, or drop `knowledge`) |
+| NDA Deviation Review | `references/library/nda-deviation-review.spec.json` | Compares a counterparty NDA in Agreement Manager with our standard positions on term, governing law, non-solicitation and residuals, clause by clause. |
 | NDA Quick Check | `references/examples/nda-quick-check.spec.json` | A fast NDA screen: can it be signed as is, or does it need counsel? |
 | Notice Address Check | `references/library/notice-address-check.spec.json` | Would a notice under this agreement reach Fontara? (its knowledge files are not here: add your own beside the copy, or drop `knowledge`) |
 | Obligation Extractor | `references/library/obligation-extractor.spec.json` | After signature: turns a signed agreement into the next obligation and its owner. |

@@ -9,13 +9,13 @@
 - CLM doc-gen configuration
 - CLM eForm
 
-Where to click, what the upload asks you to pick, what to check afterwards and which errors to expect. The screens were taken on the gallery repo's lab account (2026-10-30).
+Where to press, what the upload asks you to select, what to check after and which errors to expect. The screens come from the gallery repo's lab account (2026-10-30).
 
 ## CLM workflow
 
-**Click path:** CLM ▸ Automation Tools ▸ **Workflows** ▸ **New Workflow** ▸ **Advanced Workflow** (opens the
-designer in a new tab) ▸ give a name and choose **"This workflow will start without content"** ▸ **Create
-Workflow** ▸ toolbar **Import** (the up-arrow icon) ▸ choose the `.json` ▸ **Save** (the disk icon).
+**Path:** CLM ▸ Automation Tools ▸ **Workflows** ▸ **New Workflow** ▸ **Advanced Workflow** (opens the
+designer in a new tab) ▸ type a name and select **"This workflow will start without content"** ▸ **Create
+Workflow** ▸ toolbar **Import** (the up-arrow icon) ▸ select the `.json` ▸ **Save** (the disk icon).
 
 Use the designer's Import. **Not** Admin ▸ Workflows ▸ Download Workflow (a download only, no upload) and **not**
 Admin ▸ Deployment (a signed `.spackage`, which nothing here makes).
@@ -30,29 +30,29 @@ Admin ▸ Deployment (a signed `.spackage`, which nothing here makes).
 
 ![Saved: version V1](../assets/screens/clm-workflow-5.png)
 
-**What you pick:** nothing during the import. Import replaces the open canvas and takes the name from the file
+**What you select:** nothing during the import. Import replaces the open canvas and takes the name from the file
 (the Start step's workflow name). After it:
-- **Re-pick every assignee.** Users and groups arrive as the GUIDs in the file. An unknown GUID still saves and
+- **Select every assignee again.** Users and groups arrive as the GUIDs in the file. An unknown GUID still saves and
   publishes, and the designer shows no error, so check each assigned step by hand.
-- **Pick each task group the README names.** A step assigned to a task group arrives with the group empty when the
-  file was built without the account's task group ids: open the step ▸ Assignee(s) ▸ **Assigned Task Group** ▸ pick
+- **Select each task group the README names.** A step assigned to a task group can arrive with the group empty.
+  This occurs when the file was built without the account's task group ids. Open the step ▸ Assignee(s) ▸ **Assigned Task Group** ▸ select
   the group (the Task Group Assignee, if the file has one, is already set) ▸ Save the workflow.
 
 **What to check after:** Save, then publish from the Versions panel. **Import does not publish.** A
 configuration that launches the workflow needs it published.
 
 **Common errors:**
-- Save answers `success: false` and the page shows nothing: the name is taken, or it has a refused character
-  (CLM names allow letters, digits, spaces and `- _ '` — no `·`).
-- The canvas silently resets to just Start: the file is not a workflow (`definition: null`).
+- Save answers `success: false` and the page shows nothing. The name is taken, or it has a refused character.
+  CLM names allow letters, digits, spaces and `- _ '`, but not `·`.
+- The canvas silently resets to only Start: the file is not a workflow (`definition: null`).
 
 ## CLM doc-gen form
 
-**There is no upload:** CLM has no form import. The bundle carries the form's configuration (`.clm-form.json`),
-a build sheet (`.md`) with each field and merge tag, and, when the form has one, its Word template (`.docx`).
+**There is no upload:** CLM has no form import. The bundle carries the form's configuration (`.clm-form.json`)
+and a build sheet (`.md`) with each field and merge tag. When the form has a Word template (`.docx`), the bundle carries it too.
 
 - **By hand:** CLM ▸ Automation Tools ▸ **Document Generation** ▸ **Forms** ▸ **Create Form**. Add the fields of
-  the build sheet in order, set each merge tag as listed (Edit Merge Tag where it differs from the label), Save.
+  the build sheet in order. Set each merge tag as listed (Edit Merge Tag where it differs from the label). Save.
 
 ![Automation Tools ▸ Document Generation ▸ Forms](../assets/screens/clm-doc-gen-form-1.png)
 
@@ -64,15 +64,15 @@ holds. The Word template's merge tags must equal the form's tags.
 **There is no upload.** The bundle carries a build sheet.
 
 - **By hand:** upload the `.docx` into the destination folder first. Then CLM ▸ Automation Tools ▸ **Document
-  Generation** ▸ **Configurations** ▸ **Add Configuration**: the name, a template row (the form and the `.docx`),
-  the destination folder, and Launch a workflow ▸ the CLM workflow. Save.
+  Generation** ▸ **Configurations** ▸ **Add Configuration**. Set the name and a template row (the form and the `.docx`).
+  Set the destination folder, and Launch a workflow ▸ the CLM workflow. Save.
 
 ![Automation Tools ▸ Document Generation ▸ Configurations](../assets/screens/clm-doc-gen-configuration-1.png)
 
-**What to check after:** the launched CLM workflow is **published** before you save the configuration; the
+**What to check after:** the launched CLM workflow is **published** before you save the configuration. The
 configuration opens its form, and a generate puts the document in the folder. A configuration with no workflow to launch opens as
-"Invalid Document Generation configuration", even from a workflow's Create or Upload Doc task [observed 2026-10-31]:
-always set Launch a workflow. When the workflow prefills the form (a `prefillXml` step), keep the form's merge tags
+"Invalid Document Generation configuration". This occurs even from a workflow's Create or Upload Doc task [observed 2026-10-31].
+Always set Launch a workflow. When the workflow prefills the form (a `prefillXml` step), keep the form's merge tags
 at the names the workflow uses.
 
 ## CLM eForm
@@ -81,7 +81,7 @@ at the names the workflow uses.
 form's HTML (`eforms/<id>.html`) and its steps (`eforms/<id>.md`). The facts behind each step are in
 CLM-EFORMS-GUIDE.md.
 
-**Click path:** CLM ▸ **Admin** ▸ Automation Tools ▸ **eForms** (the page is `/clm/Forms/BrowseForms.aspx`) ▸
+**Path:** CLM ▸ **Admin** ▸ Automation Tools ▸ **eForms** (the page is `/clm/Forms/BrowseForms.aspx`) ▸
 **Form** ▸ **Create** ▸ the name ▸ paste the whole `.html` into the HTML box ▸ **Save**. Then, with the form
 selected in the list:
 1. **Routing** ▸ **Set Submit Folder**: the folder the steps name (it must exist).
@@ -100,16 +100,16 @@ selected in the list:
 
 ![The Access menu](../assets/screens/64d-clm-eforms-access-menu.png)
 
-**What you pick:** the attribute field ids, when the HTML holds `REPLACE:<Group.Field>` placeholders: tick each
-group the steps list in the picker, press **Generate Sample Form**, copy each field's `metadatafieldid` from the
-generated `<springcm:MetaFieldInput …/>` tags into the `.html`, then clear the generated HTML and paste the
+**What you select:** the attribute field ids, when the HTML holds `REPLACE:<Group.Field>` placeholders.
+Tick each group the steps list in the picker. Press **Generate Sample Form**. Copy each field's `metadatafieldid` from the
+generated `<springcm:MetaFieldInput …/>` tags into the `.html`. Then clear the generated HTML and paste the
 whole `.html`. The ids are the account's own: a bundle built for one account does not fit another.
 
 **What to check after:**
 - **Every Save of the form turns off Allow Submission and Allow Updates.** Turn them on again after each edit.
   An edit also applies to forms already submitted: they open with the new HTML.
-- **Preview** shows every part of the form: its show-if rules and checks run only on the submit page (CLM raises
-  its load event there, not in Preview).
+- **Preview** shows every part of the form. Its show-if rules and checks run only on the submit page. CLM raises
+  its load event there, not in Preview.
 - Submit it once: the folder gets `<form name>.sxform` with the attributes, and each attachment as its own
   document. The form answers (custom ids) are in the `.sxform` content, not in the attribute panel.
 - Save As copies the HTML only, not the folder, workflow or access settings.

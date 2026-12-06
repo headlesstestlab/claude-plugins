@@ -103,17 +103,17 @@ const OWNER = { userId: '00000000-0000-0000-0000-000000000000', userName: 'Docus
 const APPS = { [SF_CONNECTOR]: 'Salesforce' };
 const KEYS = ['id', 'name', 'description', 'namePrefix', 'environment', 'agents', 'workflows', 'sharedRequestTypes', 'templateNames', 'namedTemplates', 'requestTypes', 'webforms', 'documentTemplates', 'esignTemplates', 'clmWorkflows', 'webformTemplates', 'clmDocgenForms', 'clmDocgenConfigs', 'clmEforms', 'deskSettings', 'prerequisites', 'gaps', 'integration', 'notBuildable', 'basedOnStory', 'region', 'papers'];
 export const HOW = {
-    agent: 'Agent Studio ▸ Create agent: fill it in from the build sheet (.md), then Publish. After the workflow import, pick it again in each Execute AI Agent step (a hand-made agent gets a new key).',
-    workflow: 'Agreements ▸ Workflows ▸ Create Workflow ▸ Import Workflow, choose the .zip; pick the account\'s connection for each connected app it asks about, then Next. It lands as a draft: review every step, then Review & Publish.',
+    agent: 'Agent Studio ▸ Create agent: fill it in from the build sheet (.md), then press Publish. A hand-made agent gets a new key. So after the workflow import, select it again in each Execute AI Agent step.',
+    workflow: 'Agreements ▸ Workflows ▸ Create Workflow ▸ Import Workflow, then select the .zip. For each connected app it asks about, select the account\'s connection, then press Next. It lands as a draft: review every step, then press Review & Publish.',
     requestType: 'Requests ▸ Settings ▸ Request types ▸ Import ▸ Select file ▸ Import ("Import Completed"). The type arrives active.',
     webform: 'Start ▸ Web Forms ▸ Upload Configuration (the help calls it Upload Web Form), then activate it.',
     documentTemplate: 'Templates ▸ Document Templates ▸ + Create New ▸ Upload (the .zip) ▸ Continue: the name comes from the file. It lands as a draft: publish it.',
     esignTemplate: 'Templates ▸ Start ▸ Envelope Templates ▸ Upload Template. Always a new template.',
-    clmWorkflow: 'CLM ▸ Workflows ▸ New Workflow ▸ Advanced Workflow ▸ "This workflow will start without content" ▸ toolbar Import ▸ choose the .json ▸ Save. Not Admin ▸ Workflows ▸ Download Workflow (a download only) and not Admin ▸ Deployment (a signed .spackage).',
-    deskSettings: 'NOT an upload, and account-wide: confirm with the account\'s Agreement Desk owner first. An admin sets each line of the sheet (.md) in Requests ▸ Settings, or runs the gallery\'s captures/desk-settings.ts <the .json> --apply --account="<account name>", which reads every setting back.',
-    webformTemplate: 'NOT an upload (a template-linked form cannot be uploaded). 1. Templates ▸ Start ▸ Envelope Templates ▸ Upload Template: the .esign-template.json. 2. Start ▸ Web Forms ▸ Create Web Form ▸ Transform a template: pick that template; the builder writes a field per text tab of the filling role and the Signature page. 3. Set the labels, pages, Welcome and Thank you texts and the signing settings the build sheet (.md) gives, then Activate.',
-    clmDocgenForm: 'NOT an upload (CLM has no form import). CLM ▸ Automation Tools ▸ Document Generation ▸ Forms ▸ Create Form (the Doc Launcher form): add the fields in the build sheet (.md), in order, with each merge tag as listed (Edit Merge Tag where it differs from the label), then Save. The .docx, when there is one, is the Word template the merge tags fill: upload it as the configuration\'s template.',
-    clmDocgenConfig: 'CLM ▸ Automation Tools ▸ Document Generation ▸ Configurations ▸ Add Configuration, then field by field: "What is the purpose of this template?" ▸ Create a document; Template Name ▸ the configuration name (the step title above); the template row ▸ pick the form, then the .docx (upload it into the destination folder first); the destination folder ▸ open it in the folder tree on the left (a double-click in the right pane does not open a folder); Launch a workflow ▸ the CLM workflow; "Allow the user to complete the first workflow task immediately?" ▸ leave No; Save.',
+    clmWorkflow: 'CLM ▸ Workflows ▸ New Workflow ▸ Advanced Workflow ▸ "This workflow will start without content" ▸ toolbar Import ▸ select the .json ▸ Save. Not Admin ▸ Workflows ▸ Download Workflow (a download only). Not Admin ▸ Deployment (a signed .spackage).',
+    deskSettings: 'NOT an upload, and account-wide: confirm with the account\'s Agreement Desk owner first. An admin sets each line of the sheet (.md) in Requests ▸ Settings. Or the admin runs the gallery\'s captures/desk-settings.ts <the .json> --apply --account="<account name>", which reads every setting back.',
+    webformTemplate: 'NOT an upload: you cannot upload a template-linked form. 1. Templates ▸ Start ▸ Envelope Templates ▸ Upload Template: the .esign-template.json. 2. Start ▸ Web Forms ▸ Create Web Form ▸ Transform a template: select that template. The builder writes a field per text tab of the filling role, and the Signature page. 3. Set the labels, pages, Welcome and Thank you texts and the signing settings that the build sheet (.md) gives. Then press Activate.',
+    clmDocgenForm: 'NOT an upload: CLM has no form import. CLM ▸ Automation Tools ▸ Document Generation ▸ Forms ▸ Create Form (the Doc Launcher form). Add the fields in the build sheet (.md), in order, with each merge tag as listed. Where a merge tag differs from the label, use Edit Merge Tag. Then press Save. The .docx, when there is one, is the Word template the merge tags fill: upload it as the configuration\'s template.',
+    clmDocgenConfig: 'CLM ▸ Automation Tools ▸ Document Generation ▸ Configurations ▸ Add Configuration, then field by field: "What is the purpose of this template?" ▸ Create a document. Template Name ▸ the configuration name (the step title above). The template row ▸ select the form, then the .docx. Upload the .docx into the destination folder first. The destination folder ▸ open it in the folder tree on the left. The right pane does not open a folder. Launch a workflow ▸ the CLM workflow. "Allow the user to complete the first workflow task immediately?" ▸ leave No. Press Save.',
     clmEform: 'NOT an upload (CLM has no eForm import). CLM ▸ Admin ▸ Automation Tools ▸ eForms ▸ Form ▸ Create: the name, paste the .html into the HTML box, Save. Then Routing ▸ Set Submit Folder (and Set Workflow when the steps name one), and Access ▸ Allow Submission. Every later Save turns Allow Submission (and Allow Updates) off again.',
 };
 /**
@@ -278,25 +278,25 @@ function afterImportChecklist(def) {
         const orders = [...new Set(rs.map((r) => String(r.routingOrder)))];
         // "Set a signing order" is not stored: it always shows OFF after an import, and the orders shown are applied anyway
         // (live-sample harvest 2026-10-30: envelope 7c7b20fa sent routing 1, held routing 2).
-        const order = orders.length > 1 ? ` The orders (${rs.map((r) => `${r.roleName} ${r.routingOrder}`).join(', ')}) are applied even though **Set a signing order** shows OFF: leave it.` : '';
+        const order = orders.length > 1 ? ` Docusign applies the orders (${rs.map((r) => `${r.roleName} ${r.routingOrder}`).join(', ')}) even though **Set a signing order** shows OFF: leave it.` : '';
         // Saving the drawer rewrites a "starter reviews the draft" send to "Automatically" (the same harvest): say so where it applies.
-        const draft = JSON.stringify(s).includes('"workflowPreparer"') ? ' Saving this step switches its sender to **Automatically** (the envelope goes out without a draft for the person who starts the workflow to review); the builder offers no other choice here.' : '';
+        const draft = JSON.stringify(s).includes('"workflowPreparer"') ? ' Saving this step switches its sender to **Automatically**. The envelope then goes out with no draft for the person who starts the workflow to review. The builder offers no other choice here.' : '';
         // The re-picked starter's name and email read "Variable is deleted" in the drawer, yet a run sends to the starter
         // (acceptance 5 bug 15: lab e901af13, envelope 634f2688 went to the person who opened the run's link, 2026-10-31).
-        const starter = rs.some((r) => roleOf.get(String(r.participantId)) === STARTER_ROLE) ? ` Under **${STARTER_ROLE}** the name and email then show "Variable is deleted": leave them; the envelope still goes to the person who started the workflow.` : '';
-        const line = `Open **${s.name}** ▸ Confirm recipient details: pick ${map}, and tick **Email** for each.${starter}${order}${draft} **Apply**, then **Save Draft** (top right): Apply alone does not save.`;
+        const starter = rs.some((r) => roleOf.get(String(r.participantId)) === STARTER_ROLE) ? ` Under **${STARTER_ROLE}**, the name and email then show "Variable is deleted": leave them. The envelope still goes to the person who started the workflow.` : '';
+        const line = `Open **${s.name}** ▸ Confirm recipient details: select ${map}, and tick **Email** for each.${starter}${order}${draft} Press **Apply**, then **Save Draft** (top right). Apply alone does not save.`;
         rows.set(line, (rows.get(line) ?? 0) + 1);
     }
     const sends = [...rows].map(([l, n]) => (n > 1 ? l.replace(`Open **`, `Open each of the ${n} **`).replace('** ▸', '** steps ▸') : l));
     if (sends.length)
-        sends.push('Until each role is picked, the step\'s summary can list other recipients (such as "User who starts this workflow"); it is right once every role is picked.');
+        sends.push('Until you select each role, the step\'s summary can list other recipients, such as "User who starts this workflow". It is right once you select every role.');
     // The agent is made by hand from its build sheet, so it has another key: the step shows "Select", with no warning, and
     // Review and Publish does not list it (acceptance 6, bug 20).
     const agents = allCompiled(def.steps ?? []).filter((x) => x.type === 'DS-UseCustomAIAgent')
         .map((s) => {
         // Picking the agent again replaces the step's prompt with "Execute this agent" (acceptance 8): print the prompt to type back.
         const prompt = editorText(s.input?.content);
-        return `Open **${s.name}** ▸ Choose agent: pick **${s.config?.agentName}** (the agent you made from its build sheet) ▸ **Next**. Picking the agent replaces the prompt with "Execute this agent": clear it and type the prompt again${prompt ? `, each [name] a variable you insert with **/**: "${prompt}"` : ''}. **Apply**, then **Save Draft** (top right). Review and Publish does not catch a missing agent: the step only shows "Select".`;
+        return `Open **${s.name}** ▸ **Choose agent**: select **${s.config?.agentName}** (the agent you made from its build sheet) ▸ **Next**. The step then replaces the prompt with "Execute this agent". Clear it and type the prompt again${prompt ? `, each [name] a variable you insert with **/**: "${prompt}"` : ''}. Press **Apply**, then **Save Draft** (top right). Review and Publish does not catch a missing agent: the step only shows "Select".`;
     });
     // A weekly repeat is compiled as Day/7: Week never deploys on a demo account (Test 1, 2026-11-05).
     const rec = def.trigger?.fixedTimeSchedule?.recurrence;
@@ -308,7 +308,7 @@ function afterImportChecklist(def) {
 const allCompiled = (xs) => xs.flatMap((x) => [x, ...allCompiled([...(x.ifSteps ?? []), ...(x.elseSteps ?? []), ...(x.cases ?? []).flatMap((c) => c.steps ?? []), ...(x.defaultCase?.steps ?? []), ...(x.lanes ?? []).flatMap((l) => l.steps ?? [])])]);
 /** How a workflow is started and what a test run costs, by its start (acceptance runs 1 and 2: bugs 8, 9). */
 const RUN_NOTE = {
-    link: 'Started from its link (Workflows list ▸ Copy workflow URL), or by **Run Workflow** while signed in. Each open starts a run. The form can show a "real person" check (a puzzle) before its first page, from the link or from Run Workflow (an automated browser got it, acceptance 8), so runs cannot be scripted. Cancel test runs in the workflow\'s View Workflow Runs.',
+    link: 'Started from its link (Workflows list ▸ Copy workflow URL), or by **Run Workflow** while signed in. Each open starts a run. The form can show a "real person" check (a puzzle) before its first page, from the link or from Run Workflow. An automated browser got it (acceptance 8), so you cannot script runs. Cancel test runs in the workflow\'s View Workflow Runs.',
     manual: 'Started by **Run Workflow** in Docusign. Each start is a run; cancel test runs in the workflow\'s View Workflow Runs.',
     api: 'Started by the call under Integration notes; each call is a run. Cancel test runs in the workflow\'s View Workflow Runs.',
     request: 'Started when someone submits a request of its type in Agreement Desk (Requests ▸ Create Request ▸ the type). The run starts within about half a minute: check it in the workflow\'s View Workflow Runs.',
@@ -323,7 +323,7 @@ function runNote(d) {
     if (d.launcher?.includes('Flow'))
         return `Started by the Salesforce Flow on ${obj} (its Start Docusign Workflow action names this workflow's id); each time the Flow runs is a run. Cancel test runs in the workflow's View Workflow Runs.`;
     if (d.launcher)
-        return `The person opens ${/^[AEIOU]/i.test(obj ?? '') ? 'an' : 'a'} ${obj} record in Salesforce ▸ **Start with Docusign** ▸ this workflow (it shows once a Salesforce admin has added it to the Start with Docusign menu, Start with Docusign ▸ Manage, after publishing); they are the person who started it. Each start is a run; cancel test runs in the workflow's View Workflow Runs.`;
+        return `The person opens ${/^[AEIOU]/i.test(obj ?? '') ? 'an' : 'a'} ${obj} record in Salesforce ▸ **Start with Docusign** ▸ this workflow. They are the person who started it. The workflow shows there once a Salesforce admin adds it to the Start with Docusign menu (Start with Docusign ▸ Manage), after publishing. Each start is a run; cancel test runs in the workflow's View Workflow Runs.`;
     return RUN_NOTE[d.start] ?? '';
 }
 /**
@@ -592,14 +592,14 @@ function compile(s, v, root, builtBy, caps = []) {
     for (const { id, spec } of agentSpecs) {
         const c = compileAgent(spec, { namePrefix: agentPre, stamp: 0 });
         const key = agentKeys[id];
-        add('agent', String(c.meta.displayName), HOW.agent, [[`agent-${id}.md`, Buffer.from(buildSheet(spec, String(c.meta.displayName), key))], [`agent-${id}.revision.json`, json({ key, ...c.revision })]], [`The workflows name it by the key \`${key}\`. Made by hand, it gets another key: then pick it again in each Execute AI Agent step after the import.`,
-            ...(spec.knowledge?.length ? [`Knowledge files (${spec.knowledge.map((k) => k.name ?? k.file).join(', ')}) are uploaded by hand and can never be deleted from the account.`] : [])]);
+        add('agent', String(c.meta.displayName), HOW.agent, [[`agent-${id}.md`, Buffer.from(buildSheet(spec, String(c.meta.displayName), key))], [`agent-${id}.revision.json`, json({ key, ...c.revision })]], [`The workflows name it by the key \`${key}\`. An agent made by hand gets another key. Then select it again in each Execute AI Agent step after the import.`,
+            ...(spec.knowledge?.length ? [`You upload the knowledge files (${spec.knowledge.map((k) => k.name ?? k.file).join(', ')}) by hand. Nobody can delete them from the account.`] : [])]);
     }
     // ---- standalone assets
     for (const r of s.requestTypes ?? []) {
         const rs = read('request-types', refId(r));
         const c = buildRequestType({ ...rs, name: `${pre}${rs.name}` });
-        add('request type', `${pre}${rs.name}`, HOW.requestType, [[`request-type-${rs.id}.zip`, requestTypeZip(c, BUNDLE_AT)]], [`Creates or updates the account custom fields ${c.customFields.map((f) => f.name).join(', ')} (hard to undo: only an account admin can delete one, by hand).`]);
+        add('request type', `${pre}${rs.name}`, HOW.requestType, [[`request-type-${rs.id}.zip`, requestTypeZip(c, BUNDLE_AT)]], [`Creates or updates the account custom fields ${c.customFields.map((f) => f.name).join(', ')}. This is hard to undo: only an account admin can delete one, by hand.`]);
     }
     for (const r of s.webforms ?? []) {
         const ws = read('webforms', refId(r));
@@ -746,7 +746,7 @@ function compile(s, v, root, builtBy, caps = []) {
     for (const [i, { id, spec, pkg }] of pkgs.entries()) {
         // A lookup table's CSV never travels in a package (src/lookup-table.ts): the bundle carries it beside the package.
         const tables = pkg.compiled.carries.lookupTables.map((t) => [`lookup-table-${t}.csv`, fs.readFileSync(path.join(root, 'workflows', 'tables', `${t}.csv`))]);
-        add('workflow', String(pkg.compiled.definition.workflowName), HOW.workflow, [[`workflow-${slug(String(pkg.compiled.definition.workflowName))}.zip`, pkg.zip], ...tables], [...workflowNotes(derived[i], id), ...(autoSent.get(id) ? [`Its ${autoSent.get(id)} send step(s) go out automatically, as the workflow's creator, as soon as they are reached: a hand import keeps no draft for the person who starts it to review first (the builder saves a re-picked send step only that way).`] : []), ...(tables.length ? [`Its Use Data from a Table step names a placeholder document: after the import, upload ${tables.map(([f]) => `\`${f}\``).join(', ')} in that step ([lookup table](${UPLOAD_GUIDES}#lookup-table)).`] : [])]);
+        add('workflow', String(pkg.compiled.definition.workflowName), HOW.workflow, [[`workflow-${slug(String(pkg.compiled.definition.workflowName))}.zip`, pkg.zip], ...tables], [...workflowNotes(derived[i], id), ...(autoSent.get(id) ? [`Its ${autoSent.get(id)} send step(s) go out automatically, as the workflow's creator, as soon as the run reaches them. After an import by hand, no draft waits for the person who starts it to review first. The builder saves a send step only that way after you select its roles again.`] : []), ...(tables.length ? [`Its Use Data from a Table step names a placeholder document. After the import, upload ${tables.map(([f]) => `\`${f}\``).join(', ')} in that step ([lookup table](${UPLOAD_GUIDES}#lookup-table)).`] : [])]);
         wfFiles.push({ id, spec, zip: steps.at(-1).files[0] });
         Object.assign(steps.at(-1), { after: afterImportChecklist(pkg.compiled.definition), run: runNote(derived[i]), people: [...whoDoesWhat(spec, read, pre, statusSetBy(id, spec)), ...requestRunNotes(spec, read, pre)] });
     }
@@ -761,11 +761,11 @@ function compile(s, v, root, builtBy, caps = []) {
         const stepName = (sid) => cs.steps.find((x) => x.id === sid)?.name ?? sid;
         const configSteps = cs.steps.filter((x) => x.kind === 'documentGeneration' || x.kind === 'createOrUploadDoc');
         add('CLM workflow', cs.name, HOW.clmWorkflow, [[`clm-workflow-${cs.id}.json`, json(compiled)]], [
-            ...unresolved.map((u) => `After Import, open the step "${stepName(u.step)}" and pick the CLM user for ${u.user} as its assignee (the file leaves it empty: CLM user ids differ per account).`),
-            ...unresolvedFolders.map((f) => `After Import, open the step "${stepName(f.step)}" and pick the CLM folder ${f.folder}: Destination Folder ▸ Set Folder ▸ Use specific folder(s) ▸ the folder icon ▸ ${f.folder} ▸ Apply ▸ Save, then Save the workflow (the file leaves it empty: folder ids differ per account).`),
-            ...unresolvedTaskGroups.map((g) => `After Import, open the step "${stepName(g.step)}" and pick the CLM task group ${g.taskGroup}: Assignee(s) ▸ Assigned Task Group ▸ ${g.taskGroup}, then Save the workflow (the file leaves it empty: task group ids differ per account). The group's Auto-Assign Pattern (Admin ▸ Task Groups) decides which member gets an unassigned task.`),
-            ...(unresolved.length < cs.steps.filter((x) => 'assignee' in x && typeof x.assignee === 'object' && 'user' in x.assignee).length ? ['An assignee given by its CLM user id fits only the account it was built for; in another account pick each one again (an unknown id still saves and publishes).'] : []),
-            ...configSteps.map((x) => `Its step "${x.name ?? x.id}" names the Document Generation configuration "${x.configuration}". If your configuration has another name (a test copy, a prefix), type that name in the step's Configuration Name too, then Save.`),
+            ...unresolved.map((u) => `After Import, open the step "${stepName(u.step)}". Select the CLM user for ${u.user} as its assignee. The file leaves it empty: CLM user ids differ per account.`),
+            ...unresolvedFolders.map((f) => `After Import, open the step "${stepName(f.step)}". Select the CLM folder ${f.folder}: Destination Folder ▸ Set Folder ▸ Use specific folder(s) ▸ the folder icon ▸ ${f.folder} ▸ Apply ▸ Save. Then save the workflow. The file leaves the folder empty: folder ids differ per account.`),
+            ...unresolvedTaskGroups.map((g) => `After Import, open the step "${stepName(g.step)}". Select the CLM task group ${g.taskGroup}: Assignee(s) ▸ Assigned Task Group ▸ ${g.taskGroup}. Then save the workflow. The file leaves the group empty: task group ids differ per account. The group's Auto-Assign Pattern (Admin ▸ Task Groups) decides which member gets an unassigned task.`),
+            ...(unresolved.length < cs.steps.filter((x) => 'assignee' in x && typeof x.assignee === 'object' && 'user' in x.assignee).length ? ['An assignee given by its CLM user id fits only the account it was built for. In another account, select each one again: an unknown id still saves and publishes.'] : []),
+            ...configSteps.map((x) => `Its step "${x.name ?? x.id}" names the Document Generation configuration "${x.configuration}". If your configuration has another name (a test copy, a prefix), type that name in the step's Configuration Name too. Then press Save.`),
         ]);
     }
     // ---- CLM doc-gen forms (the form editor's configuration)
@@ -892,7 +892,7 @@ function workflowNotes(d, id) {
     if (d.names.templates.length)
         n.push(`Names the account's existing template(s) ${d.names.templates.join(', ')}.`);
     if (d.statuses.created.length)
-        n.push(`Creates the request status(es) ${list(d.statuses.created)}; one whose name matches a live status of your account is reused instead, so do not delete it when you clean up ([request statuses](${UPLOAD_GUIDES}#request-statuses)).`);
+        n.push(`Creates the request status(es) ${list(d.statuses.created)}. The import reuses a live status of your account with the same name instead. Do not delete that one when you clean up ([request statuses](${UPLOAD_GUIDES}#request-statuses)).`);
     if (d.statuses.reused.length)
         n.push(`Reuses the account's status(es) ${list(d.statuses.reused)}.`);
     if (d.names.agents.length)
@@ -900,9 +900,9 @@ function workflowNotes(d, id) {
     if (d.apps.length)
         n.push(`Uses the connected app(s) ${d.apps.join(', ')}: the import asks for the account's connection of each.`);
     if (d.customFields.length)
-        n.push(`Creates or updates the account custom fields ${d.customFields.join(', ')} (hard to undo: only an account admin can delete one, by hand).`);
+        n.push(`Creates or updates the account custom fields ${d.customFields.join(', ')}. This is hard to undo: only an account admin can delete one, by hand.`);
     if (d.launcher)
-        n.push(d.launcher.includes('Flow') ? `Started by a Salesforce Flow on ${d.launcher.split(' ')[0]}: after publishing, point the Flow's Start Docusign Workflow action at the new workflow's id.` : `Started from Salesforce on ${d.launcher.split(' ')[0]}: after publishing, add it to the Start with Docusign launcher (a new workflow has a new URL).`);
+        n.push(d.launcher.includes('Flow') ? `Started by a Salesforce Flow on ${d.launcher.split(' ')[0]}. After publishing, point the Flow's Start Docusign Workflow action at the new workflow's id.` : `Started from Salesforce on ${d.launcher.split(' ')[0]}. After publishing, add it to the Start with Docusign launcher: a new workflow has a new URL.`);
     if (!n.length)
         n.push(`Workflow ${id} carries nothing else.`);
     return n;
@@ -970,9 +970,9 @@ function clmFolders(s, read) {
     const leaf = (p) => (parent ? p.slice(parent.length + 1) : p);
     const list = paths.map((p) => `${leaf(p)}, ${uses.get(p).join('; and ')}`).join('; ');
     const text = parent
-        ? `Create a CLM folder ${parent} (anywhere in the folder tree) with ${paths.length > 1 ? `${paths.length} subfolders` : 'a subfolder'}: ${list}`
+        ? `Create a CLM folder ${parent} anywhere in the folder tree. Give it ${paths.length > 1 ? `${paths.length} subfolders` : 'a subfolder'}: ${list}`
         : `Create ${paths.length > 1 ? 'these CLM folders' : 'this CLM folder'} (anywhere in the folder tree): ${list}`;
-    return { line: { id: 'clm-folders', text, how: 'CLM ▸ Documents: the folders exist; other names work too, as long as each step below picks the right one', capabilities: [], check: 'confirm', for: [] }, names: paths.flatMap((p) => [p, leaf(p)]) };
+    return { line: { id: 'clm-folders', text, how: 'CLM ▸ Documents: the folders exist. Other names work too, if you select the right folder in each step below', capabilities: [], check: 'confirm', for: [] }, names: paths.flatMap((p) => [p, leaf(p)]) };
 }
 function resolved(s, steps, wfs, specs, files, accountBound, { agreementSearch, obligations, clmSteps }, compileWarnings = [], placeholders = [], folders, taskGroups) {
     const wfName = new Map(wfs.map((w) => [w.id, w.name]));
@@ -984,16 +984,16 @@ function resolved(s, steps, wfs, specs, files, accountBound, { agreementSearch, 
     const prerequisites = [
         // 'request-statuses' is the status-cap line below, with the count of this bundle (deploy-scenario counts the need live).
         ...preflightNeeds(specs, { agents: (s.agents ?? []).length, agreementSearch, obligations, requestTypes: desk, clm: (s.clmWorkflows ?? []).length, clmSteps, tabOrder: (s.esignTemplates ?? []).map((e) => (typeof e === 'string' ? e : e.id)).filter((id) => readEsign(id).tabOrder), sfEsign: (s.esignTemplates ?? []).map((e) => (typeof e === 'string' ? e : e.id)).filter((id) => readEsign(id).salesforce), notary: (s.esignTemplates ?? []).map((e) => (typeof e === 'string' ? e : e.id)).filter((id) => readEsign(id).notary) }).filter((n) => n.id !== 'request-statuses').map((n) => ({ id: n.id, text: n.id === 'publish-cap' ? `${n.why}. This bundle publishes ${specs.length} workflow(s)` : n.id === 'agent-quota' ? `${n.why}. This bundle creates ${(s.agents ?? []).length} agent(s)` : n.why, how: n.how, ...(n.help ? { help: n.help } : {}), capabilities: n.capabilities, check: n.check === 'live' ? 'counted' : 'confirm', for: n.id === 'forms' ? wfs.filter((w) => n.specs.includes(w.id)).flatMap((w) => w.carries.webforms) : n.specs.map((x) => wfName.get(x) ?? x) })),
-        ...(created.length ? [{ id: 'status-cap', text: `Room for ${created.length} new request status(es): an account holds at most 30 live statuses (a deleted one does not count, but its name cannot be used again), so it can have at most ${30 - created.length} before the import. Setting up Agreement Desk adds 6 default statuses: count after it`, how: 'Requests ▸ Settings ▸ Statuses: count the ones in use', capabilities: ['account.limit.request-statuses', 'workflow.limit.request-statuses'], check: 'confirm', for: [] }] : []),
-        ...(salesforce.length ? [{ id: 'salesforce-fields', text: `Your Salesforce org has the objects ${objects.join(', ')} and every field this bundle reads (${salesforce.length}, listed below): an import that names a missing field fails`, how: 'your Salesforce admin checks Setup ▸ Object Manager ▸ each object ▸ Fields & Relationships', capabilities: [], check: 'confirm', for: [] }] : []),
+        ...(created.length ? [{ id: 'status-cap', text: `Room for ${created.length} new request status(es). An account holds at most 30 live statuses, so it can have at most ${30 - created.length} before the import. A deleted status does not count, but nobody can use its name again. Setting up Agreement Desk adds 6 default statuses: count after it`, how: 'Requests ▸ Settings ▸ Statuses: count the ones in use', capabilities: ['account.limit.request-statuses', 'workflow.limit.request-statuses'], check: 'confirm', for: [] }] : []),
+        ...(salesforce.length ? [{ id: 'salesforce-fields', text: `Your Salesforce org has the objects ${objects.join(', ')} and every field this bundle reads (${salesforce.length}, listed below). An import that names a missing field fails`, how: 'your Salesforce admin checks Setup ▸ Object Manager ▸ each object ▸ Fields & Relationships', capabilities: [], check: 'confirm', for: [] }] : []),
         ...apps.filter((x) => x !== 'Salesforce').map((x) => ({ id: `app-${x}`, text: `The connected app ${x} is installed and connected before the import`, how: 'App Center ▸ the app ▸ Connections: one active connection', capabilities: [], check: 'confirm', for: [] })),
         ...((s.clmWorkflows ?? []).length ? [{ id: 'clm', text: 'CLM is on your account, and the person importing can create Advanced Workflows', how: 'CLM ▸ Workflows ▸ New Workflow offers Advanced Workflow', capabilities: [], check: 'confirm', for: [] }] : []),
-        ...((s.clmEforms ?? []).length ? [{ id: 'clm-eforms', text: 'CLM is on your account, and the person who builds the eForms can open Admin ▸ Automation Tools ▸ eForms (each attribute an eForm names is in an attribute group)', how: 'CLM ▸ Admin ▸ Automation Tools lists eForms, and Form ▸ Create shows the attribute groups in its picker', capabilities: [], check: 'confirm', for: [] }] : []),
-        ...(() => { const cfs = [...new Set(wfs.flatMap((w) => w.customFields))]; return cfs.length ? [{ id: 'custom-fields', text: `The imports create or update ${cfs.length} account custom field(s), for good (an existing field of the same name is updated, not duplicated): ${cfs.join(', ')}`, how: 'if your account already has fields with these names, the import updates them instead of adding new ones; your account admin can tell you whether any of these names is in use. Only your account admin can delete a field, by hand in Agreement Manager ▸ Manage ▸ Fields, and values already on agreements stay', capabilities: [], check: 'confirm', for: [] }] : []; })(),
+        ...((s.clmEforms ?? []).length ? [{ id: 'clm-eforms', text: 'CLM is on your account, and the person who builds the eForms can open Admin ▸ Automation Tools ▸ eForms. Each attribute an eForm names is in an attribute group', how: 'CLM ▸ Admin ▸ Automation Tools lists eForms. Form ▸ Create shows the attribute groups in its list', capabilities: [], check: 'confirm', for: [] }] : []),
+        ...(() => { const cfs = [...new Set(wfs.flatMap((w) => w.customFields))]; return cfs.length ? [{ id: 'custom-fields', text: `The imports create or update ${cfs.length} account custom field(s), for good. The import updates an existing field of the same name and adds no second one. The fields: \`${cfs.join(', ')}\``, how: 'your account admin can tell you whether any of these names is in use. Only your account admin can delete a field, by hand in Agreement Manager ▸ Manage ▸ Fields. Values already on agreements stay', capabilities: [], check: 'confirm', for: [] }] : []; })(),
         ...placeholders.map((p, i) => (p.account
-            ? { id: `placeholder-${i + 1}`, text: `Pick the real ${p.account} for the placeholder "${p.address}". It is in ${p.places.join('; ')}`, how: `open each step listed: in its ${p.places[0].match(/\(([^)]+)\)$/)?.[1] ?? 'person'} field remove the placeholder, then ${p.places.some((x) => / \((?:To|Cc)\)(?: ×\d+)?$/.test(x)) ? 'Pick a user or group (in a message\'s To or Cc: Pick a user or enter an email)' : 'Pick a user or group'} and choose the ${p.account} (a ${p.account} of this account with Agreement Desk); Apply, then Save Draft (top right)${p.account === 'group' ? `. If the account has no group "${p.address}" (the picker says "No results found"), your account admin makes it first (Admin ▸ Groups, or Settings ▸ Groups ▸ Add Group, then add the people), or pick the people themselves instead of a group: choose each person in the list (they are added at once; do not press Add approver, which adds an empty row)` : ''}`, capabilities: [], check: 'confirm', for: [] }
-            : { id: `placeholder-${i + 1}`, text: `Replace the placeholder address ${p.address} with the real one before publishing. It is in ${p.places.join('; ')}`, how: 'open each step listed: clear the address, open the field\'s menu ▸ Manual entry, type the real address; Apply, then Save Draft (top right)', capabilities: [], check: 'confirm', for: [] })),
-        ...(placeholders.some((p) => p.account) ? [{ id: 'account-people', text: `The people who approve, follow or own the requests are users (or groups) of your account with Agreement Desk: ${placeholders.filter((p) => p.account).map((p) => `"${p.address}"`).join(', ')} are placeholders for them`, how: 'ask your account admin for each person\'s Docusign user, and that they have Agreement Desk', capabilities: [], check: 'confirm', for: [] }] : []),
+            ? { id: `placeholder-${i + 1}`, text: `Select the real ${p.account} for the placeholder "${p.address}". It is in ${p.places.join('; ')}`, how: `open each step listed. In its ${p.places[0].match(/\(([^)]+)\)$/)?.[1] ?? 'person'} field, remove the placeholder. Then press ${p.places.some((x) => / \((?:To|Cc)\)(?: ×\d+)?$/.test(x)) ? 'Pick a user or group (in a message\'s To or Cc: Pick a user or enter an email)' : 'Pick a user or group'}. Select the ${p.account}: a ${p.account} of this account with Agreement Desk. Press Apply, then Save Draft (top right)${p.account === 'group' ? `. The account can have no group "${p.address}" (the list says "No results found"). Then your account admin makes it first: Admin ▸ Groups, or Settings ▸ Groups ▸ Add Group, then add the people. Or select the people themselves instead of a group. Select each person in the list: the step adds them at once. Do not press Add approver, which adds an empty row` : ''}`, capabilities: [], check: 'confirm', for: [] }
+            : { id: `placeholder-${i + 1}`, text: `Replace the placeholder address ${p.address} with the real one before publishing. It is in ${p.places.join('; ')}`, how: 'open each step listed. Clear the address. Open the field\'s menu ▸ Manual entry, and type the real address. Press Apply, then Save Draft (top right)', capabilities: [], check: 'confirm', for: [] })),
+        ...(placeholders.some((p) => p.account) ? [{ id: 'account-people', text: `The people who approve, follow or own the requests are users (or groups) of your account with Agreement Desk. ${placeholders.filter((p) => p.account).map((p) => `"${p.address}"`).join(', ')} are placeholders for them`, how: 'ask your account admin for each person\'s Docusign user, and that they have Agreement Desk', capabilities: [], check: 'confirm', for: [] }] : []),
         // The manifest's own lines; a hand-written "replace <placeholder>" line is left out: the placeholder lines above are derived from the packages.
         ...(folders ? [folders.line] : []),
         ...(taskGroups ? [taskGroups] : []),
@@ -1025,9 +1025,9 @@ function integrationNotes(specs, prefix) {
         const payload = JSON.stringify(Object.fromEntries(vars.map((v) => [v.name, EX[v.type] ?? 'text'])));
         if (api.salesforce)
             return [api.salesforce.via === 'flow'
-                    ? `"${prefix}${sp.name}" is started by the Salesforce Flow's Start Docusign Workflow action (Workflow ID, Record ID, Variable 1…, and the record's recordId, objectName, applicationName, orgId): no API call to write.`
-                    : `"${prefix}${sp.name}" is started by Start with Docusign on ${/^[AEIOU]/i.test(String(api.salesforce.object)) ? 'an' : 'a'} ${api.salesforce.object} record: the launcher passes its four variables (${vars.map((v) => v.name).join(', ')}) itself; no API call to write.`];
-        return [`"${prefix}${sp.name}" is started by the calling system: POST https://api.docusign.com/v1/accounts/{accountId}/workflows/{workflowId}/actions/trigger (api-d.docusign.com on demo) with { "instance_name": "…", "trigger_inputs": ${payload} }${api.automated ? '' : '; the answer\'s instance_url is the starter\'s link, for the person who does the first step'}. GET …/workflows/{workflowId}/trigger-requirements lists the inputs.`];
+                    ? `The Salesforce Flow's Start Docusign Workflow action starts "${prefix}${sp.name}". The action sets Workflow ID, Record ID, Variable 1…, and the record's recordId, objectName, applicationName and orgId. There is no API call to write.`
+                    : `Start with Docusign on ${/^[AEIOU]/i.test(String(api.salesforce.object)) ? 'an' : 'a'} ${api.salesforce.object} record starts "${prefix}${sp.name}". The launcher passes its four variables (${vars.map((v) => v.name).join(', ')}) itself. There is no API call to write.`];
+        return [`The calling system starts "${prefix}${sp.name}": POST https://api.docusign.com/v1/accounts/{accountId}/workflows/{workflowId}/actions/trigger (api-d.docusign.com on demo) with \`{ "instance_name": "…", "trigger_inputs": ${payload} }\`.${api.automated ? '' : ' The answer\'s instance_url is the starter\'s link, for the person who does the first step.'} GET …/workflows/{workflowId}/trigger-requirements lists the inputs.`];
     });
 }
 /** A library eSignature template with `set` applied: its committed PDFs, so the documents are the library's. */
@@ -1060,7 +1060,7 @@ function buildSheet(spec, name, key) {
     return [
         `# Agent build sheet: ${name}`, '',
         'Agents have no import file. Create this one in Agent Studio with exactly these values, publish it, and only then import the workflows.', '',
-        'Agents ▸ **Create New** opens "Create a draft agent" on a box that asks you to describe the agent: choose **Use classic editor**, which has the fields below.', '',
+        'Agents ▸ **Create New** opens "Create a draft agent", on a box that asks you to describe the agent. Press **Use classic editor**: it has the fields below.', '',
         `- **Name:** ${name}`, `- **Key (API create only):** \`${key}\``, `- **Description:** ${spec.description}`, `- **Icon:** ${spec.icon ?? 'Unity.svg'}`,
         `- **Tools:** ${caps.map((c) => c.label).join(', ') || 'none'}${spec.acts ? ' — allowed to create or change things' : ' — read only'}`,
         ...(tools.length ? [`  - ${tools.map((t) => `\`${t}\``).join(', ')}`] : []),
@@ -1089,23 +1089,23 @@ function unprovenUses(used, caps) {
 function testCopies(steps, sol) {
     const out = [];
     if (steps.some((x) => !x.kind.startsWith('CLM'))) {
-        out.push('To try it beside live work, give every object the same prefix (for example "ZZ Test · "): build the bundle again with a name prefix (the manifest\'s `namePrefix`; the docusign-solution skill\'s `--lab-prefix`). Every workflow, web form, document template, eSignature template, request type, request status and agent it creates then carries it; people, addresses and placeholders stay as they are.');
+        out.push('To try it beside live work, give every object the same prefix, for example "ZZ Test · ". Build the bundle again with a name prefix: the manifest\'s `namePrefix`, or the docusign-solution skill\'s `--lab-prefix`. Then every object it creates carries the prefix: workflows, web forms, templates, request types, request statuses and agents. People, addresses and placeholders stay as they are.');
         // Agent names take letters, digits and spaces only (acceptance 6, bug 24); the build drops the rest from an agent's prefix.
         if (steps.some((x) => x.kind === 'agent'))
             out.push('- Agents: a name takes letters, numbers and spaces only, so the build drops other characters from an agent\'s prefix ("ZZ Test · " becomes "ZZ Test "). Naming one by hand, use a prefix such as "ZZ Test ".');
         if (steps.some((x) => x.kind === 'workflow'))
-            out.push('- Without a new build: after the import, rename the workflow (its **More Actions ▸ Rename**). The web forms and document templates the import creates keep the bundle\'s names; rename them in Web Forms and Document Templates if you want them told apart (the workflow keeps pointing at them).');
+            out.push('- Without a new build: after the import, rename the workflow (its **More Actions ▸ Rename**). The web forms and document templates that the import creates keep the bundle\'s names. To tell them apart, rename them in Web Forms and Document Templates. The workflow keeps pointing at them.');
         // A rename after import cannot part request types and statuses from live work (acceptance 6, bug 25).
         const w = (sol.workflows ?? []);
         if (w.some((x) => x.carries?.requestTypes?.length || x.statuses?.created?.length))
-            out.push('- Request types and statuses keep their names without a new build: a workflow finds its request type by name (do not rename it), and a status whose name matches a live status of the account is reused, not created (so the test shares it with live work; leave it when you clean up). Only a build with a prefix keeps them apart.');
+            out.push('- Without a new build, request types and statuses keep their names. A workflow finds its request type by name, so do not rename it. The import reuses a live status of the account with the same name, so the test shares it with live work. Leave that status when you clean up. Only a build with a prefix keeps them apart.');
         if ((sol.customFields ?? []).length)
-            out.push('- Custom fields are shared with live work and hard to undo, even in a build with a prefix: the import creates or updates them by name.');
+            out.push('- Custom fields are shared with live work and hard to undo, even in a build with a prefix. The import creates or updates them by name.');
         if ((sol.workflows ?? []).some((w) => w.launcher && !String(w.launcher).includes('Flow')))
-            out.push('- Salesforce: Start with Docusign lists a workflow by its name, so a test copy is its own menu item. A Salesforce admin adds it (Start with Docusign ▸ Manage) for the test and removes it after; the live workflow\'s item is not touched.');
+            out.push('- Salesforce: Start with Docusign lists a workflow by its name, so a test copy is its own menu item. A Salesforce admin adds it (Start with Docusign ▸ Manage) for the test and removes it after. The live workflow\'s item stays as it is.');
     }
     if (steps.some((x) => x.kind.startsWith('CLM')))
-        out.push(`${out.length ? '- CLM: ' : 'To try it beside live work, '}give every object the same prefix (for example "ZZ Test - "). CLM names cannot hold "·": use a hyphen. Where one object names another (a configuration in a workflow step, a workflow in an eForm), use the prefixed name there too: the notes below say where.`);
+        out.push(`${out.length ? '- CLM: ' : 'To try it beside live work, '}give every object the same prefix (for example "ZZ Test - "). CLM names cannot hold "·": use a hyphen. Where one object names another, use the prefixed name there too. Examples are a configuration in a workflow step and a workflow in an eForm. The notes below say where.`);
     return out;
 }
 function renderReadme(s, sol, steps, builtBy, unprovenUsed = []) {
@@ -1159,13 +1159,13 @@ function renderReadme(s, sol, steps, builtBy, unprovenUsed = []) {
         L.push(`### ${st.n}. ${st.kind}: ${st.name}`, '', `- **File:** ${st.files.map((f) => `\`${f}\``).join(', ')}`, `- **Upload:** ${st.how} [Upload guide, with screens](${UPLOAD_GUIDES}#${GUIDE_ANCHOR[st.kind]})`, ...st.notes.map((x) => `- ${x}`), '');
         const mine = placeholders.filter((c) => c.text.includes(`the workflow "${st.name}"`));
         if (st.after?.length || mine.length) {
-            L.push('**Then, in the imported draft (before publishing), in this order** (after an import by hand; Demo Hydrator\'s Load what Claude made does these itself, Test 5 2026-12-04):', '');
+            L.push('**Then, in the imported draft (before publishing), in this order.** Do these after an import by hand. Demo Hydrator\'s Load what Claude made does them itself (Test 5, 2026-12-04).', '');
             st.after?.forEach((x, k) => L.push(`${k + 1}. ${x}`));
             mine.forEach((c, k) => L.push(`${(st.after?.length ?? 0) + k + 1}. ${stop(c.text)}. ${stop(c.how).replace(/^./, (x) => x.toUpperCase())}.`));
             L.push('');
         }
     }
-    L.push('## After the uploads', '', '- Publish the workflows last, starting with the ones others depend on (Review and Publish; it checks every step first; after Demo Hydrator\'s Load what Claude made, its Publish beside each workflow). Publishing can ask for consent to the steps\' access (once per publisher).', '');
+    L.push('## After the uploads', '', '- Publish the workflows last. Start with the ones that others depend on. Press Review and Publish: it checks every step first. After Demo Hydrator\'s Load what Claude made, press its Publish beside each workflow. Publishing can ask for consent to the steps\' access (once per publisher).', '');
     const runs = steps.filter((x) => x.run);
     if (runs.length) {
         L.push('## Running it', '');

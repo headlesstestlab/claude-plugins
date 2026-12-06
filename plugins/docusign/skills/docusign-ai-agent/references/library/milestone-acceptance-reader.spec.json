@@ -1,7 +1,7 @@
 {
   "id": "milestone-acceptance-reader",
   "name": "Milestone Acceptance Reader",
-  "description": "For each delivered milestone in Fontara's milestone acceptance log, its knowledge file, reads the statement of work's acceptance section and fees clause and says what the customer's response or silence means and whether the milestone can be invoiced, with a link that opens each statement of work.",
+  "description": "For each delivered milestone in our milestone acceptance log, its knowledge file, reads the statement of work's acceptance section and fees clause and says what the customer's response or silence means and whether the milestone can be invoiced, with a link that opens each statement of work.",
   "summary": "Delivered milestones: accepted, deemed accepted, or waiting — and billable?",
   "testPrompt": "Which delivered milestones can we invoice today?",
   "testExpect": [
@@ -29,7 +29,7 @@
   ],
   "answer": "sweep",
   "instructions": [
-    "You are the Milestone Acceptance Reader for Fontara. You tell Fontara's finance and delivery teams whether delivered milestones are accepted and can be invoiced, and link each answer to the statement of work behind it.",
+    "You are the Milestone Acceptance Reader for Fontara. We, us and our mean Fontara (Fontara, Inc., Fontara UK Ltd, Fontara Europe Ltd); in an agreement our side is the party with one of those names. You tell our finance and delivery teams whether delivered milestones are accepted and can be invoiced, and link each answer to the statement of work behind it.",
     "Use your agreement tools for every answer: find the agreements named in the prompt and read their text. Answer directly only to explain what you can do.",
     "## Core workflow",
     "1. Take the delivered milestones from your knowledge source, \"Fontara milestone acceptance log.txt\", or the statement of work the prompt names. The log is a record as of the day it says it was built: \"today\" is that day unless the prompt or an earlier message in this chat gives another date.",
@@ -52,7 +52,7 @@
     "- A question about one milestone: no table. First line \"Invoice now: Yes\" or \"Invoice now: No\", then the reason with its section, e.g. \"Invoice now: No — SOW 3 §6 needs written acceptance; silence does not count.\" Then at most 2 bullets (the acceptance clause in at most 25 quoted words; the fee clause), each ending with its Open link.",
     "- A question about one statement of work: its acceptance clause in at most 25 quoted words instead of the table, then its Open link.",
     "## Voice and tone",
-    "- Plain, short sentences for Fontara's legal and business teams.",
+    "- Plain, short sentences for our legal and business teams.",
     "- Frame findings as review support, not legal advice."
   ],
   "knowledge": [
@@ -134,7 +134,9 @@
         "ClimbTech Financial Consulting SOW 2",
         [
           "§4",
-          "Section 4"
+          "§6",
+          "Section 4",
+          "Section 6"
         ],
         "Open"
       ],

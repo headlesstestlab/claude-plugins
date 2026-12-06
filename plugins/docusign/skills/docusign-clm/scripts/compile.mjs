@@ -70,8 +70,8 @@ for (const file of args) {
       if (problems.length) throw new Error(`the compiled file fails the CLM workflow schema: ${problems.slice(0, 5).join('; ')}`);
       console.log(`wrote ${write(`${spec.id}.clm-workflow.json`, json(wf))}: CLM workflow "${spec.name}", ${spec.steps.length} steps`);
       console.log(`wrote ${write(`${spec.id}.setup.md`, clmWorkflowSetup(spec))}: the task groups, people, attribute values and CLM settings it needs, and the upload steps`);
-      if (unmapped.length) console.log(`WARNING no CLM user GUID for ${unmapped.join(', ')} (--users): their steps carry an empty assignee; pick the user in the designer after import`);
-      for (const f of unresolvedFolders) console.log(`WARNING no uid for the CLM folder "${f.folder}" (--folders): step ${f.step} carries an empty target folder; pick it in the designer after import`);
+      if (unmapped.length) console.log(`WARNING no CLM user GUID for ${unmapped.join(', ')} (--users): their steps carry an empty assignee. After the import, select the user in the designer`);
+      for (const f of unresolvedFolders) console.log(`WARNING no uid for the CLM folder "${f.folder}" (--folders): step ${f.step} carries an empty target folder. After the import, select the folder in the designer`);
       if (/"(assignee|to)":/.test(JSON.stringify(spec))) console.log('WARNING every assignee arrives as the GUID in the file: check each assigned step in the designer');
       console.log('  after import: Save, then publish from the Versions panel (import does not publish)');
     } else if (Array.isArray(spec.sections)) {
@@ -90,7 +90,7 @@ for (const file of args) {
         `CLM ▸ Admin ▸ Account Management ▸ Navigation & Actions; Who is this for: Account Default; menu ${WHERE_TOOLBAR[spec.where]} (${spec.where}).`,
         `New Action: name "${spec.name}", it ${what}, open in ${vm.WindowMode === 0 ? 'a new window' : 'the current window'}${spec.passUser ? ', pass user information' : ''}${spec.passSelection ? ', pass the selected items' : ''}. Save, switch the new entry on, Save the menu.`,
         '', 'The saved model (MenuActions/SaveAction) is the .clm-action.json beside this file; REPLACE:<name> is the uid the site gives that workflow or configuration.',
-        spec.where === 'documentActions' ? '\nDocument Review (the default viewer) does not show My Links: a presenter cannot click this entry there.' : ''].join('\n');
+        spec.where === 'documentActions' ? '\nDocument Review (the default viewer) does not show My Links. A presenter cannot press this entry there.' : ''].join('\n');
       console.log(`wrote ${write(`${spec.id}.clm-action.json`, json(vm))} and ${write(`${spec.id}.clm-action.md`, `${steps}\n`)}: CLM custom action "${spec.name}"`);
     } else if (Array.isArray(spec.values) || Array.isArray(spec.columns)) {
       const errs = validateDataFile(spec);
@@ -110,7 +110,7 @@ for (const file of args) {
       if (spec.template) written.push(write(`${spec.id}.docx`, docgenTemplateDocx(spec, spec.template)));
       console.log(`wrote ${written.join(', ')}: CLM Doc Gen form "${spec.name}", ${docgenMergeTags(config).length} merge tags`);
       if (!spec.template) console.log('WARNING no `template`: no Word template was written; a configuration needs one whose merge tags equal the form\'s');
-    } else throw new Error('not a CLM spec: a workflow has `steps`, an eForm `sections`, a Doc Gen form `fields`, a custom action `does`, a data file `values` or `columns`, an attribute group `fields` with `type`');
+    } else throw new Error('not a CLM spec. A workflow has `steps`, an eForm `sections`, a Doc Gen form `fields` and a custom action `does`. A data file has `values` or `columns`, an attribute group `fields` with `type`.');
   } catch (e) {
     console.error(`ERROR   ${file}: ${e.message}`);
     failed++;

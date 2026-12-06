@@ -2028,20 +2028,20 @@ export function clmWorkflowSetup(spec, name = spec.name) {
     ].filter(Boolean);
     const L = [`# ${name}: setup`, '', 'What the account needs before this CLM workflow runs, read off its spec. CLM Admin makes each item.', ''];
     if (groups.size)
-        L.push('## Task groups', '', 'Each must exist (Admin ▸ Task Groups) with its members. After Import, open each step and pick the group (Assignee(s) ▸ Assigned Task Group), then Save.', '', ...[...groups].map(([g, at]) => `- **${g}**: ${at.join(', ')}`), '');
+        L.push('## Task groups', '', 'Each group must exist in Admin ▸ Task Groups, with its members. After Import, open each step. Select the group in Assignee(s) ▸ Assigned Task Group. Then press Save.', '', ...[...groups].map(([g, at]) => `- **${g}**: ${at.join(', ')}`), '');
     if (folders.size)
-        L.push('## Folders', '', 'Each must exist in the CLM site (Documents) before the workflow runs. After Import, open each step and pick the folder (the file leaves it empty unless it was compiled with --folders).', '', ...[...folders].map(([f, at]) => `- **${f}**: ${at.join(', ')}`), '');
+        L.push('## Folders', '', 'Each folder must exist in the CLM site (Documents) before the workflow runs. After Import, open each step and select the folder. The file leaves the folder empty unless you compiled it with --folders.', '', ...[...folders].map(([f, at]) => `- **${f}**: ${at.join(', ')}`), '');
     if (users.size)
-        L.push('## People', '', 'Each is a CLM user of the account; after Import, open each step and pick the person (the file holds no user ids unless it was compiled with --users).', '', ...[...users].map(([u, at]) => `- ${u}: ${at.join(', ')}`), '');
+        L.push('## People', '', 'Each person is a CLM user of the account. After Import, open each step and select the person. The file holds no user ids unless you compiled it with --users.', '', ...[...users].map(([u, at]) => `- ${u}: ${at.join(', ')}`), '');
     if (attrs.size)
-        L.push('## Attributes the workflow writes', '', 'Each must exist in an attribute group (Admin ▸ Attributes), and a list attribute must offer every value below, or the step fails at run time. This skill never creates attributes.', '', ...[...attrs].map(([a, v]) => `- **${a}**: ${[...v].map((x) => `"${x}"`).join(', ')}`), '');
+        L.push('## Attributes the workflow writes', '', 'Each attribute must exist in an attribute group (Admin ▸ Attributes). A list attribute must offer every value below. If not, the step fails at run time. This skill never creates attributes.', '', ...[...attrs].map(([a, v]) => `- **${a}**: ${[...v].map((x) => `"${x}"`).join(', ')}`), '');
     if (settings.length)
         L.push('## CLM account settings to confirm', '', ...settings.map((x) => `- ${x}`), '');
     const business = steps.filter((x) => x.businessDays && x.due);
     if (business.length)
-        L.push('## Due dates on business days', '', `On the Business Hour calendar CLM counts a due-date day as 24 business hours, three 8-hour working days: "due in 10 days" became 30 working days (acceptance 8). Check the due date of ${business.map(label).join(', ')} in the designer.`, '');
+        L.push('## Due dates on business days', '', `On the Business Hour calendar, CLM counts a due-date day as 24 business hours: three 8-hour working days. So "due in 10 days" became 30 working days (acceptance 8). Check the due date of ${business.map(label).join(', ')} in the designer.`, '');
     if (steps.some((x) => ['approve', 'choice', 'editDocument', 'reviewData'].includes(String(x.kind))))
-        L.push('## Required attributes', '', 'A task refuses Complete ("One or more attributes are invalid or missing") while any required attribute of the document\'s attribute groups is empty: give the documents those values first, or make the workflow set them.', '');
-    L.push('## Upload', '', '1. Automation Tools ▸ Workflows ▸ New Workflow ▸ Advanced Workflow ▸ "This workflow will start without content" ▸ Create Workflow ▸ **Import** the `.clm-workflow.json` ▸ **Save**.', '2. Pick every task group and person listed above, then Save.', '3. Publish from the Versions panel: Import does not publish.', '4. How it starts: by hand (Workflows ▸ the workflow ▸ Start Workflow, on a document), or by a smart rule or a reminder an admin makes (Admin ▸ Smart Rules): rules are site configuration, not part of this file.', '');
+        L.push('## Required attributes', '', 'A task refuses Complete ("One or more attributes are invalid or missing") while a required attribute of the document\'s attribute groups is empty. Give the documents those values first, or make the workflow set them.', '');
+    L.push('## Upload', '', '1. Automation Tools ▸ Workflows ▸ New Workflow ▸ Advanced Workflow ▸ "This workflow will start without content" ▸ Create Workflow ▸ **Import** the `.clm-workflow.json` ▸ **Save**.', '2. Select every task group and person listed above. Then press Save.', '3. Publish from the Versions panel: Import does not publish.', '4. How it starts: by hand (Workflows ▸ the workflow ▸ Start Workflow, on a document), or by a smart rule or a reminder (Admin ▸ Smart Rules). An admin makes the rules: they are site configuration, not part of this file.', '');
     return L.join('\n');
 }
