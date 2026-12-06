@@ -2,7 +2,7 @@
 name: docusign-solution
 description: Plans and builds a complete Docusign solution from a short business-process description - the full set of uploadable files (Workflow Builder workflows, web forms, Agreement Desk request types, document templates, eSignature templates, AI agents, CLM workflows, CLM doc-gen forms and eForms) with the upload order, the upload path per file, the account prerequisites and an honest list of what cannot be built. Use it when the request needs more than one kind of asset, which is most business processes - a document filled with per-deal data (names, amounts, terms) and sent for signature, anything started from Salesforce, HubSpot, an ERP, a form, a request, a schedule or an event that also needs its document or form built, approvals plus an agreement, an AI step - a demo build, or whether Docusign can do a process at all. When unsure whether one asset is enough, use this skill; it hands single assets to the per-asset skills. Not for a request that clearly asks for one asset only - use that docusign-* skill.
 metadata:
-  version: "v2026.12.04.13"
+  version: "v2026.12.05"
 ---
 
 # Docusign solution builder
@@ -104,7 +104,7 @@ The rules that break solutions most often (the compiler refuses most of them):
   Create a Request carries it.
 - A request number cannot be branched on: give the intake a band dropdown.
 - Approval steps exist only under a request start; elsewhere use a decision web form for the approver.
-- **An approver is never a placeholder** (`@example.com`; the compiler refuses it: Load a bundle cannot match it, and the
+- **An approver is never a placeholder** (`@example.com`; the compiler refuses it: Load what Claude made cannot match it, and the
   approval waited on nobody). Ask for the real person; when the user says to build anyway, an approver is
   `{ "user": "presenter" }` (whoever loads the bundle approves live: the demo default) or a `{ "group": "<role>" }`. Mode
   `all` takes users only: with unknown people, one approval per group in a `parallel`, joined by `if` `all` `approved`.
@@ -183,7 +183,7 @@ is unproven misleads the customer. For a region, also pass on the README's
 follow each person's Docusign language; Agent Studio is documented for North America and English only; Docusign's own
 screens follow the presenter's My Preferences ▸ Regional Settings). Point them at the bundle's
 `README.md` for the upload order, the upload path of each file and the prerequisites to confirm first.
-**Demo Hydrator** (Asset exchange ▸ Load a bundle) takes this `.zip` as it is: it previews what each upload creates
+**Demo Hydrator** (Build with Claude ▸ Load what Claude made) takes this `.zip` as it is: it previews what each upload creates
 on the connected account, loads them in the README's order, and Undo deletes them; its "Load as test copies" prefixes
 every name. Never upload, publish or run anything for them unless they ask and confirm, file by file.
 
@@ -201,7 +201,7 @@ Its Test accounts are `DS_ACCOUNT=test1…testdiff`; every write is ledgered and
 
 Do this every time you finish, without being asked: the user must never have to ask where the file is.
 
-1. **Say the story.** If the user gave you a demo story's files (a `<id>-story-files` folder or .zip from Demo Hydrator), set `"basedOnStory": "<id>"` (the `id` in its `story.json`) in the manifest before you compile; solution.json and the README then carry it, and Load a bundle shows the story the bundle is based on. Name every item it creates for the customer (for example "Cascadia Third Party Paper Triage", never the story's "Third Party Paper Triage"): an account where the story is set up already has the story's names, and a second item of one arrives as "<name> (2)" (the check refuses a library name). The customer must not read the story's company (Fontara) anywhere: a question whose options name it is a shared account field whose list cannot be renamed, so leave that question out (the check refuses it).
+1. **Say the story.** If the user gave you a demo story's files (a `<id>-story-files` folder or .zip from Demo Hydrator), set `"basedOnStory": "<id>"` (the `id` in its `story.json`) in the manifest before you compile; solution.json and the README then carry it, and Load what Claude made shows the story the bundle is based on. Name every item it creates for the customer (for example "Cascadia Third Party Paper Triage", never the story's "Third Party Paper Triage"): an account where the story is set up already has the story's names, and a second item of one arrives as "<name> (2)" (the check refuses a library name). The customer must not read the story's company (Fontara) anywhere: a question whose options name it is a shared account field whose list cannot be renamed, so leave that question out (the check refuses it).
 2. **Name it** `<customer>-<process>-bundle.zip` (lowercase words and hyphens, for example `john-deere-vendor-onboarding-bundle.zip`): pass it to `--out`. Never a bare name such as `bundle.zip`.
 3. **Share it as a file**, in each way your surface has:
    - a folder the user picked or named (Cowork): write it there;
@@ -214,7 +214,7 @@ Do this every time you finish, without being asked: the user must never have to 
 5. **End your reply with this block**, filled in (keep all three places unless you are sure which surface you are on):
 
    **Your bundle:** `<customer>-<process>-bundle.zip` — download it from the file card above (Claude app/chat) · it's in `<folder>` (Cowork) · `<absolute path>` (Claude Code).
-   **Next:** Demo Hydrator ▸ Asset exchange ▸ Load a bundle, drop the .zip.
+   **Next:** Demo Hydrator ▸ Build with Claude ▸ Load what Claude made, drop the .zip.
 
 ## Files
 - `scripts/compile.mjs`: manifest + project folder → bundle `.zip`, with every check (and the ACCOUNT SETTING lines).

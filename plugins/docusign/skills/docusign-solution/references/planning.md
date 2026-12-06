@@ -285,10 +285,10 @@ Number or Currency (a custom field, or the `TotalValue` provision).
 
 **Approval workflows on a request (acceptance 3, 2026-10-30):**
 - Approvers, followers and owners are users or groups of the customer's account. Followers and owners may be
-  `{ "user": "<role>@example.com" }` placeholders; an **approver never is** (the compile refuses it): Load a bundle cannot
+  `{ "user": "<role>@example.com" }` placeholders; an **approver never is** (the compile refuses it): Load what Claude made cannot
   match a placeholder to anyone, so the approval waited on nobody (customize-localization, 2026-11-30). An approver is the
   person's real address (ask), `{ "user": "presenter" }` (whoever loads the bundle, the SC, approves live: the default for
-  a demo) or a `{ "group": "<role>" }` (Load a bundle fills it with the account's group of that name). Mode `all` takes
+  a demo) or a `{ "group": "<role>" }` (Load what Claude made fills it with the account's group of that name). Mode `all` takes
   users only, so with unknown people use one approval per group in a `parallel` and join with `if` `all` `approved` (at most 5 conditions in one `if`: nest them). The
   README tells the customer to pick each placeholder (Approvers ▸ Pick a user or group); it cannot be typed as an address.
   With `account.json` (the account's own directory, read from the account) they compile to the real people; never write one.

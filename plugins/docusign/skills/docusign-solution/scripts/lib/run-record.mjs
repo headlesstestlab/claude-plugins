@@ -2,7 +2,7 @@
 /**
  * The Claude run record (schema run/v1, 2026-12-02; the docusign-solution SKILL.md says how Claude keeps it): Claude writes `<project>/run.json` as it works (the prompt, its questions and the answers, its
  * assumptions, its workarounds), and the docusign-solution compile finishes it with what only the compile knows and puts it
- * at the bundle root. Demo Hydrator's Load a bundle keeps it for the bundle's owner.
+ * at the bundle root. Demo Hydrator's Load what Claude made keeps it for the bundle's owner.
  */
 import { BUNDLE_AT } from './solution-spec.mjs';
 import { makeZip } from './zip.mjs';
