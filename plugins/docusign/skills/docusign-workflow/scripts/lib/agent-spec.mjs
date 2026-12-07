@@ -230,7 +230,7 @@ const words = (s) => comparable(s).match(/[a-z0-9]+/g) ?? [];
 /**
  * The answer's links that do not open the agreement their text names: an id the account does not hold (a guessed id),
  * or a name that fits neither the words before the link (half its words, or no other agreement's name fits better:
- * "MSA (FON-MSA-0019)" under its customer's heading) nor its whole line (half its words). "Consulting SOW 2" opening
+ * "MSA (MSA-0019)" under its customer's heading) nor its whole line (half its words). "Consulting SOW 2" opening
  * SOW 1 fails.
  */
 export const wrongLinks = (links, names) => links.flatMap(({ id, text, block }) => {

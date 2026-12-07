@@ -483,14 +483,14 @@
       "tables": {
         "OrderItems": [
           [
-            "FON-ENT-USR",
+            "ENT-USR",
             "Platform, Enterprise (per user)",
             "450",
             "800.00",
             "360,000.00"
           ],
           [
-            "FON-SUP-PRM",
+            "SUP-PRM",
             "Premium support",
             "1",
             "45,000.00",
@@ -502,8 +502,8 @@
         "named customer success manager",
         "renews automatically",
         "Q-2027-0331",
-        "FON-ENT-USR",
-        "FON-SUP-PRM",
+        "ENT-USR",
+        "SUP-PRM",
         "360,000.00",
         "405,000.00",
         "1,215,000.00",
@@ -544,7 +544,7 @@
       "tables": {
         "OrderItems": [
           [
-            "FON-STD-USR",
+            "STD-USR",
             "Platform, Standard (per user)",
             "40",
             "600.00",
@@ -556,7 +556,7 @@
         "This Order Form does not renew",
         "Fontara, Inc.",
         "a Delaware corporation",
-        "FON-STD-USR",
+        "STD-USR",
         "24,000.00",
         "sales, use and similar taxes",
         "$40 per additional user per month"
