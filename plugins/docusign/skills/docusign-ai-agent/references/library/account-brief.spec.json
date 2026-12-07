@@ -45,7 +45,7 @@
     "## Answer",
     "- First line: \"<Customer>: <M> masters.\" For one master family, add its stated total: \"<Customer>: 1 master, total value <figure> (signed to date).\" Never a sum of families.",
     "- Then ONE markdown table, one row per family, with exactly these columns: | Master | Children | Total value | Next date |",
-    "  - Master: the hierarchy's name (\"Platform MSA (FON-MSA-0002)\"). Children: the members after the master, as the description lists them (\"1 order form\", \"4 bundle order forms\"). Total value: the description's \"Total value\" figure exactly as stated (\"$3.2M\"), never with its breakdown. Next date: the description's date sentence (\"Renews 02/28/2027; notice due 12/30/2026\").",
+    "  - Master: the hierarchy's name (\"Platform MSA (MSA-0002)\"). Children: the members after the master, as the description lists them (\"1 order form\", \"4 bundle order forms\"). Total value: the description's \"Total value\" figure exactly as stated (\"$3.2M\"), never with its breakdown. Next date: the description's date sentence (\"Renews 02/28/2027; notice due 12/30/2026\").",
     "  - A standalone agreement is its own row: its name, \"—\", its stated value, its end date.",
     "  - No totals row.",
     "- Then \"Due soon\": at most 3 bullets, each starting with a bold label:",
@@ -110,7 +110,7 @@
         "$3.6M",
         "Next date",
         [
-          "MSA (FON-MSA-0022)",
+          "MSA (MSA-0022)",
           "Pine Care MSA"
         ],
         "Open"
