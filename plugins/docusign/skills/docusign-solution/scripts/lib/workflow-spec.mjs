@@ -81,10 +81,20 @@ const STRIPE = { app: '3e8105e3-08a6-48cc-b63a-856954184e65', connection: 'daf3c
  * standing lab connection 'ZZ Lab · HTTP basic auth' (Shared, Username and Password). Account-bound: the app instance,
  * action and connection are this account's.
  */
-const WEB_REQUEST = { appInstanceId: '687c85a9-4ce4-4d65-9702-136137166a6d', actionInstanceId: 'f8c25998-0368-4f65-9eef-1eaa6c55caa7',
+const LAB_WEB_REQUEST = { appInstanceId: '687c85a9-4ce4-4d65-9702-136137166a6d', actionInstanceId: 'f8c25998-0368-4f65-9eef-1eaa6c55caa7',
     connection: { connectionInstanceId: '7555c6ac-cc47-4917-aa5d-876960795daa', connectionInstanceName: 'ZZ Lab · HTTP basic auth', connectionInstanceVisibility: 'shared',
         connectionInstanceCreateDate: '2026-11-04T05:51:19.999Z', connectionType: 'endUserBasicAccessAuthentication', connectionName: 'basic-auth-connection', connectionKey: 'basic-auth-connection',
         actionName: 'web-request-action', actionContract: 'custom' } };
+/**
+ * A portable package's Make a Web Request ids: placeholders, never the lab account's. The webapp's Load what Claude made
+ * (lib/webRequests.js) writes the loading account's HTTP app instance, action instance and connection over any id that is
+ * not that account's, before the import (Elevance, Test 7 2026-12-08: the lab's ids imported elsewhere could not be saved,
+ * ERR_10801, or published).
+ */
+export const WEB_REQUEST_PLACEHOLDER = { appInstanceId: '00000000-0000-4000-8000-00000000a001', actionInstanceId: '00000000-0000-4000-8000-00000000a002',
+    connection: { ...LAB_WEB_REQUEST.connection, connectionInstanceId: '00000000-0000-4000-8000-00000000a003', connectionInstanceName: 'HTTP connection (set on load)', connectionInstanceCreateDate: '' } };
+/** Headers Docusign sets itself: a step that sets one fails the definition's check (WebRequestBlockedHeader, Test 7 2026-12-08, HTTP app 1.5). */
+const RESERVED_WEB_HEADERS = ['content-type'];
 /**
  * The Workflow Builder data models registered on the account (POST …/api/maestro/v1/accounts/{id}/workflows/models;
  * the API answers no list), by concept name: each property's name and whether it is optional. Account-bound: a model
@@ -2906,6 +2916,9 @@ export function buildWorkflow(spec, o = {}) {
                 for (const [h, val] of headers)
                     if (val.includes('{{'))
                         throw new Error(`${at}: header ${h}: text, start.<name> or <form>.<field> (no {{…}} merge inside a header value)`);
+                for (const [h] of headers)
+                    if (RESERVED_WEB_HEADERS.includes(h.toLowerCase()))
+                        throw new Error(`${at}: header ${h}: Docusign sets it itself (reserved: a step that sets it does not publish); leave it out`);
                 // A value from an earlier form: `<form>.<field>`, its answer as the form step declares it (formAnswerProp). In the
                 // query, a header and the JSON body it is saved as a starting value is, by variable key (harvest B10-1).
                 const formValue = (val, where) => {
@@ -2969,6 +2982,7 @@ export function buildWorkflow(spec, o = {}) {
                         throw new Error(`${at} "as": only a GET with a response has outputs to name`);
                     sfReads.set(s.as, { stepId, outputs });
                 }
+                const WEB_REQUEST = o.webRequestConnection === 'library' || o.webRequestConnection === 'none' ? LAB_WEB_REQUEST : WEB_REQUEST_PLACEHOLDER;
                 const conn = o.webRequestConnection === 'none' ? undefined : WEB_REQUEST.connection;
                 const connectionInstances = conn ? { 'basic-auth-connection': conn.connectionInstanceId } : {};
                 saved.set(stepId, { ...(conn ? { connectionInstanceId: conn.connectionInstanceId } : {}), requestMethod: r0.method, url,
