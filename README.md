@@ -40,17 +40,17 @@ After step 1, Claude Code says **Added marketplace: demo-studio**:
 
 ![Claude Code after /plugin marketplace add headlesstestlab/docusign-demo-skills: Added marketplace: demo-studio](docs/catalogue-added.png)
 
-Step 2 shows the plugin, its version and its skills. Pick **Install for you** and press Enter:
+Step 2 installs it for you (user scope). Claude Code says **Successfully installed plugin**:
 
-![The docusign-demo-builder plugin from demo-studio, with Install for you (user scope) selected](docs/install-for-you.png)
-
-![Claude Code after /plugin install docusign-demo-builder@demo-studio: Installed docusign-demo-builder. Plugin is now active.](docs/installed.png)
+![Claude Code after /plugin install docusign-demo-builder@demo-studio: Successfully installed plugin: docusign-demo-builder@demo-studio (scope: user)](docs/installed.png)
 
 `/skills` lists them, each as `docusign-demo-builder:<skill>`:
 
 ![/skills lists the docusign-demo-builder skills, each locked by plugin](docs/skills.png)
 
-Or use the menu instead of step 2: type `/plugin`, search `docusign-demo-builder`, press Enter twice, then **Install for you**.
+Or use the menu instead of step 2: type `/plugin`, search `docusign-demo-builder`, press Enter twice, then **Install for you**:
+
+![The docusign-demo-builder plugin from demo-studio in the /plugin menu, with Install for you (user scope) selected](docs/install-for-you.png)
 
 ## Update
 
