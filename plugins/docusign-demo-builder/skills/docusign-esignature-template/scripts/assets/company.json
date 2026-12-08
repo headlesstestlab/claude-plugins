@@ -1,0 +1,10 @@
+{
+  "about": "The demo company. Configuration identifiers (names, paths, keys of folders, attributes, workflows, rules, reports, forms, profiles) never carry it: they are generic, as a real customer's are. Content (document text, parties, the cast, legal entities) is the company itself and reads it from here. scripts/check-company.ts fails on the name in an identifier of a library spec, of the lab tools, or of the compiled skills.",
+  "name": "Fontara",
+  "entities": [
+    "Fontara, Inc.",
+    "Fontara UK Ltd",
+    "Fontara Europe Ltd",
+    "Fontara GmbH"
+  ]
+}

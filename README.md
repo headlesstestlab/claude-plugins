@@ -1,6 +1,6 @@
-# Docusign demo skills for Claude Code
+# Docusign Demo Builder: Docusign demo skills for Claude
 
-A Claude Code plugin marketplace, `demo-studio`, with one plugin, `docusign`: Claude skills that design and
+A Claude Code plugin marketplace, `demo-studio`, with one plugin, Docusign Demo Builder (`docusign-demo-builder`): Claude skills that design and
 build Docusign demo assets (eSignature and document templates, web forms, Maestro workflows, CLM, AI agents and more)
 from a plain-language request. Each skill loads when a request matches its description.
 
@@ -13,13 +13,13 @@ In Claude Code, one command at a time:
 **1. Add the catalogue**
 
 ```
-/plugin marketplace add headlesstestlab/claude-plugins
+/plugin marketplace add headlesstestlab/docusign-demo-skills
 ```
 
 **2. Install**
 
 ```
-/plugin install docusign@demo-studio
+/plugin install docusign-demo-builder@demo-studio
 ```
 
 **3. Load the skills**
@@ -28,29 +28,29 @@ In Claude Code, one command at a time:
 /reload-plugins
 ```
 
-The skills show as `docusign:<skill>`. To check it is installed and see its version, run `/plugin`.
+The skills show as `docusign-demo-builder:<skill>`. To check it is installed and see its version, run `/plugin`.
 
 ### Step by step
 
 The whole install, recorded in Claude Code (90 seconds, no sound):
 
-![The install in Claude Code: start it, add the catalogue, install docusign, check it, try a prompt, update and remove](docs/install.gif)
+![The install in Claude Code: start it, add the catalogue, install docusign-demo-builder, check it, try a prompt, update and remove](docs/install.gif)
 
 After step 1, Claude Code says **Added marketplace: demo-studio**:
 
-![Claude Code after /plugin marketplace add headlesstestlab/claude-plugins: Added marketplace: demo-studio](docs/catalogue-added.png)
+![Claude Code after /plugin marketplace add headlesstestlab/docusign-demo-skills: Added marketplace: demo-studio](docs/catalogue-added.png)
 
 Step 2 shows the plugin, its version and its skills. Pick **Install for you** and press Enter:
 
-![The docusign plugin from demo-studio, with Install for you (user scope) selected](docs/install-for-you.png)
+![The docusign-demo-builder plugin from demo-studio, with Install for you (user scope) selected](docs/install-for-you.png)
 
-![Claude Code after /plugin install docusign@demo-studio: Installed docusign. Plugin is now active.](docs/installed.png)
+![Claude Code after /plugin install docusign-demo-builder@demo-studio: Installed docusign-demo-builder. Plugin is now active.](docs/installed.png)
 
-`/skills` lists them, each as `docusign:<skill>`:
+`/skills` lists them, each as `docusign-demo-builder:<skill>`:
 
-![/skills lists the docusign skills, each locked by plugin](docs/skills.png)
+![/skills lists the docusign-demo-builder skills, each locked by plugin](docs/skills.png)
 
-Or use the menu instead of step 2: type `/plugin`, search `docusign`, press Enter twice, then **Install for you**.
+Or use the menu instead of step 2: type `/plugin`, search `docusign-demo-builder`, press Enter twice, then **Install for you**.
 
 ## Update
 
@@ -70,7 +70,7 @@ A new version is published here when the skills change. To get it:
 
 ![Claude Code after /plugin marketplace update demo-studio: Updated 1 marketplace, then Reloaded: 1 plugin](docs/update.png)
 
-To remove it: `/plugin uninstall docusign@demo-studio`.
+To remove it: `/plugin uninstall docusign-demo-builder@demo-studio`.
 
 ## Notes
 
