@@ -1,7 +1,7 @@
 {
   "id": "fontara-generated-order-approval",
   "name": "Generated Order Approval",
-  "description": "Launched by the Fontara Platform Order Form document generation configuration. It files the generated order's attributes (Agreement Profile: Order Form, Sales, the Fontara entity, the customer, the currency; Contract Process: Draft, the order number), then runs the same Escalation-matrix approvals (the child workflow Escalation matrix approvals), negotiation and signature as Contract Request to Execution, reading the routing answers from the form (Params ▸ TemplateFieldData). The customer signs first, then Fontara's signer; when both have signed, Status is Executed. The generated document is renamed '<customer> Order Form <order number>.docx' and moved to Contracts/Sales. When a counterparty redline changes a term the matrix routes on, the Deal Desk picks the term (Terms changed: route again) and the contract goes back to In Review and through the approvals again. A step that fails ends the run as Failed and CLM emails the person who started it. After filing, the run sets CLM's standard agreement attributes from the form (the owner 11-21): Find Party (Customer Legal Name), check-out, Edit CLM Agreement Attributes (Type Order Form, Party, Effective = Order Effective Date, Expiration = effective + term − 1 day, Value = Total Order Value, Payment Duration), cancel the check-out, and Update Document Keywords writes a one-line summary as the document's Description. A party that is not on the site leaves Party empty; a failing step goes on to naming the document, so the deal never stops on it.",
+  "description": "Launched by the Fontara Platform Order Form document generation configuration. It files the generated order's attributes (Agreement Profile: Order Form, Sales, the Fontara entity, the customer, the currency; Contract Process: Draft, the order number), then runs the same Escalation-matrix approvals (the child workflow Escalation matrix approvals), negotiation and signature as Contract Request to Execution, reading the routing answers from the form (Params ▸ TemplateFieldData). The customer signs first, then Fontara's signer; when both have signed, Status is Executed. The generated document is renamed '<customer> Order Form <order number>.docx' and moved to Contracts/Sales. When a counterparty redline changes a term the matrix routes on, the Deal Desk picks the term (Terms changed: route again) and the contract goes back to In Review and through the approvals again. A step that fails ends the run as Failed and CLM emails the person who started it. After filing, the run sets CLM's standard agreement attributes from the form (the owner 11-21): Find Party (Customer Legal Name), else Add Party, check-out, Edit CLM Agreement Attributes (Type Order Form, Party, Effective = Order Effective Date, Expiration = effective + term − 1 day, Value = Total Order Value, Payment Duration), cancel the check-out, and Update Document Keywords writes a one-line summary as the document's Description. A party that is not on the site is added (Add Party) and linked; a failing step goes on to naming the document, so the deal never stops on it.",
   "variables": [
     {
       "name": "DealValue",
@@ -43,6 +43,11 @@
     {
       "name": "FilingFolder",
       "type": "folder"
+    },
+    {
+      "name": "FillClmVersion",
+      "type": "text",
+      "description": "3"
     }
   ],
   "paramsSchema": "<Params><Documents><Document><Id/><Name/></Document></Documents><TemplateFieldData><Customer_Legal_Name/><Legal_Entity/><Order_Number/><Total_Order_Value/><Payment_Terms_Days/><Covered_by_an_Existing_DPA/><Triage_Verdict/><Side/><Customer_Signer_Name/><Customer_Signer_Email/><Company_Signer_Name/><Company_Signer_Email/><Customer_Termination_for_Convenience/></TemplateFieldData></Params>",
@@ -136,7 +141,18 @@
       "output": "Party",
       "on": {
         "match": "stdLock",
-        "noMatch": "stdLock",
+        "noMatch": "stdAddParty",
+        "failure": "stdAddParty"
+      }
+    },
+    {
+      "id": "stdAddParty",
+      "name": "Add the party",
+      "kind": "addParty",
+      "partyName": "<%#XmlVariables.Params.TemplateFieldData.Customer_Legal_Name%>",
+      "output": "Party",
+      "on": {
+        "success": "stdLock",
         "failure": "stdLock"
       }
     },

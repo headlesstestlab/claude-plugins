@@ -1,7 +1,7 @@
 {
   "id": "fontara-generated-msa-approval",
   "name": "Generated MSA Approval",
-  "description": "Launched by the Fontara Master Services Agreement document generation configuration: files the attributes (Agreement Profile: Master Service Agreement, Sales, the Fontara entity, the customer, the currency; Contract Process: Draft, the agreement number), renames the document '<customer> Master Services Agreement <number>.docx' and moves it to Contracts/Sales, then runs the Escalation-matrix approvals (the child workflow Escalation matrix approvals), negotiation (with Terms changed: route again) and signature as Contract Request to Execution. The customer signs first, then Fontara's signer. A step that fails ends the run as Failed and CLM emails the person who started it. After filing, the run sets CLM's standard agreement attributes from the form (the owner 11-21): Find Party (Customer Legal Name), check-out, Edit CLM Agreement Attributes (Type Master Service Agreement, Party, Effective, Expiration = effective + initial term − 1 day, Value = Total Contract Value, Payment Duration, Renewal Term 12 months, Termination and Renewal Notice 90 days: the MSA's standard renewal clause), cancel the check-out, and Update Document Keywords writes a one-line summary as the document's Description. A failing step goes on to naming the document.",
+  "description": "Launched by the Fontara Master Services Agreement document generation configuration: files the attributes (Agreement Profile: Master Service Agreement, Sales, the Fontara entity, the customer, the currency; Contract Process: Draft, the agreement number), renames the document '<customer> Master Services Agreement <number>.docx' and moves it to Contracts/Sales, then runs the Escalation-matrix approvals (the child workflow Escalation matrix approvals), negotiation (with Terms changed: route again) and signature as Contract Request to Execution. The customer signs first, then Fontara's signer. A step that fails ends the run as Failed and CLM emails the person who started it. After filing, the run sets CLM's standard agreement attributes from the form (the owner 11-21): Find Party (Customer Legal Name), else Add Party, check-out, Edit CLM Agreement Attributes (Type Master Service Agreement, Party, Effective, Expiration = effective + initial term − 1 day, Value = Total Contract Value, Payment Duration, Renewal Term 12 months, Termination and Renewal Notice 90 days: the MSA's standard renewal clause), cancel the check-out, and Update Document Keywords writes a one-line summary as the document's Description. A failing step goes on to naming the document.",
   "variables": [
     {
       "name": "DealValue",
@@ -43,6 +43,11 @@
     {
       "name": "FilingFolder",
       "type": "folder"
+    },
+    {
+      "name": "FillClmVersion",
+      "type": "text",
+      "description": "3"
     }
   ],
   "paramsSchema": "<Params><Documents><Document><Id/><Name/></Document></Documents><TemplateFieldData><Customer_Legal_Name/><Legal_Entity/><Agreement_Number/><Total_Contract_Value/><Payment_Terms_Days/><Covered_by_an_Existing_DPA/><Triage_Verdict/><Side/><Customer_Signer_Name/><Customer_Signer_Email/><Company_Signer_Name/><Company_Signer_Email/></TemplateFieldData></Params>",
@@ -136,7 +141,18 @@
       "output": "Party",
       "on": {
         "match": "stdLock",
-        "noMatch": "stdLock",
+        "noMatch": "stdAddParty",
+        "failure": "stdAddParty"
+      }
+    },
+    {
+      "id": "stdAddParty",
+      "name": "Add the party",
+      "kind": "addParty",
+      "partyName": "<%#XmlVariables.Params.TemplateFieldData.Customer_Legal_Name%>",
+      "output": "Party",
+      "on": {
+        "success": "stdLock",
         "failure": "stdLock"
       }
     },
@@ -171,7 +187,7 @@
         "paymentTerms": "Yes",
         "limitationOfLiability": "Yes",
         "indemnity": "Yes",
-        "assignable": "Yes"
+        "assignable": "No"
       },
       "on": {
         "success": "stdUnlock",

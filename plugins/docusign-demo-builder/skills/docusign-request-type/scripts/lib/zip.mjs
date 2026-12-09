@@ -29,11 +29,22 @@ function crc32(buf) {
         c = CRC_TABLE[(c ^ byte) & 0xff] ^ (c >>> 8);
     return (c ^ -1) >>> 0;
 }
+/**
+ * The zone an archive's clock is written in. A DOS date has no zone, so it used to be the MACHINE's
+ * zone: the same build on a laptop outside Los Angeles wrote different bytes into every ZIP and DOCX,
+ * every template hash moved, and the verification reports stopped matching (agent-inbox #100,
+ * 2026-12-09). Pinned to the zone every committed archive was written in, so their bytes stay.
+ */
+const ZIP_CLOCK = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Los_Angeles', hourCycle: 'h23',
+    year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric',
+});
 /** MS-DOS date/time, which is what the format stores. Second precision, 1980 epoch. */
 function dosDateTime(d) {
+    const p = Object.fromEntries(ZIP_CLOCK.formatToParts(d).map((x) => [x.type, Number(x.value)]));
     return {
-        date: ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate(),
-        time: (d.getHours() << 11) | (d.getMinutes() << 5) | Math.floor(d.getSeconds() / 2),
+        date: ((p.year - 1980) << 9) | (p.month << 5) | p.day,
+        time: (p.hour << 11) | (p.minute << 5) | Math.floor(p.second / 2),
     };
 }
 export function makeZip(entries, when = new Date()) {

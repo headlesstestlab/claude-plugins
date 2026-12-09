@@ -1,13 +1,18 @@
 {
   "id": "fontara-import-agreement-dates",
   "name": "Import agreement dates",
-  "description": "Migration of the agreement register's dates into CLM's agreement attributes (standalone CLM sites, where CLM is the system of record). Started once per executed document by the agreements webapp's CLM load through the public API (POST /v2/{account}/workflows) with Params read from the register: the run is named 'Import dates - <file>', Find Party links the counterparty when the site has it as a party, the document is checked out while Edit CLM Agreement Attributes sets the agreement type, effective and expiration dates, value and the renewal term (months) and the renewal notice (days) as both Renewal Notice Period and Termination Notice: CLM keeps the Renewal Term only with a Termination Notice, and computes the Termination Notice Date the 'Agreements Approaching Renewal' report lists, then the check-out is cancelled (no new version). CLM Agreement Details is a system attribute group: the REST API cannot write it, this step can. A document that cannot be checked out (one out for signature is checked out by the system) still gets the attributes, without the check-out (OF-0302 on Fontara, 2026-11-21). Since 2026-11-21 (clm-missing-attributes) it also sets Payment Duration (days) and CLM's Yes/No clause fields (Payment Terms, Payment Late Fees, Limitation of Liability, Indemnity, Assignable, Termination Cause, Termination Convenience) from the document's own text: one decision per clause field after the dates (a value left empty keeps what the document has; an Edit CLM Agreement Attributes step that sets some fields keeps the others, Test 4 lab run c7a2cc05).",
-  "paramsSchema": "<Params><Documents><Document><Id/><Name/></Document></Documents><FileName/><PartyName/><DocumentType/><EffectiveDate/><ExpirationDate/><Value/><RenewalTermCount/><RenewalNoticeCount/><PaymentDurationCount/><PaymentTerms/><PaymentLateFees/><LimitationOfLiability/><Indemnity/><Assignable/><TerminationCause/><TerminationConvenience/></Params>",
+  "description": "Migration of the agreement register's dates into CLM's agreement attributes (standalone CLM sites, where CLM is the system of record). Started once per executed document by the agreements webapp's CLM load through the public API (POST /v2/{account}/workflows) with Params read from the register: the run is named 'Import dates - <file>', Find Party links the counterparty, and when the site has no such party Add Party creates it first (no PartyName: no party; starter v2, the owner 12-09 phase 1, proven in clm-auto-setup MATRIX.md), the document is checked out while Edit CLM Agreement Attributes sets the agreement type, Requested By (RequestedBy), effective and expiration dates, value and the renewal term (months) and the renewal notice (days) as both Renewal Notice Period and Termination Notice: CLM keeps the Renewal Term only with a Termination Notice, and computes the Termination Notice Date the 'Agreements Approaching Renewal' report lists, then the check-out is cancelled (no new version). CLM Agreement Details is a system attribute group: the REST API cannot write it, this step can. A document that cannot be checked out (one out for signature is checked out by the system) still gets the attributes, without the check-out (OF-0302 on Fontara, 2026-11-21). Since 2026-11-21 (clm-missing-attributes) it also sets Payment Duration (days) and CLM's Yes/No clause fields (Payment Terms, Payment Late Fees, Limitation of Liability, Indemnity, Assignable, Termination Cause, Termination Convenience) from the document's own text: one decision per clause field after the dates (a value left empty keeps what the document has; an Edit CLM Agreement Attributes step that sets some fields keeps the others, Test 4 lab run c7a2cc05).",
+  "paramsSchema": "<Params><Documents><Document><Id/><Name/></Document></Documents><FileName/><PartyName/><DocumentType/><EffectiveDate/><ExpirationDate/><Value/><RenewalTermCount/><RenewalNoticeCount/><PaymentDurationCount/><PaymentTerms/><PaymentLateFees/><LimitationOfLiability/><Indemnity/><Assignable/><TerminationCause/><TerminationConvenience/><RequestedBy/></Params>",
   "variables": [
     {
       "name": "Party",
       "type": "xml",
       "schema": "<Parties><CLMPartyData><CLMPartyId/><ExternalId/><Name/><BusinessContactName/><BusinessType/><Source/></CLMPartyData></Parties>"
+    },
+    {
+      "name": "FillClmVersion",
+      "type": "text",
+      "description": "3"
     }
   ],
   "steps": [
@@ -17,8 +22,22 @@
       "kind": "setWorkflowProcessName",
       "processName": "Import dates - <%#XmlVariables.Params.FileName%>",
       "on": {
-        "success": "party",
+        "success": "hasParty",
         "failure": "failName"
+      }
+    },
+    {
+      "id": "hasParty",
+      "name": "Party named?",
+      "kind": "rule",
+      "condition": {
+        "left": "<%#XmlVariables.Params.PartyName%>",
+        "op": "notEquals",
+        "right": ""
+      },
+      "on": {
+        "true": "party",
+        "false": "lock"
       }
     },
     {
@@ -29,8 +48,19 @@
       "output": "Party",
       "on": {
         "match": "lock",
-        "noMatch": "lock",
-        "failure": "lock"
+        "noMatch": "addParty",
+        "failure": "addParty"
+      }
+    },
+    {
+      "id": "addParty",
+      "name": "Add the party",
+      "kind": "addParty",
+      "partyName": "<%#XmlVariables.Params.PartyName%>",
+      "output": "Party",
+      "on": {
+        "success": "lock",
+        "failure": "failAddParty"
       }
     },
     {
@@ -60,7 +90,8 @@
         "noticePeriodCount": "<%#XmlVariables.Params.RenewalNoticeCount%>",
         "noticePeriodUnit": "Days",
         "paymentDurationCount": "<%#XmlVariables.Params.PaymentDurationCount%>",
-        "paymentDurationUnit": "Days"
+        "paymentDurationUnit": "Days",
+        "requestorName": "<%#XmlVariables.Params.RequestedBy%>"
       },
       "on": {
         "success": "unlock",
@@ -84,7 +115,8 @@
         "noticePeriodCount": "<%#XmlVariables.Params.RenewalNoticeCount%>",
         "noticePeriodUnit": "Days",
         "paymentDurationCount": "<%#XmlVariables.Params.PaymentDurationCount%>",
-        "paymentDurationUnit": "Days"
+        "paymentDurationUnit": "Days",
+        "requestorName": "<%#XmlVariables.Params.RequestedBy%>"
       },
       "on": {
         "success": "clause1",
@@ -387,6 +419,13 @@
       "kind": "logger",
       "message": "Failed: Check Out Document Cancellation",
       "next": "finish"
+    },
+    {
+      "id": "failAddParty",
+      "name": "Failed: Add Party",
+      "kind": "logger",
+      "message": "Failed: Add Party <%#XmlVariables.Params.PartyName%>",
+      "next": "lock"
     },
     {
       "id": "finish",

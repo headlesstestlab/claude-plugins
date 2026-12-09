@@ -2,7 +2,7 @@
 name: docusign-solution
 description: Plans and builds a complete Docusign solution from a short business-process description - the full set of uploadable files (Workflow Builder workflows, web forms, Agreement Desk request types, document templates, eSignature templates, AI agents, CLM workflows, CLM doc-gen forms and eForms) with the upload order, the upload path per file, the account prerequisites and an honest list of what cannot be built. Use it when the request needs more than one kind of asset, which is most business processes - a document filled with per-deal data (names, amounts, terms) and sent for signature, anything started from Salesforce, HubSpot, an ERP, a form, a request, a schedule or an event that also needs its document or form built, approvals plus an agreement, an AI step - a demo build, or whether Docusign can do a process at all. When unsure whether one asset is enough, use this skill; it hands single assets to the per-asset skills. Not for a request that clearly asks for one asset only - use that docusign-* skill.
 metadata:
-  version: "v2026.12.08"
+  version: "v2026.12.09"
 ---
 
 # Docusign solution builder
@@ -215,7 +215,7 @@ Write each line the user reads (this block, a question, an error) to `references
 5. **End your reply with this block**, filled in (keep all three places unless you are sure which surface you are on):
 
    **Your bundle:** `<customer>-<process>-bundle.zip` — download it from the file card above (Claude app/chat) · it's in `<folder>` (Cowork) · `<absolute path>` (Claude Code).
-   **Next:** Demo Hydrator ▸ Build with Claude ▸ Load what Claude made, drop the .zip.
+   **Next:** [Open Load what Claude made in Demo Hydrator](https://agreements-webapp.onrender.com/#/claude-skills?tab=load) and drop the .zip there.
 
 ## Files
 - `scripts/compile.mjs`: manifest + project folder → bundle `.zip`, with every check (and the ACCOUNT SETTING lines).

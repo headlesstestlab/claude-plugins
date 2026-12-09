@@ -1,0 +1,192 @@
+{
+  "id": "starter-third-party-paper-intake",
+  "name": "Third-party paper intake",
+  "description": "CLM site starter (company-neutral). Started by the eForm 'Third-party paper intake' (Routing > Set Workflow; submit folder /Intake/Inbound paper): reads the form's answers (counterparty, agreement type, line of business), finds the attached paper (the eForm's attachment), files it in /In negotiation/<counterparty> (made if missing), sets Agreement Profile (Agreement Type, Line of Business, Counterparty) and Contract Process Status 'In Review' (never Executed, so on a CLM with IAM site it stays In progress), then Legal reviews it: approved -> In Negotiation, rejected -> Draft. The vendor-paper story's 'Vendor paper review' is not reused: it needs the site's Docusign AI mapping, the buy-side clause library, DPA Status / Approval Status fields the starter lacks, five task groups and a smart rule that arrives Invalid. Task groups by name (portable).",
+  "paramsSchema": "<Params><Documents><Document><Id/><Name/><CustomFormFields><Counterparty/><AgreementType/><LineOfBusiness/><Notes/></CustomFormFields></Document></Documents></Params>",
+  "taskGroupsByName": true,
+  "variables": [
+    "Counterparty",
+    {
+      "name": "Paper",
+      "type": "document"
+    },
+    {
+      "name": "Filed",
+      "type": "folder"
+    },
+    {
+      "name": "FillClmVersion",
+      "type": "text",
+      "description": "3"
+    }
+  ],
+  "steps": [
+    {
+      "id": "read",
+      "name": "Read the form",
+      "kind": "setVariable",
+      "set": {
+        "Counterparty": "<%#XmlVariables.Params.Documents.Document.CustomFormFields.Counterparty%>"
+      },
+      "next": "name"
+    },
+    {
+      "id": "name",
+      "name": "Name the run",
+      "kind": "setWorkflowProcessName",
+      "processName": "Third-party paper - <%#Variable.Counterparty%>",
+      "on": {
+        "success": "paper",
+        "failure": "paper"
+      }
+    },
+    {
+      "id": "paper",
+      "name": "Find their paper",
+      "kind": "findAttachments",
+      "documents": "params",
+      "output": "Paper",
+      "on": {
+        "hasAttachments": "folder",
+        "noAttachments": "logNoPaper",
+        "failure": "logFailed"
+      }
+    },
+    {
+      "id": "folder",
+      "name": "Counterparty folder",
+      "kind": "createFolder",
+      "folderName": "<%#Variable.Counterparty%>",
+      "parent": {
+        "path": "/In negotiation"
+      },
+      "reuse": true,
+      "output": "Filed",
+      "on": {
+        "success": "file",
+        "failure": "logFailed"
+      }
+    },
+    {
+      "id": "file",
+      "name": "File the paper",
+      "kind": "copyOrMoveDocument",
+      "action": "move",
+      "documents": {
+        "var": "Paper"
+      },
+      "folder": {
+        "var": "Filed"
+      },
+      "on": {
+        "success": "profile",
+        "failure": "logFailed"
+      }
+    },
+    {
+      "id": "profile",
+      "name": "Classify: In Review",
+      "kind": "updateMetadata",
+      "documents": {
+        "var": "Paper"
+      },
+      "set": [
+        {
+          "attribute": "Agreement Profile.Agreement Type",
+          "value": "<%#XmlVariables.Params.Documents.Document.CustomFormFields.AgreementType%>"
+        },
+        {
+          "attribute": "Agreement Profile.Line of Business",
+          "value": "<%#XmlVariables.Params.Documents.Document.CustomFormFields.LineOfBusiness%>"
+        },
+        {
+          "attribute": "Agreement Profile.Counterparty",
+          "value": "<%#Variable.Counterparty%>"
+        },
+        {
+          "attribute": "Contract Process.Status",
+          "value": "In Review"
+        }
+      ],
+      "on": {
+        "success": "review",
+        "failure": "logFailed"
+      }
+    },
+    {
+      "id": "review",
+      "name": "Legal review",
+      "kind": "approve",
+      "assignee": {
+        "taskGroup": "Legal"
+      },
+      "documents": {
+        "var": "Paper"
+      },
+      "displayName": "Review their paper: <%#Variable.Counterparty%>",
+      "stage": "Review",
+      "subject": "Third-party paper to review",
+      "instructions": "<%#Variable.Counterparty%> sent their own paper. Notes from the requester: <%#XmlVariables.Params.Documents.Document.CustomFormFields.Notes%>. Review it: approve to negotiate, or reject with a comment.",
+      "comments": "Yes",
+      "on": {
+        "approved": "negotiate",
+        "rejected": "rejected"
+      }
+    },
+    {
+      "id": "negotiate",
+      "name": "Mark In Negotiation",
+      "kind": "updateMetadata",
+      "documents": {
+        "var": "Paper"
+      },
+      "set": [
+        {
+          "attribute": "Contract Process.Status",
+          "value": "In Negotiation"
+        }
+      ],
+      "on": {
+        "success": "finish",
+        "failure": "logFailed"
+      }
+    },
+    {
+      "id": "rejected",
+      "name": "Back to Draft",
+      "kind": "updateMetadata",
+      "documents": {
+        "var": "Paper"
+      },
+      "set": [
+        {
+          "attribute": "Contract Process.Status",
+          "value": "Draft"
+        }
+      ],
+      "on": {
+        "success": "finish",
+        "failure": "logFailed"
+      }
+    },
+    {
+      "id": "logNoPaper",
+      "name": "Log no paper",
+      "kind": "logger",
+      "message": "No attachment on the form",
+      "next": "finish"
+    },
+    {
+      "id": "logFailed",
+      "name": "Log failure",
+      "kind": "logger",
+      "message": "A step failed",
+      "next": "finish"
+    },
+    {
+      "id": "finish",
+      "name": "Finish",
+      "kind": "finish"
+    }
+  ]
+}

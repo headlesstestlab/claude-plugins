@@ -1,0 +1,73 @@
+{
+  "id": "starter-third-party-paper",
+  "name": "Third-party paper intake",
+  "description": "Got a contract on the other side's paper? Attach it, name the counterparty and say what it is. Legal gets a review task and the paper is filed under In negotiation.",
+  "submitFolder": "Intake/Inbound paper",
+  "workflow": "Third-party paper intake",
+  "sections": [
+    {
+      "title": "Their paper",
+      "fields": [
+        {
+          "kind": "attachment",
+          "label": "Their draft",
+          "count": 1,
+          "required": true,
+          "help": "Word or PDF."
+        }
+      ]
+    },
+    {
+      "title": "About it",
+      "fields": [
+        {
+          "kind": "text",
+          "id": "Counterparty",
+          "label": "Counterparty legal name",
+          "required": true
+        },
+        {
+          "kind": "select",
+          "id": "AgreementType",
+          "label": "What did they send?",
+          "required": true,
+          "options": [
+            "Master Service Agreement",
+            "Statement Of Work",
+            "Non-Disclosure Agreement",
+            "Services Agreement",
+            "Order Form",
+            "Subscription",
+            "Amendment",
+            "Change Order",
+            "Privacy and Security",
+            "Purchase Order",
+            "Supply / Distribution",
+            "Lease",
+            "Engagement Letter",
+            "Miscellaneous"
+          ]
+        },
+        {
+          "kind": "select",
+          "id": "LineOfBusiness",
+          "label": "Line of business",
+          "required": true,
+          "options": [
+            "Sales",
+            "Procurement",
+            "Partners",
+            "Corporate and Legal",
+            "Real Estate",
+            "Human Resources"
+          ]
+        },
+        {
+          "kind": "textarea",
+          "id": "Notes",
+          "label": "Anything Legal should know"
+        }
+      ]
+    }
+  ]
+}

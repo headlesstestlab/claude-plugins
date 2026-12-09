@@ -2,7 +2,7 @@
 name: docusign-document-template
 description: Builds a Docusign document template, the generated-agreement kind (Templates ▸ Document Templates, Agreement Template Builder), as an importable .zip - NDAs, MSAs, SOWs, offers, leases, order forms and proposals with merge fields, conditional clauses, line-item tables, formulas and signer fields, with optional upload in the user's signed-in browser. Use it when someone asks only for the template - create, draft or convert a doc-gen template, a table of pasted rows, or rework one downloaded with Download ▸ Zip. Not when the request also says who signs in what order, who sends it, or what starts it - a generated document is sent by a workflow, so use docusign-solution. For Gen for Salesforce use docusign-gen-salesforce; for CLM Doc Gen use docusign-clm.
 metadata:
-  version: "v2026.12.06.2"
+  version: "v2026.12.09"
 ---
 
 # Docusign document template builder
@@ -124,7 +124,7 @@ Write each line the user reads (this block, a question, an error) to `references
 3. **End your reply with this block**, filled in (keep all three places unless you are sure which surface you are on):
 
    **Your template:** `<customer>-<document>-template.zip` — download it from the file card above (Claude app/chat) · it's in `<folder>` (Cowork) · `<absolute path>` (Claude Code).
-   **Next:** Demo Hydrator ▸ Build with Claude ▸ Load what Claude made, drop the .zip (or in Docusign: Templates ▸ Document Templates ▸ Create New).
+   **Next:** [Open Load what Claude made in Demo Hydrator](https://agreements-webapp.onrender.com/#/claude-skills?tab=load) and drop the .zip there (or in Docusign: Templates ▸ Document Templates ▸ Create New).
 
 ## Files
 - `scripts/compile.mjs`: spec to `.zip`, or `--inspect` an export.

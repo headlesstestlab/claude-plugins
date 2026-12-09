@@ -1,7 +1,7 @@
 {
   "id": "fontara-nda-request",
   "name": "NDA Request",
-  "description": "Launched by the Fontara Mutual NDA document generation configuration. Fontara's standard mutual NDA needs no approval (the NDA playbook's green position): the workflow files its attributes (Non-Disclosure Agreement, Legal, the Fontara entity, the counterparty; Status In Negotiation), the Deal Desk edits it for a counterparty redline or sends it, the counterparty signs and then the general counsel, and Status becomes Executed. The generated document is renamed '<counterparty> Mutual NDA.docx' and moved to Contracts/Legal. After filing, the run sets CLM's standard agreement attributes from the form (the owner 11-21): Find Party (Counterparty Legal Name), check-out, Edit CLM Agreement Attributes (Type Nondisclosure Agreement, Party, Effective, Expiration = effective + 24 months − 1 day), cancel the check-out, and Update Document Keywords writes a one-line summary as the Description. A failing step goes on to naming the document.",
+  "description": "Launched by the Fontara Mutual NDA document generation configuration. Fontara's standard mutual NDA needs no approval (the NDA playbook's green position): the workflow files its attributes (Non-Disclosure Agreement, Legal, the Fontara entity, the counterparty; Status In Negotiation), the Deal Desk edits it for a counterparty redline or sends it, the counterparty signs and then the general counsel, and Status becomes Executed. The generated document is renamed '<counterparty> Mutual NDA.docx' and moved to Contracts/Legal. After filing, the run sets CLM's standard agreement attributes from the form (the owner 11-21): Find Party (Counterparty Legal Name), else Add Party, check-out, Edit CLM Agreement Attributes (Type Nondisclosure Agreement, Party, Effective, Expiration = effective + 24 months − 1 day), cancel the check-out, and Update Document Keywords writes a one-line summary as the Description. A failing step goes on to naming the document.",
   "variables": [
     "SignerEmail",
     "SignerName",
@@ -18,6 +18,11 @@
     {
       "name": "FilingFolder",
       "type": "folder"
+    },
+    {
+      "name": "FillClmVersion",
+      "type": "text",
+      "description": "3"
     }
   ],
   "paramsSchema": "<Params><Documents><Document><Id/><Name/></Document></Documents><TemplateFieldData><Counterparty_Legal_Name/><Legal_Entity/><Counterparty_Signer_Name/><Counterparty_Signer_Email/></TemplateFieldData></Params>",
@@ -101,7 +106,18 @@
       "output": "Party",
       "on": {
         "match": "stdLock",
-        "noMatch": "stdLock",
+        "noMatch": "stdAddParty",
+        "failure": "stdAddParty"
+      }
+    },
+    {
+      "id": "stdAddParty",
+      "name": "Add the party",
+      "kind": "addParty",
+      "partyName": "<%#XmlVariables.Params.TemplateFieldData.Counterparty_Legal_Name%>",
+      "output": "Party",
+      "on": {
+        "success": "stdLock",
         "failure": "stdLock"
       }
     },

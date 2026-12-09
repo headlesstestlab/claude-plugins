@@ -1,0 +1,219 @@
+{
+  "id": "starter-generated-draft",
+  "name": "Generated draft review",
+  "description": "CLM site starter (company-neutral). Launched by the starter's six Document Generation configurations (Standard Mutual NDA, MSA, SOW, Order Form, Amendment, Offer Letter). Reads the form's hidden fields (Agreement Type, Line of Business, Filing Folder, Needs Approval) and the counterparty (or the candidate on an offer letter); files the draft's attributes (Agreement Profile: type, line of business, legal entity, counterparty; Contract Process: Status Draft, Contract Number from the form), names it '<counterparty> <Document Title>.docx' and files it in <Filing Folder>/<counterparty> (made if missing), then, where the form says Needs Approval = Yes, Legal approves it: approved -> In Negotiation, rejected -> stays Draft. Without approval the draft is marked In Negotiation. Never Executed, so a CLM with IAM site keeps it In progress. Task groups by name (portable).",
+  "paramsSchema": "<Params><Documents><Document><Id/><Name/></Document></Documents><TemplateFieldData><Counterparty_Legal_Name/><Candidate_Name/><Legal_Entity/><Contract_Owner/><Agreement_Type/><Line_of_Business/><Filing_Folder/><Needs_Approval/><Document_Title/><Agreement_Number/><SOW_Number/><Order_Number/><Amendment_Number/></TemplateFieldData></Params>",
+  "taskGroupsByName": true,
+  "variables": [
+    "Counterparty",
+    "ContractNumber",
+    {
+      "name": "Filed",
+      "type": "folder"
+    },
+    {
+      "name": "FillClmVersion",
+      "type": "text",
+      "description": "3"
+    }
+  ],
+  "steps": [
+    {
+      "id": "read",
+      "name": "Read the form",
+      "kind": "setVariable",
+      "set": {
+        "Counterparty": {
+          "code": "var c = Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.Counterparty_Legal_Name\")).Trim();\nif (c != \"\") return c;\nreturn Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.Candidate_Name\")).Trim();"
+        },
+        "ContractNumber": {
+          "code": "foreach (var n in new[] { \"Agreement_Number\", \"SOW_Number\", \"Order_Number\", \"Amendment_Number\" }) { var v = Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + n)).Trim(); if (v != \"\") return v; }\nreturn \"\";"
+        }
+      },
+      "next": "name"
+    },
+    {
+      "id": "name",
+      "name": "Name the run",
+      "kind": "setWorkflowProcessName",
+      "processName": "Generated draft - <%#Variable.Counterparty%>",
+      "on": {
+        "success": "profile",
+        "failure": "profile"
+      }
+    },
+    {
+      "id": "profile",
+      "name": "File the attributes",
+      "kind": "updateMetadata",
+      "set": [
+        {
+          "attribute": "Agreement Profile.Line of Business",
+          "value": "<%#XmlVariables.Params.TemplateFieldData.Line_of_Business%>"
+        },
+        {
+          "attribute": "Agreement Profile.Legal Entity",
+          "value": "<%#XmlVariables.Params.TemplateFieldData.Legal_Entity%>"
+        },
+        {
+          "attribute": "Agreement Profile.Counterparty",
+          "value": "<%#Variable.Counterparty%>"
+        },
+        {
+          "attribute": "Contract Process.Status",
+          "value": "Draft"
+        },
+        {
+          "attribute": "Contract Process.Contract Number",
+          "value": "<%#Variable.ContractNumber%>"
+        }
+      ],
+      "on": {
+        "success": "hasType",
+        "failure": "logFailed"
+      }
+    },
+    {
+      "id": "hasType",
+      "name": "Has an agreement type?",
+      "kind": "rule",
+      "condition": {
+        "left": "<%#XmlVariables.Params.TemplateFieldData.Agreement_Type%>",
+        "op": "notEquals",
+        "right": ""
+      },
+      "on": {
+        "true": "type",
+        "false": "owner"
+      }
+    },
+    {
+      "id": "type",
+      "name": "File the agreement type",
+      "kind": "updateMetadata",
+      "set": [
+        {
+          "attribute": "Agreement Profile.Agreement Type",
+          "value": "<%#XmlVariables.Params.TemplateFieldData.Agreement_Type%>"
+        }
+      ],
+      "on": {
+        "success": "owner",
+        "failure": "owner"
+      }
+    },
+    {
+      "id": "owner",
+      "name": "Describe it",
+      "kind": "updateDocumentKeywords",
+      "keywords": "Generated draft. Contract owner: <%#XmlVariables.Params.TemplateFieldData.Contract_Owner%>",
+      "on": {
+        "success": "rename",
+        "failure": "rename"
+      }
+    },
+    {
+      "id": "rename",
+      "name": "Name the draft",
+      "kind": "renameDocument",
+      "newName": "<%#Variable.Counterparty%> <%#XmlVariables.Params.TemplateFieldData.Document_Title%>.docx",
+      "on": {
+        "success": "folder",
+        "failure": "folder"
+      }
+    },
+    {
+      "id": "folder",
+      "name": "Counterparty folder",
+      "kind": "createFolder",
+      "folderName": "<%#Variable.Counterparty%>",
+      "parent": {
+        "path": "/<%#XmlVariables.Params.TemplateFieldData.Filing_Folder%>"
+      },
+      "reuse": true,
+      "output": "Filed",
+      "on": {
+        "success": "file",
+        "failure": "logFailed"
+      }
+    },
+    {
+      "id": "file",
+      "name": "File the draft",
+      "kind": "copyOrMoveDocument",
+      "action": "move",
+      "folder": {
+        "var": "Filed"
+      },
+      "on": {
+        "success": "needsApproval",
+        "failure": "logFailed"
+      }
+    },
+    {
+      "id": "needsApproval",
+      "name": "Needs approval?",
+      "kind": "rule",
+      "condition": {
+        "left": "<%#XmlVariables.Params.TemplateFieldData.Needs_Approval%>",
+        "op": "equals",
+        "right": "Yes"
+      },
+      "on": {
+        "true": "review",
+        "false": "approved"
+      }
+    },
+    {
+      "id": "review",
+      "name": "Legal approval",
+      "kind": "approve",
+      "assignee": {
+        "taskGroup": "Legal"
+      },
+      "displayName": "Approve: <%#XmlVariables.Params.Documents.Document.Name%>",
+      "stage": "Review",
+      "subject": "Generated draft to approve",
+      "instructions": "A draft generated from one of our standard templates. Check the positions picked and approve, or reject with a comment.",
+      "comments": "Yes",
+      "on": {
+        "approved": "approved",
+        "rejected": "logRejected"
+      }
+    },
+    {
+      "id": "approved",
+      "name": "Mark In Negotiation",
+      "kind": "updateMetadata",
+      "set": [
+        {
+          "attribute": "Contract Process.Status",
+          "value": "In Negotiation"
+        }
+      ],
+      "on": {
+        "success": "finish",
+        "failure": "logFailed"
+      }
+    },
+    {
+      "id": "logRejected",
+      "name": "Log rejected",
+      "kind": "logger",
+      "message": "Rejected by Legal: the draft stays Draft",
+      "next": "finish"
+    },
+    {
+      "id": "logFailed",
+      "name": "Log failure",
+      "kind": "logger",
+      "message": "A step failed",
+      "next": "finish"
+    },
+    {
+      "id": "finish",
+      "name": "Finish",
+      "kind": "finish"
+    }
+  ]
+}

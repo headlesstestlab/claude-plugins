@@ -321,6 +321,10 @@ The Start cell holds every variable (`definedVariables`). The guide's types [hel
 - **Redaction**: a variable with **Do not display variable value** shows "Redacted" in the process monitor.
   It does not redact values passed by Update Parent Variable or values inside a logged expression [help: CLM Workflows guide 2026-06-26, p.16].
   In the export this is the variable's `isSecret` [observed].
+- **Version mark** (the owner 12-09): an app-owned workflow (the CLM site starter/update packages, the story builds) declares
+  `{ "name": "FillClmVersion", "type": "text", "description": "3" }`. CLM has no workflow description field, so the mark
+  lives in the Start step's variables; the webapp's Fill CLM Check reads it from the published design and calls a lower or
+  missing mark (or a party workflow without its Add Party step) out of date. Raise it when a changed spec must reach sites.
 
 ## 4. Starting a workflow
 
@@ -586,6 +590,9 @@ A doc-gen form's Term field lists a library's options (row clm-form.field.term-s
 header of its own template (`PartyId,PartyName,ExternalId,BusinessContactName,PartyType,BusinessPhoneNumber,ShouldDelete`)
 and the formatting help's name rules; the same rows with each PartyId and `ShouldDelete` true are the teardown.
 Proven on Test 1 CLM 2026-11-10 by uploading the compiled CSVs by hand (create, then the ShouldDelete teardown); no verifier script yet (row clm-account.seed.parties-csv).
+Workflows that name a party (Import agreement dates, Generated Order/MSA Approval, NDA Request, AI insights write-back)
+find it and, when the site has none of that name, add it (`findParty` noMatch/failure → `addParty`), so an SC's site needs
+no parties upload first (clm-party-check 12-09: Find-only runs left Party empty on every site without the upload).
 
 ## Data files, Dynamic Drop Downs and CSV row choosers (`assets/clm-data-files`)
 

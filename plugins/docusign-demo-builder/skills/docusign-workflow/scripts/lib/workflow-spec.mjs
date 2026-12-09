@@ -4239,7 +4239,8 @@ export function buildWorkflowSpecPackage(spec, o) {
 /** The placeholder account every portable package is built for (as src/request-type-spec.ts names it). */
 const PORTABLE_ACCOUNT_ID = '00000000-0000-0000-0000-000000000000';
 export function workflowPackageHash(spec) {
-    const c = buildWorkflow(spec, { accountId: PORTABLE_ACCOUNT_ID });
+    // The lab's Make a Web Request ids, as workflow-verify deploys it on the lab account: what its report proved.
+    const c = buildWorkflow(spec, { accountId: PORTABLE_ACCOUNT_ID, webRequestConnection: 'library' });
     return crypto.createHash('sha256').update(JSON.stringify({ d: c.definition, e: c.extras, ci: c.configInstances('W') })).digest('hex').slice(0, 16);
 }
 /**
