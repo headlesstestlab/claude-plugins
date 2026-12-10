@@ -33,6 +33,7 @@ import { checkBytes } from './asset-schemas.mjs';
 import { makeZip, readZip } from './zip.mjs';
 import { deskSettingsSheet, validateDeskSettings } from './desk-settings.mjs';
 import { SPEC_DIRS, capabilitiesUsedBy } from './capabilities.mjs';
+import { findLanguage, languageProblems, LANGUAGES } from './languages.mjs';
 const ASSETS = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'assets');
 /** Every request type of the library (the skill ships them all in scripts/assets/ for this). */
 export function libraryRequestTypes() {
@@ -101,7 +102,7 @@ export const nonUsRegion = (r) => !!r && (r.currency !== 'USD' || r.dateFormat !
 export const BUNDLE_AT = new Date('2026-10-21T00:00:00Z');
 const OWNER = { userId: '00000000-0000-0000-0000-000000000000', userName: 'Docusign screen gallery' };
 const APPS = { [SF_CONNECTOR]: 'Salesforce' };
-const KEYS = ['id', 'name', 'description', 'namePrefix', 'environment', 'agents', 'workflows', 'sharedRequestTypes', 'templateNames', 'namedTemplates', 'requestTypes', 'webforms', 'documentTemplates', 'esignTemplates', 'clmWorkflows', 'webformTemplates', 'clmDocgenForms', 'clmDocgenConfigs', 'clmEforms', 'deskSettings', 'prerequisites', 'gaps', 'integration', 'notBuildable', 'basedOnStory', 'region', 'papers'];
+const KEYS = ['id', 'name', 'description', 'namePrefix', 'environment', 'agents', 'workflows', 'sharedRequestTypes', 'templateNames', 'namedTemplates', 'requestTypes', 'webforms', 'documentTemplates', 'esignTemplates', 'clmWorkflows', 'webformTemplates', 'clmDocgenForms', 'clmDocgenConfigs', 'clmEforms', 'deskSettings', 'prerequisites', 'gaps', 'integration', 'notBuildable', 'basedOnStory', 'region', 'language', 'papers'];
 export const HOW = {
     agent: 'Agent Studio ▸ Create agent: fill it in from the build sheet (.md), then press Publish. A hand-made agent gets a new key. So after the workflow import, select it again in each Execute AI Agent step.',
     workflow: 'Agreements ▸ Workflows ▸ Create Workflow ▸ Import Workflow, then select the .zip. For each connected app it asks about, select the account\'s connection, then press Next. It lands as a draft: review every step, then press Review & Publish.',
@@ -547,6 +548,11 @@ export function compileSolution(s, v = {}, o = {}) {
         if (p.length)
             throw new Error(`${s.id}: ${p.join('; ')}`);
     }
+    if (s.language !== undefined) {
+        const p = languageProblems(s.language);
+        if (p.length)
+            throw new Error(`${s.id}: ${p.join('; ')}`);
+    }
     refuseMadeUpValues(s.id, v);
     const { root, temp } = specRootFor(s, o.roots ?? [ASSETS]);
     setSpecRoot(root);
@@ -614,6 +620,9 @@ function compile(s, v, root, builtBy, caps = []) {
     // An eSignature template a workflow's `esign` step names is CARRIED by that workflow's package (its import creates it):
     // listed here too it would be uploaded twice, so it is left out, or (with its own settings) marked as optional.
     const carriedEsign = new Set(plan.workflows.flatMap((w) => allSteps(read('workflows', w).steps).flatMap((st) => (typeof st.esign === 'string' ? [st.esign] : []))));
+    // Read by the checks too (a bundle's language: its documents, captions and each recipient's language).
+    for (const id of carriedEsign)
+        used.set(`esign-templates/${id}`, { dir: 'esign-templates', id, spec: readEsign(id) });
     for (const e of s.esignTemplates ?? []) {
         const id = typeof e === 'string' ? e : e.id;
         if (carriedEsign.has(id) && typeof e === 'string')
@@ -1001,7 +1010,7 @@ function resolved(s, steps, wfs, specs, files, accountBound, { agreementSearch, 
         ...(s.prerequisites ?? []).filter((text) => !(placeholders.length && /@example\.(com|org|net)\b/i.test(text) && /\breplace\b/i.test(text)) && !(folders && /\bfolders?\b/i.test(text) && folders.names.some((x) => text.includes(x)))).map((text, i) => ({ id: `manifest-${i + 1}`, text, how: '', capabilities: [], check: 'manifest', for: [] })),
     ];
     return {
-        id: s.id, name: s.name, ...(s.description ? { description: s.description } : {}), ...(s.basedOnStory ? { basedOnStory: s.basedOnStory } : {}), ...(s.region ? { region: s.region } : {}), builtAt: BUNDLE_AT.toISOString(), accountBound,
+        id: s.id, name: s.name, ...(s.description ? { description: s.description } : {}), ...(s.basedOnStory ? { basedOnStory: s.basedOnStory } : {}), ...(s.region ? { region: s.region } : {}), ...(s.language ? { language: s.language } : {}), builtAt: BUNDLE_AT.toISOString(), accountBound,
         order: steps.map((x) => ({ step: x.n, kind: x.kind, name: x.name, files: x.files.map((f) => ({ path: f, sha256: sha(files.find((y) => y.path === f).data) })) })),
         workflows: wfs,
         salesforce, customFields: [...new Set(wfs.flatMap((w) => w.customFields))].sort(), connectedApps: apps,
@@ -1116,6 +1125,8 @@ function renderReadme(s, sol, steps, builtBy, unprovenUsed = []) {
         L.push(`basedOnStory: ${s.basedOnStory} (the Docusign demo story it adapts)`, '');
     if (s.region)
         L.push(`Region: ${s.region.country}. Amounts in ${s.region.currency}, dates ${s.region.dateFormat}, numbers ${s.region.numberFormat ?? '1,234.56'}.`, '');
+    if (s.language)
+        L.push(`Language: ${[s.language].flat().join(', ')}. Docusign's emails and signing pages, the web forms' own controls and the signature blocks are set to it.`, '');
     L.push(`Built offline from the solution manifest \`${s.id}\` by ${builtBy ?? 'the solution compiler'}. Every file passed its schema. Upload in the order below.`, '');
     L.push('Or load them all at once: **Demo Hydrator ▸ Build with Claude ▸ Load what Claude made**, drop this .zip. It shows what each upload creates on the connected account first, loads them in this order, and Undo deletes them.', '');
     if (s.notBuildable)
@@ -1151,7 +1162,7 @@ function renderReadme(s, sol, steps, builtBy, unprovenUsed = []) {
         L.push('', '### Salesforce fields', '', ...sol.salesforce.map((f) => `- \`${f}\``), '', `After you add any of these fields in Salesforce, refresh the connection before the uploads: ${SALESFORCE_REFRESH}.`);
     if (sol.integration?.length)
         L.push('', '## Integration notes', '', ...sol.integration.map((x) => `- ${x}`));
-    if (nonUsRegion(s.region))
+    if (nonUsRegion(s.region) || [s.language ?? []].flat().some((n) => findLanguage(n) !== LANGUAGES[0]))
         L.push('', `## Region: what Docusign keeps as it is`, '', ...REGION_LIMITS);
     L.push('', '## Test copies', '', ...testCopies(steps, sol));
     L.push('', '## Upload order', '');

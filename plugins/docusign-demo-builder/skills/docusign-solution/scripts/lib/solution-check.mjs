@@ -16,6 +16,7 @@ import { checkPaper, paperKind } from './paper-check.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { SPEC_DIRS, capabilitiesUsedBy } from './capabilities.mjs';
+import { languageErrors } from './languages.mjs';
 import { finishRunRecord, runRecordProblems, withRunRecord } from './run-record.mjs';
 export const NO_RUN_RECORD = 'no run.json in the project: write it as SKILL.md says (Run record: the prompt, your questions and the answers, your assumptions), then compile again; the bundle has no run record';
 /**
@@ -109,6 +110,13 @@ export function checkSolution(s, o) {
     }
     for (const e of regionErrors(s.region, r.bundle.specs))
         r.errors.push(e);
+    if (s.language) {
+        const project = o.roots?.[0];
+        const own = (dir, id) => !!project && fs.existsSync(path.join(project, dir, 'specs', `${id}.json`));
+        const l = languageErrors(s.language, r.bundle.specs, own);
+        r.errors.push(...l.errors);
+        r.warnings.push(...l.warnings);
+    }
     // Features the bundle uses that compile but are not yet proven live (the capability rows' spec-key matchers).
     if (o.capabilities) {
         const kindOf = new Map(Object.entries(SPEC_DIRS).map(([k, d]) => [d, k]));

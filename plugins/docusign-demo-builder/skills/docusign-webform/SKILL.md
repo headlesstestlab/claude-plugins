@@ -2,7 +2,7 @@
 name: docusign-webform
 description: Builds a Docusign Web Form as an importable configuration .json (Start ▸ Web Forms ▸ Upload Configuration) - intake, registration, survey, application, onboarding or claims forms with pages, fields, uploads, validation and show/hide rules, with optional upload and activation in the user's signed-in browser. Use it when someone wants only a data-collection form - create, convert or fix a web form, a web form JSON or form config, or clean an exported form for re-upload. Not when anyone signs on or after the form, or the submission must generate a document, send an email or route approvals - that needs a template or workflow as well, so use docusign-solution.
 metadata:
-  version: "v2026.12.09"
+  version: "v2026.12.10"
 ---
 
 # Docusign Web Form builder
@@ -45,7 +45,7 @@ Field types that do not exist, and what to use instead:
 
 ### 1. Understand the form
 Find out the purpose, who fills it in, the pages, the fields (and which are required), any
-conditional logic ("only ask X if Y"), the language (`en` or `ja`), and the welcome and thank-you
+conditional logic ("only ask X if Y"), the language (`locale`: `en`, `ja`, `es`, `pt_BR`, `de`, `fr`, `it` or `nl`; every label, help text and option is then written in it), and the welcome and thank-you
 wording. **Infer sensible defaults rather than asking about everything.** A good form for the stated
 purpose is better than a questionnaire about the questionnaire. Ask only what changes the form a
 lot, such as who the audience is, or whether payment or bank details are in scope.

@@ -2,7 +2,7 @@
 name: docusign-solution
 description: Plans and builds a complete Docusign solution from a short business-process description - the full set of uploadable files (Workflow Builder workflows, web forms, Agreement Desk request types, document templates, eSignature templates, AI agents, CLM workflows, CLM doc-gen forms and eForms) with the upload order, the upload path per file, the account prerequisites and an honest list of what cannot be built. Use it when the request needs more than one kind of asset, which is most business processes - a document filled with per-deal data (names, amounts, terms) and sent for signature, anything started from Salesforce, HubSpot, an ERP, a form, a request, a schedule or an event that also needs its document or form built, approvals plus an agreement, an AI step - a demo build, or whether Docusign can do a process at all. When unsure whether one asset is enough, use this skill; it hands single assets to the per-asset skills. Not for a request that clearly asks for one asset only - use that docusign-* skill.
 metadata:
-  version: "v2026.12.10"
+  version: "v2026.12.10.2"
 ---
 
 # Docusign solution builder
@@ -30,14 +30,14 @@ question you ask with the answer (`{ "question", "answer" }`, verbatim) and each
 Pin down: how it starts, who fills in what, which documents, who approves and in what order, who signs, where AI
 is wanted, who is told at the end, the platform (IAM or CLM), languages and currencies.
 
-**A region** ("Region: Germany — currency EUR, dates DD.MM.YYYY, documents in German", or "Use Germany, EUR for the region
-and currency"): write the manifest's `region` (`{ "country": "Germany", "currency": "EUR", "dateFormat": "dd/MM/yyyy",
-"numberFormat": "1.234,56" }`; a prompt that names only the country takes its formats from `references/planning.md` §8
-*Region*; Docusign has no dd.MM.yyyy). Then give EVERY field its formats: each currency field (request type, provision-bound
-ones too, and web form) `"currency": "eur"`; each date `"dateFormat": "dd_MM_yyyy"` (request type, web form) or
-`"dd/MM/yyyy"` (document template); each number its `numberFormat`; a document template's amount in a 1.234,56 region is a
-number with `"numberFormat": "1.234,56"`, not `money` (money prints 1,234.56 only). The compile refuses a field that
-disagrees with the region, naming it, and a currency field whose label names another currency than its own.
+**A region or a language** ("Region: Germany — currency EUR, dates DD.MM.YYYY, documents in German", "make this demo
+in German"): write the manifest's `region` (`{ "country": "Germany", "currency": "EUR", "dateFormat": "dd/MM/yyyy",
+"numberFormat": "1.234,56" }`; Docusign has no dd.MM.yyyy) and, for a language other than English, its `language`
+(`"German"`, `"Spanish"`, `"Portuguese (Brazil)"`). Then follow `references/planning.md` §8 *Region* and *Language*: every
+currency, date and number field takes the region's formats (a document template's amount in a 1.234,56 region is a number
+with `"numberFormat": "1.234,56"`, not `money`); every text a customer reads is in the language, and each web form's
+`locale`, each eSignature recipient's language and each document's `signBlockLabels` follow it. The compile refuses a field,
+text or setting that disagrees, naming it.
 
 ### 2. Plan the asset set
 Follow `references/planning.md` table by table: platform → start → data source → documents → approvals → AI →
