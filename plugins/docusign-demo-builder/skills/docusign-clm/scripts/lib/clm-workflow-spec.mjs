@@ -377,7 +377,7 @@ export function validateClmSpec(spec) {
         if (v.type !== 'iterator' && v.of)
             errs.push(`variable ${v.name}: of is for an iterator`);
     }
-    const xmlVars = new Set(['Params', ...(spec.variables ?? []).filter((v) => typeof v !== 'string' && ['xml', 'document', 'folder'].includes(v.type)).map(varName)]);
+    const xmlVars = new Set(['Params', ...(spec.variables ?? []).filter((v) => typeof v !== 'string' && ['xml', 'document', 'folder', 'iterator'].includes(v.type)).map(varName)]);
     const userVars = new Set(['SubmittedBy', ...(spec.variables ?? []).filter((v) => typeof v !== 'string' && v.type === 'user').map(varName)]);
     for (const st of spec.steps) {
         const targets = targetsOf(st);

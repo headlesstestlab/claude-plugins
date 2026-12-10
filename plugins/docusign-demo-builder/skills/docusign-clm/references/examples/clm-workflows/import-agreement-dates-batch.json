@@ -1,0 +1,545 @@
+{
+  "id": "import-agreement-dates-batch",
+  "name": "Import agreement dates batch",
+  "description": "The batch form of 'Import agreement dates' (fontara-import-agreement-dates): ONE run started through the public API (POST /v2/{account}/workflows) sets CLM Agreement Details on MANY documents, so a load stays under CLM's start limit (about 100 workflow starts per hour per site; 422 'Too many workflows started'). Params carry the rows (<Rows><Row>: the document's <Documents> block, PartyName, the dates, Value (USD), the renewal counts, RequestedBy and the Yes/No clause fields, as the single-document workflow takes them) and <Count>. A For Loop counts I = 1..Count; Evaluate XPath //Rows/Row[I] (and its <Documents>) picks the row: CLM stores the start Params under a second <Params> element, so the paths start with //, not /Params. Per row: Find Party, Add Party when the site has none of that name (no PartyName: no party), Edit CLM Agreement Attributes on the row's document (an XML variable holding its <Documents> block), then one decision per clause field. No check-out (the attributes stick without it). A failed row is recorded in Failures ('<I>:<step>;') and the loop goes on; the run's output is Failures, Done lists the rows that finished. Proven on lab sites 2026-12-09 (clm-batch PROOF.md).",
+  "paramsSchema": "<Params><Documents><Document><Id/><Name/></Document></Documents><Batch/><Count/><Rows><Row><Documents><Document><Id/><Name/></Document></Documents><FileName/><PartyName/><DocumentType/><EffectiveDate/><ExpirationDate/><Value/><RenewalTermCount/><RenewalNoticeCount/><PaymentDurationCount/><PaymentTerms/><PaymentLateFees/><LimitationOfLiability/><Indemnity/><Assignable/><TerminationCause/><TerminationConvenience/><RequestedBy/></Row></Rows></Params>",
+  "variables": [
+    {
+      "name": "I",
+      "type": "number"
+    },
+    {
+      "name": "FillClmVersion",
+      "type": "text",
+      "description": "4"
+    },
+    {
+      "name": "Row",
+      "type": "xml",
+      "schema": "<Row><Documents><Document><Id/><Name/></Document></Documents><FileName/><PartyName/><DocumentType/><EffectiveDate/><ExpirationDate/><Value/><RenewalTermCount/><RenewalNoticeCount/><PaymentDurationCount/><PaymentTerms/><PaymentLateFees/><LimitationOfLiability/><Indemnity/><Assignable/><TerminationCause/><TerminationConvenience/><RequestedBy/></Row>"
+    },
+    {
+      "name": "RowDocs",
+      "type": "xml",
+      "schema": "<Documents><Document><Id/><Name/></Document></Documents>"
+    },
+    {
+      "name": "Party",
+      "type": "xml",
+      "schema": "<Parties><CLMPartyData><CLMPartyId/><ExternalId/><Name/><BusinessContactName/><BusinessType/><Source/></CLMPartyData></Parties>"
+    },
+    "Failures",
+    "Done"
+  ],
+  "steps": [
+    {
+      "id": "name",
+      "name": "Name the run",
+      "kind": "setWorkflowProcessName",
+      "processName": "Import dates (batch) - <%#XmlVariables.Params.Batch%>",
+      "on": {
+        "success": "rows",
+        "failure": "rows"
+      }
+    },
+    {
+      "id": "rows",
+      "name": "Rows given?",
+      "kind": "evaluateXPath",
+      "xpath": "//Rows/Row[1]",
+      "output": "Row",
+      "on": {
+        "match": "loop",
+        "noMatch": "noRows",
+        "failure": "noRows"
+      }
+    },
+    {
+      "id": "loop",
+      "name": "For each row",
+      "kind": "forLoop",
+      "variable": "I",
+      "times": "<%#XmlVariables.Params.Count%>",
+      "on": {
+        "step": "row",
+        "loopEnd": "done",
+        "failure": "loopFailed"
+      }
+    },
+    {
+      "id": "row",
+      "name": "Row I",
+      "kind": "evaluateXPath",
+      "xpath": "//Rows/Row[<%#Variable.I%>]",
+      "output": "Row",
+      "on": {
+        "match": "rowDoc",
+        "noMatch": "failRow",
+        "failure": "failRow"
+      }
+    },
+    {
+      "id": "rowDoc",
+      "name": "Row I document",
+      "kind": "evaluateXPath",
+      "xpath": "//Rows/Row[<%#Variable.I%>]/Documents",
+      "output": "RowDocs",
+      "on": {
+        "match": "hasParty",
+        "noMatch": "failDoc",
+        "failure": "failDoc"
+      }
+    },
+    {
+      "id": "hasParty",
+      "name": "Party named?",
+      "kind": "rule",
+      "condition": {
+        "left": "<%#XmlVariables.Row.PartyName%>",
+        "op": "notEquals",
+        "right": ""
+      },
+      "on": {
+        "true": "party",
+        "false": "attributesNoParty",
+        "failure": "attributesNoParty"
+      }
+    },
+    {
+      "id": "party",
+      "name": "Find the party",
+      "kind": "findParty",
+      "partyName": "<%#XmlVariables.Row.PartyName%>",
+      "output": "Party",
+      "on": {
+        "match": "attributes",
+        "noMatch": "addParty",
+        "failure": "addParty"
+      }
+    },
+    {
+      "id": "addParty",
+      "name": "Add the party",
+      "kind": "addParty",
+      "partyName": "<%#XmlVariables.Row.PartyName%>",
+      "output": "Party",
+      "on": {
+        "success": "attributes",
+        "failure": "failAddParty"
+      }
+    },
+    {
+      "id": "attributes",
+      "name": "Set the agreement dates and party",
+      "kind": "editClmAgreementAttributes",
+      "documents": {
+        "var": "RowDocs"
+      },
+      "set": {
+        "partyId": "<%#XmlVariables.Party.Parties.CLMPartyData.CLMPartyId%>",
+        "documentType": "<%#XmlVariables.Row.DocumentType%>",
+        "effectiveDate": "<%#XmlVariables.Row.EffectiveDate%>",
+        "expirationDate": "<%#XmlVariables.Row.ExpirationDate%>",
+        "totalContractValue": "<%#XmlVariables.Row.Value%>",
+        "renewalTermCount": "<%#XmlVariables.Row.RenewalTermCount%>",
+        "renewalTermUnit": "Months",
+        "renewalNoticePeriodCount": "<%#XmlVariables.Row.RenewalNoticeCount%>",
+        "renewalNoticePeriodUnit": "Days",
+        "noticePeriodCount": "<%#XmlVariables.Row.RenewalNoticeCount%>",
+        "noticePeriodUnit": "Days",
+        "paymentDurationCount": "<%#XmlVariables.Row.PaymentDurationCount%>",
+        "paymentDurationUnit": "Days",
+        "requestorName": "<%#XmlVariables.Row.RequestedBy%>"
+      },
+      "on": {
+        "success": "clause1",
+        "failure": "failAttributes"
+      }
+    },
+    {
+      "id": "attributesNoParty",
+      "name": "Set the agreement dates",
+      "kind": "editClmAgreementAttributes",
+      "documents": {
+        "var": "RowDocs"
+      },
+      "set": {
+        "documentType": "<%#XmlVariables.Row.DocumentType%>",
+        "effectiveDate": "<%#XmlVariables.Row.EffectiveDate%>",
+        "expirationDate": "<%#XmlVariables.Row.ExpirationDate%>",
+        "totalContractValue": "<%#XmlVariables.Row.Value%>",
+        "renewalTermCount": "<%#XmlVariables.Row.RenewalTermCount%>",
+        "renewalTermUnit": "Months",
+        "renewalNoticePeriodCount": "<%#XmlVariables.Row.RenewalNoticeCount%>",
+        "renewalNoticePeriodUnit": "Days",
+        "noticePeriodCount": "<%#XmlVariables.Row.RenewalNoticeCount%>",
+        "noticePeriodUnit": "Days",
+        "paymentDurationCount": "<%#XmlVariables.Row.PaymentDurationCount%>",
+        "paymentDurationUnit": "Days",
+        "requestorName": "<%#XmlVariables.Row.RequestedBy%>"
+      },
+      "on": {
+        "success": "clause1",
+        "failure": "failAttributes"
+      }
+    },
+    {
+      "id": "clause1",
+      "name": "PaymentTerms stated?",
+      "kind": "decision",
+      "branches": [
+        {
+          "label": "Yes",
+          "when": {
+            "var": "Row.PaymentTerms",
+            "op": "equals",
+            "value": "Yes"
+          },
+          "to": "paymentTermsYes"
+        }
+      ],
+      "else": {
+        "label": "Not stated",
+        "to": "clause2"
+      }
+    },
+    {
+      "id": "paymentTermsYes",
+      "name": "PaymentTerms: Yes",
+      "kind": "editClmAgreementAttributes",
+      "documents": {
+        "var": "RowDocs"
+      },
+      "set": {
+        "paymentTerms": "Yes"
+      },
+      "on": {
+        "success": "clause2",
+        "failure": "failClauses"
+      }
+    },
+    {
+      "id": "clause2",
+      "name": "PaymentLateFees stated?",
+      "kind": "decision",
+      "branches": [
+        {
+          "label": "Yes",
+          "when": {
+            "var": "Row.PaymentLateFees",
+            "op": "equals",
+            "value": "Yes"
+          },
+          "to": "paymentLateFeesYes"
+        }
+      ],
+      "else": {
+        "label": "Not stated",
+        "to": "clause3"
+      }
+    },
+    {
+      "id": "paymentLateFeesYes",
+      "name": "PaymentLateFees: Yes",
+      "kind": "editClmAgreementAttributes",
+      "documents": {
+        "var": "RowDocs"
+      },
+      "set": {
+        "paymentLateFees": "Yes"
+      },
+      "on": {
+        "success": "clause3",
+        "failure": "failClauses"
+      }
+    },
+    {
+      "id": "clause3",
+      "name": "LimitationOfLiability stated?",
+      "kind": "decision",
+      "branches": [
+        {
+          "label": "Yes",
+          "when": {
+            "var": "Row.LimitationOfLiability",
+            "op": "equals",
+            "value": "Yes"
+          },
+          "to": "limitationOfLiabilityYes"
+        }
+      ],
+      "else": {
+        "label": "Not stated",
+        "to": "clause4"
+      }
+    },
+    {
+      "id": "limitationOfLiabilityYes",
+      "name": "LimitationOfLiability: Yes",
+      "kind": "editClmAgreementAttributes",
+      "documents": {
+        "var": "RowDocs"
+      },
+      "set": {
+        "limitationOfLiability": "Yes"
+      },
+      "on": {
+        "success": "clause4",
+        "failure": "failClauses"
+      }
+    },
+    {
+      "id": "clause4",
+      "name": "Indemnity stated?",
+      "kind": "decision",
+      "branches": [
+        {
+          "label": "Yes",
+          "when": {
+            "var": "Row.Indemnity",
+            "op": "equals",
+            "value": "Yes"
+          },
+          "to": "indemnityYes"
+        }
+      ],
+      "else": {
+        "label": "Not stated",
+        "to": "clause5"
+      }
+    },
+    {
+      "id": "indemnityYes",
+      "name": "Indemnity: Yes",
+      "kind": "editClmAgreementAttributes",
+      "documents": {
+        "var": "RowDocs"
+      },
+      "set": {
+        "indemnity": "Yes"
+      },
+      "on": {
+        "success": "clause5",
+        "failure": "failClauses"
+      }
+    },
+    {
+      "id": "clause5",
+      "name": "Assignable stated?",
+      "kind": "decision",
+      "branches": [
+        {
+          "label": "Yes",
+          "when": {
+            "var": "Row.Assignable",
+            "op": "equals",
+            "value": "Yes"
+          },
+          "to": "assignableYes"
+        },
+        {
+          "label": "No",
+          "when": {
+            "var": "Row.Assignable",
+            "op": "equals",
+            "value": "No"
+          },
+          "to": "assignableNo"
+        }
+      ],
+      "else": {
+        "label": "Not stated",
+        "to": "clause6"
+      }
+    },
+    {
+      "id": "assignableYes",
+      "name": "Assignable: Yes",
+      "kind": "editClmAgreementAttributes",
+      "documents": {
+        "var": "RowDocs"
+      },
+      "set": {
+        "assignable": "Yes"
+      },
+      "on": {
+        "success": "clause6",
+        "failure": "failClauses"
+      }
+    },
+    {
+      "id": "assignableNo",
+      "name": "Assignable: No",
+      "kind": "editClmAgreementAttributes",
+      "documents": {
+        "var": "RowDocs"
+      },
+      "set": {
+        "assignable": "No"
+      },
+      "on": {
+        "success": "clause6",
+        "failure": "failClauses"
+      }
+    },
+    {
+      "id": "clause6",
+      "name": "TerminationCause stated?",
+      "kind": "decision",
+      "branches": [
+        {
+          "label": "Yes",
+          "when": {
+            "var": "Row.TerminationCause",
+            "op": "equals",
+            "value": "Yes"
+          },
+          "to": "terminationCauseYes"
+        }
+      ],
+      "else": {
+        "label": "Not stated",
+        "to": "clause7"
+      }
+    },
+    {
+      "id": "terminationCauseYes",
+      "name": "TerminationCause: Yes",
+      "kind": "editClmAgreementAttributes",
+      "documents": {
+        "var": "RowDocs"
+      },
+      "set": {
+        "terminationCause": "Yes"
+      },
+      "on": {
+        "success": "clause7",
+        "failure": "failClauses"
+      }
+    },
+    {
+      "id": "clause7",
+      "name": "TerminationConvenience stated?",
+      "kind": "decision",
+      "branches": [
+        {
+          "label": "Yes",
+          "when": {
+            "var": "Row.TerminationConvenience",
+            "op": "equals",
+            "value": "Yes"
+          },
+          "to": "terminationConvenienceYes"
+        }
+      ],
+      "else": {
+        "label": "Not stated",
+        "to": "rowOk"
+      }
+    },
+    {
+      "id": "terminationConvenienceYes",
+      "name": "TerminationConvenience: Yes",
+      "kind": "editClmAgreementAttributes",
+      "documents": {
+        "var": "RowDocs"
+      },
+      "set": {
+        "terminationConvenience": "Yes"
+      },
+      "on": {
+        "success": "rowOk",
+        "failure": "failClauses"
+      }
+    },
+    {
+      "id": "rowOk",
+      "name": "Row I done",
+      "kind": "setVariable",
+      "set": {
+        "Done": "<%#Variable.Done%><%#Variable.I%>;"
+      },
+      "next": "next"
+    },
+    {
+      "id": "failRow",
+      "name": "Row I missing",
+      "kind": "setVariable",
+      "set": {
+        "Failures": "<%#Variable.Failures%><%#Variable.I%>:norow;"
+      },
+      "next": "next"
+    },
+    {
+      "id": "failDoc",
+      "name": "Row I has no document",
+      "kind": "setVariable",
+      "set": {
+        "Failures": "<%#Variable.Failures%><%#Variable.I%>:nodoc;"
+      },
+      "next": "next"
+    },
+    {
+      "id": "failAddParty",
+      "name": "Add Party failed",
+      "kind": "setVariable",
+      "set": {
+        "Failures": "<%#Variable.Failures%><%#Variable.I%>:party;"
+      },
+      "next": "next"
+    },
+    {
+      "id": "failAttributes",
+      "name": "Edit CLM Agreement Attributes failed",
+      "kind": "setVariable",
+      "set": {
+        "Failures": "<%#Variable.Failures%><%#Variable.I%>:attributes;"
+      },
+      "next": "next"
+    },
+    {
+      "id": "failClauses",
+      "name": "A clause field failed",
+      "kind": "setVariable",
+      "set": {
+        "Failures": "<%#Variable.Failures%><%#Variable.I%>:clauses;"
+      },
+      "next": "next"
+    },
+    {
+      "id": "next",
+      "name": "Next row",
+      "kind": "nextLoop",
+      "loop": "loop"
+    },
+    {
+      "id": "loopFailed",
+      "name": "The loop failed",
+      "kind": "setVariable",
+      "set": {
+        "Failures": "<%#Variable.Failures%>loop;"
+      },
+      "next": "done"
+    },
+    {
+      "id": "noRows",
+      "name": "No rows",
+      "kind": "setVariable",
+      "set": {
+        "Failures": "norows;"
+      },
+      "next": "done"
+    },
+    {
+      "id": "done",
+      "name": "Report the failed rows",
+      "kind": "setOutput",
+      "value": "<%#Variable.Failures%>",
+      "next": "finish"
+    },
+    {
+      "id": "finish",
+      "kind": "finish"
+    }
+  ]
+}

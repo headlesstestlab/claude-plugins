@@ -162,6 +162,7 @@
  "gym membership sign-up (loc-01)",
  "home insurance quote request — bellwyn mutual",
  "import agreement dates",
+ "import agreement dates batch",
  "inbound agreement reviewer and triage",
  "inbound paper review — close on signature",
  "independent contractor agreement",
@@ -425,5 +426,6 @@
  "wf-lab kitchen sink",
  "wf-lab rule semantics",
  "workflow completed hand-off",
- "workflow failed alert"
+ "workflow failed alert",
+ "zz lab - batch probe"
 ]

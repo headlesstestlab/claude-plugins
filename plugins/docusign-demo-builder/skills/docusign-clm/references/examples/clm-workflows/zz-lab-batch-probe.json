@@ -1,0 +1,367 @@
+{
+  "id": "zz-lab-batch-probe",
+  "name": "ZZ Lab - Batch probe",
+  "description": "Lab probe (clm-batch, 2026-12-09): can ONE API-started run loop over rows in its start Params and set CLM Agreement Details + party on a different document each pass. Part A: For Loop counter I + Evaluate XPath /Params/Rows/Row[I] (and its Documents) -> Find Document -> Find/Add Party -> Edit CLM Agreement Attributes on that document. Part B: For-Each over an iterator on the Rows copy; records what the iterator exposes and sets Payment Terms Yes on the row's document from the iterator.",
+  "paramsSchema": "<Params><Documents><Document><Id/><Name/></Document></Documents><Batch/><Count/><Rows><Row><Documents><Document><Id/><Name/></Document></Documents><PartyName/><DocumentType/><EffectiveDate/><ExpirationDate/><Value/><RenewalTermCount/><RenewalNoticeCount/><RequestedBy/><PaymentTerms/><LimitationOfLiability/><Assignable/></Row></Rows></Params>",
+  "variables": [
+    {
+      "name": "I",
+      "type": "number"
+    },
+    {
+      "name": "Rows",
+      "type": "xml",
+      "schema": "<Rows><Row><Documents><Document><Id/><Name/></Document></Documents><PartyName/><DocumentType/><EffectiveDate/><ExpirationDate/><Value/><RenewalTermCount/><RenewalNoticeCount/><RequestedBy/><PaymentTerms/><LimitationOfLiability/><Assignable/></Row></Rows>"
+    },
+    {
+      "name": "Row",
+      "type": "xml",
+      "schema": "<Row><Documents><Document><Id/><Name/></Document></Documents><PartyName/><DocumentType/><EffectiveDate/><ExpirationDate/><Value/><RenewalTermCount/><RenewalNoticeCount/><RequestedBy/><PaymentTerms/><LimitationOfLiability/><Assignable/></Row>"
+    },
+    {
+      "name": "RowDocs",
+      "type": "xml",
+      "schema": "<Documents><Document><Id/><Name/></Document></Documents>"
+    },
+    {
+      "name": "Cur",
+      "type": "document"
+    },
+    {
+      "name": "Party",
+      "type": "xml",
+      "schema": "<Parties><CLMPartyData><CLMPartyId/><ExternalId/><Name/><BusinessContactName/><BusinessType/><Source/></CLMPartyData></Parties>"
+    },
+    {
+      "name": "Each",
+      "type": "iterator",
+      "of": "Rows.Rows.Row"
+    },
+    {
+      "name": "EachDocs",
+      "type": "xml",
+      "schema": "<Documents><Document><Id/><Name/></Document></Documents>"
+    },
+    "Trace",
+    "Failures",
+    "SeenA",
+    "SeenB"
+  ],
+  "steps": [
+    {
+      "id": "name",
+      "name": "Name the run",
+      "kind": "setWorkflowProcessName",
+      "processName": "ZZ Lab batch - <%#XmlVariables.Params.Batch%>",
+      "on": {
+        "success": "rows",
+        "failure": "rows"
+      }
+    },
+    {
+      "id": "rows",
+      "name": "Copy the rows",
+      "kind": "evaluateXPath",
+      "xpath": "//Rows",
+      "output": "Rows",
+      "on": {
+        "match": "trace0",
+        "noMatch": "logFail",
+        "failure": "logFail"
+      }
+    },
+    {
+      "id": "trace0",
+      "name": "Trace the count",
+      "kind": "setVariable",
+      "set": {
+        "Trace": "count=<%#XmlVariables.Params.Count%>;"
+      },
+      "next": "loopA"
+    },
+    {
+      "id": "loopA",
+      "name": "For each row (counter)",
+      "kind": "forLoop",
+      "variable": "I",
+      "times": "<%#XmlVariables.Params.Count%>",
+      "on": {
+        "step": "aRow",
+        "loopEnd": "loopB",
+        "failure": "aLoopFail"
+      }
+    },
+    {
+      "id": "aRow",
+      "name": "Row I",
+      "kind": "evaluateXPath",
+      "xpath": "//Rows/Row[<%#Variable.I%>]",
+      "output": "Row",
+      "on": {
+        "match": "aDocs",
+        "noMatch": "aNoRow",
+        "failure": "aNoRow"
+      }
+    },
+    {
+      "id": "aNoRow",
+      "name": "No row I",
+      "kind": "setVariable",
+      "set": {
+        "Trace": "<%#Variable.Trace%>A<%#Variable.I%>:norow;"
+      },
+      "next": "aNext"
+    },
+    {
+      "id": "aDocs",
+      "name": "Row I document",
+      "kind": "evaluateXPath",
+      "xpath": "//Rows/Row[<%#Variable.I%>]/Documents",
+      "output": "RowDocs",
+      "on": {
+        "match": "aFind",
+        "noMatch": "aFail",
+        "failure": "aFail"
+      }
+    },
+    {
+      "id": "aFind",
+      "name": "Find the row document",
+      "kind": "findDocument",
+      "documents": {
+        "var": "RowDocs"
+      },
+      "output": "Cur",
+      "next": "aHasParty"
+    },
+    {
+      "id": "aHasParty",
+      "name": "Party named?",
+      "kind": "rule",
+      "condition": {
+        "left": "<%#XmlVariables.Row.PartyName%>",
+        "op": "notEquals",
+        "right": ""
+      },
+      "on": {
+        "true": "aParty",
+        "false": "aEditNoParty",
+        "failure": "aFail"
+      }
+    },
+    {
+      "id": "aParty",
+      "name": "Find the party",
+      "kind": "findParty",
+      "partyName": "<%#XmlVariables.Row.PartyName%>",
+      "output": "Party",
+      "on": {
+        "match": "aEdit",
+        "noMatch": "aAdd",
+        "failure": "aAdd"
+      }
+    },
+    {
+      "id": "aAdd",
+      "name": "Add the party",
+      "kind": "addParty",
+      "partyName": "<%#XmlVariables.Row.PartyName%>",
+      "output": "Party",
+      "on": {
+        "success": "aEdit",
+        "failure": "aFail"
+      }
+    },
+    {
+      "id": "aEdit",
+      "name": "Set the row's agreement details",
+      "kind": "editClmAgreementAttributes",
+      "documents": {
+        "var": "Cur"
+      },
+      "set": {
+        "partyId": "<%#XmlVariables.Party.Parties.CLMPartyData.CLMPartyId%>",
+        "documentType": "<%#XmlVariables.Row.DocumentType%>",
+        "effectiveDate": "<%#XmlVariables.Row.EffectiveDate%>",
+        "expirationDate": "<%#XmlVariables.Row.ExpirationDate%>",
+        "totalContractValue": "<%#XmlVariables.Row.Value%>",
+        "renewalTermCount": "<%#XmlVariables.Row.RenewalTermCount%>",
+        "renewalTermUnit": "Months",
+        "renewalNoticePeriodCount": "<%#XmlVariables.Row.RenewalNoticeCount%>",
+        "renewalNoticePeriodUnit": "Days",
+        "noticePeriodCount": "<%#XmlVariables.Row.RenewalNoticeCount%>",
+        "noticePeriodUnit": "Days",
+        "requestorName": "<%#XmlVariables.Row.RequestedBy%>"
+      },
+      "on": {
+        "success": "aOk",
+        "failure": "aFail"
+      }
+    },
+    {
+      "id": "aEditNoParty",
+      "name": "Set the row's agreement details (no party)",
+      "kind": "editClmAgreementAttributes",
+      "documents": {
+        "var": "Cur"
+      },
+      "set": {
+        "documentType": "<%#XmlVariables.Row.DocumentType%>",
+        "effectiveDate": "<%#XmlVariables.Row.EffectiveDate%>",
+        "expirationDate": "<%#XmlVariables.Row.ExpirationDate%>",
+        "totalContractValue": "<%#XmlVariables.Row.Value%>",
+        "requestorName": "<%#XmlVariables.Row.RequestedBy%>"
+      },
+      "on": {
+        "success": "aOk",
+        "failure": "aFail"
+      }
+    },
+    {
+      "id": "aOk",
+      "name": "Row I done",
+      "kind": "setVariable",
+      "set": {
+        "Trace": "<%#Variable.Trace%>A<%#Variable.I%>:ok;"
+      },
+      "next": "aNext"
+    },
+    {
+      "id": "aFail",
+      "name": "Row I failed",
+      "kind": "setVariable",
+      "set": {
+        "Failures": "<%#Variable.Failures%>A<%#Variable.I%>;"
+      },
+      "next": "aNext"
+    },
+    {
+      "id": "aNext",
+      "name": "Next row (counter)",
+      "kind": "nextLoop",
+      "loop": "loopA"
+    },
+    {
+      "id": "aLoopFail",
+      "name": "Counter loop failed",
+      "kind": "setVariable",
+      "set": {
+        "Trace": "<%#Variable.Trace%>A:loopfail;"
+      },
+      "next": "loopB"
+    },
+    {
+      "id": "loopB",
+      "name": "For each row (iterator)",
+      "kind": "forEachLoop",
+      "iterator": "Each",
+      "on": {
+        "step": "bSeen",
+        "loopEnd": "done",
+        "failure": "bLoopFail"
+      }
+    },
+    {
+      "id": "bSeen",
+      "name": "What the iterator gives",
+      "kind": "setVariable",
+      "set": {
+        "SeenA": {
+          "code": "// Probe: what the For-Each iterator gives\nstring a = \"\", b = \"\", c = \"\";\ntry { a = Convert.ToString(GetVariableValue(\"Each\")); } catch (Exception) { a = \"ERR\"; }\ntry { b = Convert.ToString(GetVariableValue(\"Each.PartyName\")); } catch (Exception) { b = \"ERR\"; }\ntry { c = Convert.ToString(GetVariableValue(\"Each.Row.PartyName\")); } catch (Exception) { c = \"ERR\"; }\nif (a.Length > 120) a = a.Substring(0, 120);\nreturn Convert.ToString(GetVariableValue(\"SeenA\")) + \"|\" + a + \"/\" + b + \"/\" + c;"
+        },
+        "SeenB": "<%#Variable.SeenB%>|<%#XmlVariables.Each.PartyName%>"
+      },
+      "next": "bDocs"
+    },
+    {
+      "id": "bDocs",
+      "name": "Iterator row document",
+      "kind": "evaluateXPath",
+      "source": "Each",
+      "xpath": "/Row/Documents",
+      "output": "EachDocs",
+      "on": {
+        "match": "bEdit",
+        "noMatch": "bNoDocs",
+        "failure": "bNoDocs"
+      }
+    },
+    {
+      "id": "bNoDocs",
+      "name": "No iterator document",
+      "kind": "setVariable",
+      "set": {
+        "Trace": "<%#Variable.Trace%>B:nodocs;"
+      },
+      "next": "bNext"
+    },
+    {
+      "id": "bEdit",
+      "name": "Payment Terms: Yes (iterator row)",
+      "kind": "editClmAgreementAttributes",
+      "documents": {
+        "var": "EachDocs"
+      },
+      "set": {
+        "paymentTerms": "Yes"
+      },
+      "on": {
+        "success": "bOk",
+        "failure": "bFail"
+      }
+    },
+    {
+      "id": "bOk",
+      "name": "Iterator row done",
+      "kind": "setVariable",
+      "set": {
+        "Trace": "<%#Variable.Trace%>B:ok;"
+      },
+      "next": "bNext"
+    },
+    {
+      "id": "bFail",
+      "name": "Iterator row failed",
+      "kind": "setVariable",
+      "set": {
+        "Trace": "<%#Variable.Trace%>B:fail;"
+      },
+      "next": "bNext"
+    },
+    {
+      "id": "bNext",
+      "name": "Next row (iterator)",
+      "kind": "nextLoop",
+      "loop": "loopB"
+    },
+    {
+      "id": "bLoopFail",
+      "name": "Iterator loop failed",
+      "kind": "setVariable",
+      "set": {
+        "Trace": "<%#Variable.Trace%>B:loopfail;"
+      },
+      "next": "done"
+    },
+    {
+      "id": "logFail",
+      "name": "No rows",
+      "kind": "setVariable",
+      "set": {
+        "Trace": "<%#Variable.Trace%>norows;"
+      },
+      "next": "done"
+    },
+    {
+      "id": "done",
+      "name": "Batch done",
+      "kind": "setOutput",
+      "value": "<%#Variable.Failures%>",
+      "next": "finish"
+    },
+    {
+      "id": "finish",
+      "kind": "finish"
+    }
+  ]
+}

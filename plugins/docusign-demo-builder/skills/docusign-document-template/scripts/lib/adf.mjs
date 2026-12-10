@@ -22,6 +22,7 @@
  * This module DECODES both and ENCODES v1 only — the version that generates.
  */
 import zlib from 'node:zlib';
+import { deflate } from './pako.mjs';
 const MAGIC = Buffer.from([0xd5, 0x44, 0x53]);
 export function decodeAdf(buf) {
     if (!buf.subarray(0, 3).equals(MAGIC))
@@ -78,7 +79,8 @@ export const V1_FIELDS = [17, 23, 35, 41, 49, 53];
 /** Encode a v1 ADF from a document model and the .docx it carries. */
 export function encodeAdfV1(model, docx) {
     const raw = Buffer.from(JSON.stringify(model), 'utf8');
-    const z = zlib.deflateSync(raw, { level: 9 });
+    // pako, not node's zlib, for the same bytes on every machine (see src/zip.ts).
+    const z = Buffer.from(deflate(raw, { level: 9 }));
     const h = Buffer.from(V1_HEADER);
     const end = 64 + z.length;
     const attachments = Buffer.alloc(2); // count 0: no header/footer images

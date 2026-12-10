@@ -2,15 +2,21 @@
 /**
  * A minimal ZIP writer — enough to produce an archive Docusign's "Import Workflow" accepts.
  *
- * Written by hand rather than pulled in: this repo has three runtime dependencies and a workflow
- * package is a handful of small JSON files, which is the case a 90-line writer covers exactly.
- * Deflate comes from node's own zlib.
+ * Written by hand rather than pulled in: a workflow package is a handful of small JSON files, which
+ * is the case a 90-line writer covers exactly.
+ *
+ * Deflate is pako, not node's zlib: node's zlib is whatever its build linked (Homebrew's node uses the
+ * system zlib, nodejs.org builds use Chromium's), and the two compress the same bytes differently, so
+ * every ZIP and DOCX, every template hash and the pages built from them changed with the machine
+ * (agent-inbox #101, 2026-12-09). pako is plain JS and writes what stock zlib writes, which is what
+ * every committed archive holds.
  *
  * Produces a standard PKZIP archive: one local header + payload per entry, then a central
  * directory, then the end-of-central-directory record. No Zip64, no encryption, no data
  * descriptors — none of which a package this size needs.
  */
 import zlib from 'node:zlib';
+import { deflateRaw } from './pako.mjs';
 /** CRC-32, table built once. */
 const CRC_TABLE = (() => {
     const t = new Int32Array(256);
@@ -55,7 +61,7 @@ export function makeZip(entries, when = new Date()) {
     for (const e of entries) {
         const name = Buffer.from(e.path, 'utf8');
         const raw = Buffer.isBuffer(e.data) ? e.data : Buffer.from(e.data, 'utf8');
-        const deflated = zlib.deflateRawSync(raw, { level: 9 });
+        const deflated = Buffer.from(deflateRaw(raw, { level: 9 }));
         // Only compress when it actually helps; tiny JSON sometimes grows.
         const useDeflate = deflated.length < raw.length;
         const body = useDeflate ? deflated : raw;

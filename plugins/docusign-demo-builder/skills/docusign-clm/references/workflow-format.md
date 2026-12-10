@@ -322,9 +322,13 @@ The Start cell holds every variable (`definedVariables`). The guide's types [hel
   It does not redact values passed by Update Parent Variable or values inside a logged expression [help: CLM Workflows guide 2026-06-26, p.16].
   In the export this is the variable's `isSecret` [observed].
 - **Version mark** (the owner 12-09): an app-owned workflow (the CLM site starter/update packages, the story builds) declares
-  `{ "name": "FillClmVersion", "type": "text", "description": "3" }`. CLM has no workflow description field, so the mark
+  `{ "name": "FillClmVersion", "type": "text", "description": "4" }`. CLM has no workflow description field, so the mark
   lives in the Start step's variables; the webapp's Fill CLM Check reads it from the published design and calls a lower or
   missing mark (or a party workflow without its Add Party step) out of date. Raise it when a changed spec must reach sites.
+  Mark 4 (12-09): the site packages' four workflows, with *Import agreement dates batch* new
+  ([`import-agreement-dates-batch`](../assets/clm-workflows/specs/import-agreement-dates-batch.json): one API start sets
+  CLM Agreement Details on up to ~150 documents, rows in Params `//Rows/Row`, failed rows in its `Failures` variable as
+  `<row>:<step>;`). The story builds' workflows stay at 3.
 
 ## 4. Starting a workflow
 
