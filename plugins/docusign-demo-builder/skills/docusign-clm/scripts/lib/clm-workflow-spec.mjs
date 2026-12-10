@@ -2057,7 +2057,7 @@ export function clmWorkflowSetup(spec, name = spec.name) {
         has('approve', 'choice', 'editDocument', 'reviewData', 'fillForm', 'editForm', 'fullPageEditForm', 'chooseDocuments', 'chooseUsers', 'routing') && 'Tasks: unified task management and the updated task page are on',
         has('externalReview', 'sendForExternalReview') && 'External review: completion by email is on',
         has('useDocusignAi', 'useAiDataInsights') && 'Use Docusign AI: the AI Data Insights step and Agreement Summarization are offered (ask Docusign if not)',
-        has('useAiAgent') && 'Use AI Agent: Account Settings ▸ Workflow & Tasks ▸ Enable "Use AI Agent" Workflow Step is on, the agents are published in Agent Studio on the same account, and each Run agent as user has accepted the consent email',
+        has('useAiAgent') && 'Use AI Agent: Account Settings ▸ Workflow & Tasks ▸ Enable "Use AI Agent" Workflow Step is on. The agents are published in Agent Studio on the same account. Each Run agent as user has accepted the consent email',
         has('addParty', 'editParty', 'findParty') && 'Party management is on',
         has('childWorkflow') && 'Child workflows: Next Workflow Step Wait Time at most 90 s, and Delay purge for workflows with sub-workflows on',
     ].filter(Boolean);
