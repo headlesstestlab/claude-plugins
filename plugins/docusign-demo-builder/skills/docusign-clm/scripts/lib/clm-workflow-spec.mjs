@@ -50,6 +50,8 @@ const TEMPLATED = {
     findUser: 'FindUserActivity', resourceVariable: 'ResourceVariableActivity', evaluateDocumentText: 'EvaluateDocumentText', timerTrigger: 'SimpleDelayActivity',
     httpClient: 'HttpClientActivity', findEosParentFolder: 'FindEOSParentFolderActivity', findDocumentsByMetadata: 'FindDocumentsByMetadataActivity',
     extractPdfFields: 'ExtractPdfFieldsActivity', xmlMergeDocument: 'XmlMergeDocumentActivity', useDocusignAi: 'AutofillAnalysisActivity', useObligationData: 'UseObligationDataActivity', useAiDataInsights: 'UseNavigatorAIActivity',
+    // From two Use AI Agent workflows an SC built on his CLM site (2026-12-10 export) and Test 8's designer (agents-in-clm).
+    useAiAgent: 'AIAgentActivity',
     sendForExternalReview: 'SendForExternalReviewNewActivity',
     // From clm-live-2's designer harvest (2026-11-02, ZZ Lab - harvest loops).
     forLoop: 'ForLoopActivity', forEachLoop: 'XPathForEachLoopActivity', nextLoop: 'NextLoopActivity', updateParentVariable: 'UpdateParentVariableActivity',
@@ -193,6 +195,7 @@ const OUTCOMES = {
     useDocusignAi: { success: 'success', failure: 'failure', timedOut: 'timed out' },
     useObligationData: { success: 'success', failure: 'failure' },
     useAiDataInsights: { success: 'success', failure: 'failure', timedOut: 'timed out' },
+    useAiAgent: { success: 'success', failure: 'failure' },
     forLoop: { step: 'step', loopEnd: 'loop end', failure: 'failure' },
     forEachLoop: { step: 'step', loopEnd: 'loop end', failure: 'failure' },
     nextLoop: { failure: 'failure' },
@@ -298,6 +301,8 @@ const gid = (seed) => {
     return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20, 32)}`;
 };
 const html = (text) => `<p>${text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</p>`;
+/** As html, but merge tags (<%#…%>) stay as written, so the step fills them in at run time. */
+const htmlKeepingTags = (text) => `<p>${text.split(/(<%[\s\S]*?%>)/).map((part, i) => (i % 2 ? part : part.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'))).join('')}</p>`;
 /**
  * Resolve a Who to a Participant value. `users` maps an account user's email to its CLM user GUID. With `unresolved`
  * (a bundle for an account not given), a user without a GUID compiles to an empty assignee and is listed there with its
@@ -324,6 +329,9 @@ export function validateClmSpec(spec) {
         errs.push(`name "${spec.name}": only letters, numbers, spaces, hyphens, underscores and apostrophes (CLM refuses others with a 200 success:false)`);
     if (spec.name.length > 100)
         errs.push('name: at most 100 characters');
+    for (const f of spec.files ?? [])
+        if (!f.folder.startsWith('/') || !f.file)
+            errs.push(`files: "${f.file}" needs a file and a folder path from the top folder (/…)`);
     const ids = new Set();
     for (const st of spec.steps) {
         if (ids.has(st.id))
@@ -390,8 +398,14 @@ export function validateClmSpec(spec) {
             else if (xml && !xmlVars.has(base))
                 errs.push(`${st.id}: ${what} "${v}" must be an XML, Document or Folder variable`);
         };
-        const docs = (d) => { if (d && d !== 'params')
-            uses(d.var, 'documents', true); };
+        // A Text variable holding document ids joined by | (set by a setVariable from merge tags) also names documents: the way to give a task several (SC export, lab 2026-12-10).
+        const docs = (d) => { if (Array.isArray(d))
+            d.forEach(docs);
+        else if (d && d !== 'params') {
+            if (vars.has(d.var) && !xmlVars.has(d.var) && !userVars.has(d.var) && (spec.variables ?? []).some((x) => typeof x === 'string' ? x === d.var : x.name === d.var && x.type === 'text'))
+                return;
+            uses(d.var, 'documents', true);
+        } };
         if ('documents' in st)
             docs(st.documents);
         if (st.kind === 'decision') {
@@ -709,7 +723,8 @@ export function validateClmSpec(spec) {
             if (!String(st.text ?? '').trim() === !st.image)
                 errs.push(`${st.id}: give text or image (one of them)`);
             if (st.image && st.image !== 'params')
-                typed(st.image.var, 'image', ['document', 'xml']);
+                for (const x of [st.image].flat())
+                    typed(x.var, 'image', ['document', 'xml']);
             if (st.color && !WATERMARK_COLORS.includes(st.color))
                 errs.push(`${st.id}: color is ${WATERMARK_COLORS.join(', ')}`);
             if (st.font && !WATERMARK_FONTS.includes(st.font))
@@ -859,6 +874,14 @@ export function validateClmSpec(spec) {
         }
         if (st.kind === 'useObligationData' || st.kind === 'useAiDataInsights')
             typed(st.output, 'output', ['xml']);
+        if (st.kind === 'useAiAgent') {
+            need('agent');
+            need('message');
+            typed(st.output, 'output', ['xml']);
+        }
+        // A task step given a list of variables shows no document (Choice: "Review 0 documents"; Approve fails), lab 2026-12-10.
+        if (st.kind !== 'useAiAgent' && 'documents' in st && Array.isArray(st.documents))
+            errs.push(`${st.id}: documents: one variable here (a list works only in a Use AI Agent step); for several, set a Text variable to their ids joined by | and name it`);
         if (st.kind === 'useDocusignAi') {
             typed(st.output, 'output', ['xml']);
             if (st.mappingConfig && madeUpId(st.mappingConfig))
@@ -1154,7 +1177,7 @@ export function compileClmWorkflow(spec, opts = {}) {
     const fullPath = (p) => { const [v, ...rest] = p.split('.'); return rest.length && rootOf.has(v) ? [v, rootOf.get(v), ...rest].join('.') : p; };
     /** A typed variable reference, `{ type: 'Variable', value: { type: <its type>, value: <name or path> } }`. */
     const vref = (v) => ({ type: 'Variable', value: { type: varType.get(v.split('.')[0]) ?? 'String', value: v } });
-    const docsOf = (d) => ({ type: 'Document', value: [vref(!d || d === 'params' ? 'Params' : d.var)] });
+    const docsOf = (d) => ({ type: 'Document', value: Array.isArray(d) ? d.map((x) => vref(x.var)) : [vref(!d || d === 'params' ? 'Params' : d.var)] });
     /** Attribute rows (MetadataUpdate): `<Group>.<Field>` and a value (text, or a variable path). */
     const metadataRows = (rows) => ({ type: 'MetadataUpdate', value: rows.map((a) => {
             const [groupName, ...field] = a.attribute.split('.');
@@ -1694,6 +1717,17 @@ export function compileClmWorkflow(spec, opts = {}) {
                 cells.push(fromTemplate(key, 'useAiDataInsights', label, z, at, { document: docsOf(st.documents), outputXml: vref(st.output) }, st.description));
                 go(st.on, 'useAiDataInsights');
                 break;
+            case 'useAiAgent': {
+                const agentKey = opts.agents?.[st.agent];
+                if (!agentKey)
+                    opts.unresolvedAgents?.push({ agent: st.agent, step: st.id });
+                cells.push(fromTemplate(key, 'useAiAgent', label, z, at, {
+                    agent: s(agentKey ?? ''), message: s(htmlKeepingTags(st.message)), document: st.documents ? docsOf(st.documents) : { type: 'Document', value: [] },
+                    runAsUser: participant(st.runAs ?? 'submitter', users, `${spec.id}/${st.id}`, opts.unresolved), outputXml: st.output ? vref(st.output) : { type: 'Variable' },
+                }, st.description));
+                go(st.on, 'useAiAgent');
+                break;
+            }
             case 'useDocusignAi':
                 cells.push(fromTemplate(key, 'useDocusignAi', label, z, at, { document: docsOf(st.documents), mappingConfig: s(st.mappingConfig ?? ''), outputXml: st.output ? vref(st.output) : { type: 'Variable' } }, st.description));
                 go(st.on, 'useDocusignAi');
@@ -2023,6 +2057,7 @@ export function clmWorkflowSetup(spec, name = spec.name) {
         has('approve', 'choice', 'editDocument', 'reviewData', 'fillForm', 'editForm', 'fullPageEditForm', 'chooseDocuments', 'chooseUsers', 'routing') && 'Tasks: unified task management and the updated task page are on',
         has('externalReview', 'sendForExternalReview') && 'External review: completion by email is on',
         has('useDocusignAi', 'useAiDataInsights') && 'Use Docusign AI: the AI Data Insights step and Agreement Summarization are offered (ask Docusign if not)',
+        has('useAiAgent') && 'Use AI Agent: Account Settings ▸ Workflow & Tasks ▸ Enable "Use AI Agent" Workflow Step is on, the agents are published in Agent Studio on the same account, and each Run agent as user has accepted the consent email',
         has('addParty', 'editParty', 'findParty') && 'Party management is on',
         has('childWorkflow') && 'Child workflows: Next Workflow Step Wait Time at most 90 s, and Delay purge for workflows with sub-workflows on',
     ].filter(Boolean);

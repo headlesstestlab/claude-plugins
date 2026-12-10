@@ -1,0 +1,359 @@
+{
+  "id": "renewal-negotiated-by-agents",
+  "name": "Renewal negotiated by agents",
+  "description": "A supplier MSA is inside its renewal window. The workflow starts on the supplier's contract family (the expiring MSA, amendments, SOWs, change orders, insurance certificate, order forms). A Use AI Agent step runs the Supplier Renewal Analyst on all of them; the agent answers with a fixed XML contract (RenewalRequest), and XML Merge Document writes the new MSA on our paper from it. Send for External Review sends the draft to the supplier's contact (the address the agent read from the MSA). When the supplier sends it back with changes, a second Use AI Agent step runs the Supplier Redline Reviewer against the playbook; its XML (NegotiationSummary) feeds two XML merges: the negotiation summary and the v3 counter-draft. The starter decides in a Choice task: approve for signature, route to the procurement lead, or hold. Approved drafts go to the supplier's contact for signature. Templates are found by folder, people are the starter and variables: nothing is bound to one account.",
+  "variables": [
+    {
+      "name": "AnalystXml",
+      "type": "xml",
+      "schema": "<Root><AgentFinalResponseXml><RenewalRequest><supplier_name/><supplier_contact_name/><supplier_contact_email/><agreement_id/><expiration_date/><renewal_decision/><risk_score/><risk_summary/><term_months/><annual_value/><payment_terms/><liability_cap/><termination_notice_days/><price_change_pct/><effective_date/><changes_summary/><recommendations/></RenewalRequest></AgentFinalResponseXml></Root>"
+    },
+    {
+      "name": "MsaTemplate",
+      "type": "document"
+    },
+    {
+      "name": "NewMsa",
+      "type": "document"
+    },
+    "SupplierEmail",
+    "SupplierContact",
+    "Comments",
+    {
+      "name": "Returned",
+      "type": "document"
+    },
+    {
+      "name": "Redlined",
+      "type": "document"
+    },
+    {
+      "name": "RedlineXml",
+      "type": "xml"
+    },
+    {
+      "name": "SummaryTemplate",
+      "type": "document"
+    },
+    {
+      "name": "V3Template",
+      "type": "document"
+    },
+    {
+      "name": "Summary",
+      "type": "document"
+    },
+    {
+      "name": "V3",
+      "type": "document"
+    },
+    "ReviewDocs"
+  ],
+  "paramsSchema": "<Params><Documents><Document><Id/><Name/><ParentFolderName/></Document></Documents></Params>",
+  "files": [
+    {
+      "folder": "/Agents in CLM/Templates/Renewal MSA",
+      "file": "renewal-negotiated-by-agents/Renewal MSA template.docx"
+    },
+    {
+      "folder": "/Agents in CLM/Templates/Renewal MSA v3",
+      "file": "renewal-negotiated-by-agents/Renewal MSA v3 template.docx"
+    },
+    {
+      "folder": "/Agents in CLM/Templates/Negotiation summary",
+      "file": "renewal-negotiated-by-agents/Negotiation summary template.docx"
+    }
+  ],
+  "steps": [
+    {
+      "id": "analyst",
+      "name": "Analyse the supplier relationship",
+      "kind": "useAiAgent",
+      "agent": "supplier-renewal-analyst",
+      "message": "Analyse the attached supplier relationship documents (the expiring MSA and every agreement under it) and answer with the RenewalRequest XML only.",
+      "documents": "params",
+      "output": "AnalystXml",
+      "on": {
+        "success": "msaTemplate",
+        "failure": "logAgentFailed"
+      }
+    },
+    {
+      "id": "msaTemplate",
+      "name": "Find the MSA template",
+      "kind": "findDocumentsByFolder",
+      "folder": {
+        "path": "/Agents in CLM/Templates/Renewal MSA"
+      },
+      "output": "MsaTemplate",
+      "on": {
+        "match": "newMsa",
+        "noMatch": "logNoTemplate",
+        "failure": "logNoTemplate"
+      }
+    },
+    {
+      "id": "newMsa",
+      "name": "Write the new MSA on our paper",
+      "kind": "xmlMergeDocument",
+      "data": "AnalystXml",
+      "template": {
+        "var": "MsaTemplate"
+      },
+      "documentName": "MSA <%#XmlVariables.AnalystXml.AgentFinalResponseXml.RenewalRequest.supplier_name%> renewal draft",
+      "folder": {
+        "path": "/Agents in CLM/Working/"
+      },
+      "waitForPdf": true,
+      "output": "NewMsa",
+      "on": {
+        "success": "supplier",
+        "failure": "logMergeFailed",
+        "timedOut": "logMergeFailed"
+      }
+    },
+    {
+      "id": "supplier",
+      "name": "Supplier contact from the agent",
+      "kind": "setVariable",
+      "set": {
+        "SupplierEmail": {
+          "var": "AnalystXml.AgentFinalResponseXml.RenewalRequest.supplier_contact_email"
+        },
+        "SupplierContact": {
+          "var": "AnalystXml.AgentFinalResponseXml.RenewalRequest.supplier_contact_name"
+        }
+      },
+      "next": "toSupplier"
+    },
+    {
+      "id": "toSupplier",
+      "name": "Send the draft to the supplier",
+      "kind": "sendForExternalReview",
+      "toVar": "SupplierEmail",
+      "subject": "Renewal of our Master Services Agreement: <%#XmlVariables.AnalystXml.AgentFinalResponseXml.RenewalRequest.supplier_name%>",
+      "body": "Please review the attached renewal draft of our Master Services Agreement and send it back with your changes.",
+      "expirationDays": 14,
+      "commentsTo": "Comments",
+      "outputDocuments": "Returned",
+      "updatedDocuments": "Redlined",
+      "on": {
+        "completedWithDocument": "redline",
+        "completedWithoutDocument": "logNoChanges",
+        "expired": "logNotReturned",
+        "failure": "logNotReturned",
+        "manualOverride": "logNotReturned",
+        "invalidRecipient": "logNotReturned"
+      },
+      "documents": {
+        "var": "NewMsa"
+      }
+    },
+    {
+      "id": "redline",
+      "name": "Review the supplier redlines",
+      "kind": "useAiAgent",
+      "agent": "supplier-redline-reviewer",
+      "message": "The attached document is the supplier's returned MSA. Input context: supplier_name <%#XmlVariables.AnalystXml.AgentFinalResponseXml.RenewalRequest.supplier_name%>; supplier_contact_name <%#XmlVariables.AnalystXml.AgentFinalResponseXml.RenewalRequest.supplier_contact_name%>; supplier_contact_email <%#XmlVariables.AnalystXml.AgentFinalResponseXml.RenewalRequest.supplier_contact_email%>; agreement_id <%#XmlVariables.AnalystXml.AgentFinalResponseXml.RenewalRequest.agreement_id%>; expiration_date <%#XmlVariables.AnalystXml.AgentFinalResponseXml.RenewalRequest.expiration_date%>; effective_date <%#XmlVariables.AnalystXml.AgentFinalResponseXml.RenewalRequest.effective_date%>; term_months <%#XmlVariables.AnalystXml.AgentFinalResponseXml.RenewalRequest.term_months%>; annual_value <%#XmlVariables.AnalystXml.AgentFinalResponseXml.RenewalRequest.annual_value%>. Answer with the NegotiationSummary XML only.",
+      "documents": {
+        "var": "Redlined"
+      },
+      "output": "RedlineXml",
+      "on": {
+        "success": "summaryTemplate",
+        "failure": "logAgentFailed"
+      }
+    },
+    {
+      "id": "summaryTemplate",
+      "name": "Find the summary template",
+      "kind": "findDocumentsByFolder",
+      "folder": {
+        "path": "/Agents in CLM/Templates/Negotiation summary"
+      },
+      "output": "SummaryTemplate",
+      "on": {
+        "match": "summary",
+        "noMatch": "logNoTemplate",
+        "failure": "logNoTemplate"
+      }
+    },
+    {
+      "id": "summary",
+      "name": "Write the negotiation summary",
+      "kind": "xmlMergeDocument",
+      "data": "RedlineXml",
+      "template": {
+        "var": "SummaryTemplate"
+      },
+      "documentName": "Negotiation summary <%#XmlVariables.AnalystXml.AgentFinalResponseXml.RenewalRequest.supplier_name%>",
+      "folder": {
+        "path": "/Agents in CLM/Working/"
+      },
+      "waitForPdf": true,
+      "output": "Summary",
+      "on": {
+        "success": "v3Template",
+        "failure": "logMergeFailed",
+        "timedOut": "logMergeFailed"
+      }
+    },
+    {
+      "id": "v3Template",
+      "name": "Find the v3 template",
+      "kind": "findDocumentsByFolder",
+      "folder": {
+        "path": "/Agents in CLM/Templates/Renewal MSA v3"
+      },
+      "output": "V3Template",
+      "on": {
+        "match": "v3",
+        "noMatch": "logNoTemplate",
+        "failure": "logNoTemplate"
+      }
+    },
+    {
+      "id": "v3",
+      "name": "Write the v3 counter-draft",
+      "kind": "xmlMergeDocument",
+      "data": "RedlineXml",
+      "template": {
+        "var": "V3Template"
+      },
+      "documentName": "MSA <%#XmlVariables.AnalystXml.AgentFinalResponseXml.RenewalRequest.supplier_name%> v3",
+      "folder": {
+        "path": "/Agents in CLM/Working/"
+      },
+      "waitForPdf": true,
+      "output": "V3",
+      "on": {
+        "success": "reviewDocs",
+        "failure": "logMergeFailed",
+        "timedOut": "logMergeFailed"
+      }
+    },
+    {
+      "id": "reviewDocs",
+      "name": "Summary and v3 for review",
+      "kind": "setVariable",
+      "set": {
+        "ReviewDocs": "<%#XmlVariables.Summary.Documents.Document.Id%>|<%#XmlVariables.V3.Documents.Document.Id%>"
+      },
+      "next": "decide"
+    },
+    {
+      "id": "decide",
+      "name": "Review the negotiation",
+      "kind": "choice",
+      "assignee": "submitter",
+      "documents": {
+        "var": "ReviewDocs"
+      },
+      "instructions": "Read the negotiation summary and the v3 counter-draft. Approve to send v3 for signature, route it to the procurement lead, or put it on hold.",
+      "options": [
+        {
+          "label": "Approve for signature",
+          "to": "sign"
+        },
+        {
+          "label": "Route to procurement lead",
+          "to": "lead"
+        },
+        {
+          "label": "Hold",
+          "to": "logHold"
+        }
+      ]
+    },
+    {
+      "id": "lead",
+      "name": "Procurement lead approval",
+      "kind": "approve",
+      "assignee": "submitter",
+      "documents": {
+        "var": "ReviewDocs"
+      },
+      "instructions": "The requester routed this renewal to you. Approve to send v3 for signature.",
+      "on": {
+        "approved": "sign",
+        "rejected": "logHold"
+      }
+    },
+    {
+      "id": "sign",
+      "name": "Send v3 for signature",
+      "kind": "sendForSignature",
+      "recipients": [
+        {
+          "var": "SupplierEmail",
+          "name": {
+            "var": "SupplierContact"
+          }
+        }
+      ],
+      "documents": {
+        "var": "V3"
+      },
+      "subject": "Please sign: renewed Master Services Agreement",
+      "on": {
+        "signed": "finish",
+        "rejected": "finish",
+        "cancelled": "finish",
+        "failure": "logSignFailed"
+      }
+    },
+    {
+      "id": "logAgentFailed",
+      "name": "Log agent failed",
+      "kind": "logger",
+      "message": "An AI agent step failed",
+      "next": "finish"
+    },
+    {
+      "id": "logNoTemplate",
+      "name": "Log template missing",
+      "kind": "logger",
+      "message": "A merge template is missing under /Agents in CLM/Templates",
+      "next": "finish"
+    },
+    {
+      "id": "logMergeFailed",
+      "name": "Log merge failed",
+      "kind": "logger",
+      "message": "An XML merge failed",
+      "next": "finish"
+    },
+    {
+      "id": "logNoChanges",
+      "name": "Log returned without changes",
+      "kind": "logger",
+      "message": "The supplier returned the draft without changes",
+      "next": "finish"
+    },
+    {
+      "id": "logNotReturned",
+      "name": "Log not returned",
+      "kind": "logger",
+      "message": "The supplier did not return the draft",
+      "next": "finish"
+    },
+    {
+      "id": "logHold",
+      "name": "Log on hold",
+      "kind": "logger",
+      "message": "The renewal is on hold",
+      "next": "finish"
+    },
+    {
+      "id": "logSignFailed",
+      "name": "Log signature failed",
+      "kind": "logger",
+      "message": "Sending for signature failed",
+      "next": "finish"
+    },
+    {
+      "id": "finish",
+      "kind": "finish"
+    }
+  ]
+}

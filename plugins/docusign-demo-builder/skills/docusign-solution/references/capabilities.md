@@ -1088,7 +1088,7 @@ Every product capability and whether the compilers build it: **proven** (a live 
 | `clm-workflow.step.agreement-analysis` | Agreement Analysis step | not-modelled |  |
 | `clm-workflow.step.agreement-insights` | Agreement Insights step | not-modelled |  |
 | `clm-workflow.step.sync-documents-with-external-system` | Sync Documents with External System step | not-modelled |  |
-| `clm-workflow.step.use-ai-agent` | Use AI Agent step | not-modelled |  |
+| `clm-workflow.step.use-ai-agent` | Use AI Agent step | proven | `steps[].kind: "useAiAgent"` |
 | `clm-workflow.step.invoke-web-service` | Invoke Web Service step | not-modelled |  |
 | `clm-workflow.step.connections` | Connections step | not-modelled |  |
 | `clm-workflow.step-setting.step-name` | Step Name (canvas label) | proven | `steps[].name` |
@@ -1202,7 +1202,7 @@ Every product capability and whether the compilers build it: **proven** (a live 
 | `clm-workflow.limit.workflow-name-chars` | Workflow name: letters, digits, space, - _ ' only; ≤100 chars | refused | `name` |
 | `clm-workflow.limit.xpath-text-output` | Evaluate an XPath into a Text variable | refused |  |
 | `clm-workflow.limit.duplicate-name` | Workflow name must be unique in account | refused |  |
-| `clm-workflow.recipe.ai-agent-step` | Recipe: an Agent Studio agent called from a CLM workflow (Use AI Agent → Evaluate an XPath on AgentFinalResponseXml → Decision) | not-modelled |  |
+| `clm-workflow.recipe.ai-agent-step` | Recipe: agent produces data, Doc Gen makes the document (Use AI Agent with a fixed XML output contract → XML Merge Document; Set Variable/Decision read the agent's elements) | proven |  |
 | `clm-workflow.recipe.iris-extract-write-route` | Recipe: Iris extract → write attributes → route (Use AI Data Insights → Update Document Metadata Value → Decision on TCV) | not-modelled |  |
 | `clm-workflow.limit.email-document` | Email Document step: at most 50 recipients and 20.48 MB of attachments | not-modelled |  |
 | `clm-workflow.limit.combine-documents` | Combine Documents step: at most 250 files, 200 MB result | not-modelled |  |

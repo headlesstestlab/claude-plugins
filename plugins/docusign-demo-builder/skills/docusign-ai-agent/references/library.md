@@ -39,8 +39,11 @@ The agents of Demo Hydrator's library, by the name the app shows. A prompt that 
 | Request Intake Classifier | `references/library/request-intake-classifier.spec.json` | No tools: classifies a typed request so a workflow can branch on it. |
 | Service Credit Checker | `references/library/service-credit-checker.spec.json` | What service credits can we claim, and by when? (its knowledge files are not here: add your own beside the copy, or drop `knowledge`) |
 | Subprocessor Notice Checker | `references/library/subprocessor-notice-checker.spec.json` | Before a new sub-processor: who must consent, who must be told, and when. |
+| Supplier Redline Reviewer | `references/library/supplier-redline-reviewer.spec.json` | Called from a CLM workflow's Use AI Agent step; answers with a fixed XML contract the workflow reads. |
+| Supplier Renewal Analyst | `references/library/supplier-renewal-analyst.spec.json` | Called from a CLM workflow's Use AI Agent step; answers with a fixed XML contract the workflow reads. |
 | Template Drafter | `references/library/template-drafter.spec.json` | Generate Documents (an acting capability): it lists and selects templates freely, and generates a document only after the person confirms. |
 | Third Party Paper Triage | `references/examples/third-party-paper-triage.spec.json` | Classifies inbound third-party paper on a request and routes it — the agent behind a request-triggered triage workflow. |
 | Usage Terms Reader | `references/library/usage-terms-reader.spec.json` | Usage commitments, tiers, overage and true-up, from the clause. |
 | Vendor Incident Terms | `references/library/vendor-incident-terms.spec.json` | After a vendor's incident: what its agreement makes it do, our own notice deadlines, and the questions to send it. |
+| Vendor Paper Router | `references/library/vendor-paper-router.spec.json` | Called from a CLM workflow's Use AI Agent step; answers with a fixed XML contract the workflow reads. |
 | Vendor Risk Summary | `references/library/vendor-risk-summary.spec.json` | Feeds a vendor onboarding or renewal workflow with a risk tier and a security-review flag. |

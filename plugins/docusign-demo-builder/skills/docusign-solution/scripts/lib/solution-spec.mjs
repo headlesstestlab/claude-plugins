@@ -95,6 +95,7 @@ const REGION_LIMITS = [
     '- **Agent Studio** is documented for North America with English-language agreements only. An agent with German instructions read German agreements and answered in German in our tests (2026-11-30), but that is outside what Docusign documents: say so to a customer outside North America.',
     '- **Docusign\'s own screens** (Created dates, timelines, lists, the time zone, amounts on a request) follow the signed-in person\'s profile, not the browser: set **My Preferences ▸ Regional Settings** (language, date and time format, time zone, currency format) on the demo user before the demo (newer profiles: Manage Profile ▸ Language & Region; [Docusign help: Preferences and Settings](https://support.docusign.com/s/document-item?language=en_US&bundleId=jux1643235969954&topicId=kde1578456454912.html)).',
     '- **Dates** are written with slashes (dd/MM/yyyy): Docusign\'s forms and templates offer no dd.MM.yyyy format.',
+    '- **Date Signed** prints in the sending account\'s format, whatever the signer\'s language (12/10/2026 on a US account, 2026-12-10 language proof): an admin sets it in eSignature Settings ▸ Signing Settings ▸ Document Formatting before a demo outside the US. Docusign\'s emails and signing page follow each recipient\'s language.',
 ];
 /** A region whose fields differ from the US defaults: its README says what Docusign keeps as it is. */
 export const nonUsRegion = (r) => !!r && (r.currency !== 'USD' || r.dateFormat !== 'MM/dd/yyyy' || (r.numberFormat ?? '1,234.56') !== '1,234.56');
@@ -765,11 +766,17 @@ function compile(s, v, root, builtBy, caps = []) {
         const unresolved = [];
         const unresolvedFolders = [];
         const unresolvedTaskGroups = [];
+        for (const st of cs.steps)
+            if (st.kind === 'useAiAgent' && !plan.agents.includes(st.agent))
+                throw new Error(`${s.id}: CLM workflow ${cs.id} runs the agent "${st.agent}" — list it in "agents" (an agent is never carried)`);
         const compiled = compileClmWorkflow(cs, { users: v.clmUsers ?? {}, ...(v.clmUsers ? {} : { unresolved }), ...(v.clmFolders ? { folders: v.clmFolders } : {}), unresolvedFolders,
-            ...(v.clmTaskGroups ? { taskGroups: v.clmTaskGroups } : {}), unresolvedTaskGroups });
+            ...(v.clmTaskGroups ? { taskGroups: v.clmTaskGroups } : {}), unresolvedTaskGroups, agents: agentKeys });
+        const carried = (cs.files ?? []).map((f) => [path.basename(f.file), fs.readFileSync(path.join(root, 'clm-workflows', 'files', f.file))]);
         const stepName = (sid) => cs.steps.find((x) => x.id === sid)?.name ?? sid;
         const configSteps = cs.steps.filter((x) => x.kind === 'documentGeneration' || x.kind === 'createOrUploadDoc');
-        add('CLM workflow', cs.name, HOW.clmWorkflow, [[`clm-workflow-${cs.id}.json`, json(compiled)]], [
+        add('CLM workflow', cs.name, HOW.clmWorkflow, [[`clm-workflow-${cs.id}.json`, json(compiled)], ...carried], [
+            ...(cs.files ?? []).map((f) => `Before the first run, upload \`${path.basename(f.file)}\` into the CLM folder ${f.folder} (make the folder if it is missing). The workflow finds it there by folder, not by id.`),
+            ...cs.steps.filter((x) => x.kind === 'useAiAgent').map((x) => `Its step "${x.name ?? x.id}" runs the agent ${read('agents', x.agent).name} as the person who starts the workflow. The first run waits until that person accepts the consent email CLM sends (once per user). Needs CLM Admin ▸ Account Settings ▸ Workflow & Tasks ▸ Enable "Use AI Agent" Workflow Step.`),
             ...unresolved.map((u) => `After Import, open the step "${stepName(u.step)}". Select the CLM user for ${u.user} as its assignee. The file leaves it empty: CLM user ids differ per account.`),
             ...unresolvedFolders.map((f) => `After Import, open the step "${stepName(f.step)}". Select the CLM folder ${f.folder}: Destination Folder ▸ Set Folder ▸ Use specific folder(s) ▸ the folder icon ▸ ${f.folder} ▸ Apply ▸ Save. Then save the workflow. The file leaves the folder empty: folder ids differ per account.`),
             ...unresolvedTaskGroups.map((g) => `After Import, open the step "${stepName(g.step)}". Select the CLM task group ${g.taskGroup}: Assignee(s) ▸ Assigned Task Group ▸ ${g.taskGroup}. Then save the workflow. The file leaves the group empty: task group ids differ per account. The group's Auto-Assign Pattern (Admin ▸ Task Groups) decides which member gets an unassigned task.`),

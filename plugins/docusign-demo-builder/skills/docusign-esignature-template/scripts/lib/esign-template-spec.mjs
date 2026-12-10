@@ -864,7 +864,7 @@ ${keepPunctuation(html.join('\n'))}
                 // Locked text: the value prints on the page as the body's own words would.
                 // A blank to fill is as wide as a signer's (r4 12-04: a prefill tab with no width showed as a sliver the sender could hardly find).
                 ...(a.kind === 'fixed' ? { value: a.value, width: String(a.width), height: String(a.lines * 14) } : { width: String(spec.tabWidths?.[a.label] ?? (a.cell ? SLOT_W.cell : a.line ? SLOT_W.line : a.wide ? SLOT_W.wide : SLOT_W.field)), height: '14' }) }));
-            return { documentId: String(k + 1), name: `${title.replace(/[^\w\s().,-]/g, '')}.pdf`, fileExtension: 'pdf', order: String(k + 1), ...(pdf ? { documentBase64: pdf.toString('base64') } : {}), ...(prefill.length ? { tabs: { prefillTabs: { textTabs: prefill } } } : {}) };
+            return { documentId: String(k + 1), name: `${title.replace(/[^\p{L}\p{N}\s().,_-]/gu, '')}.pdf`, fileExtension: 'pdf', order: String(k + 1), ...(pdf ? { documentBase64: pdf.toString('base64') } : {}), ...(prefill.length ? { tabs: { prefillTabs: { textTabs: prefill } } } : {}) };
         }),
         recipients: {
             ...Object.fromEntries(Object.entries({

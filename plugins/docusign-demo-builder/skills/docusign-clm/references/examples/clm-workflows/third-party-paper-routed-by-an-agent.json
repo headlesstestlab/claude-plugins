@@ -1,0 +1,446 @@
+{
+  "id": "third-party-paper-routed-by-an-agent",
+  "name": "Third party paper routed by an agent",
+  "description": "A supplier sends its own paper. The workflow starts on that document, filed in a folder named after the supplier. It looks the supplier up in the vendor master (a CSV in CLM), merges a one-page vendor context record from that row, and runs the Vendor Paper Router (Use AI Agent) on the supplier's agreement, with the context record's values in the starting message. The agent answers with a fixed XML contract (routing_review): YES or NO for Legal, Finance, InfoSec, ProdSec, Trade and Risk, with reasons, briefs and flags. Set Variable steps read the lanes, XML Merge Document writes the routing summary sheet, and a Decision sends the summary and the paper to Finance, InfoSec, both, or straight to Legal, which approves, holds or routes to the General Counsel. Every task goes to the starter (replace with your task groups); nothing is bound to one account.",
+  "variables": [
+    {
+      "name": "VendorMaster",
+      "type": "document"
+    },
+    "VVendorName",
+    "VErpVendorStatus",
+    "VErpPaymentTerms",
+    "VErpAnnualSpendYtd",
+    "VRiskTier",
+    "VRiskSoc2OnFile",
+    "VTradeRpsScreening",
+    "VTradeOperatingCountries",
+    "VContractMasterNo",
+    "VContractMasterExpiration",
+    "VContractPaymentTerms",
+    "VContractLiabilityCap",
+    "VContractNdaExpiration",
+    "VContractCoiExpiration",
+    "VHistPriorAgreements",
+    "VHistAvgRedlineRounds",
+    "VHistLastCycleDays",
+    "VHistLastLegalOwner",
+    "VHistPriorPositions",
+    "VHistOpenIssues",
+    {
+      "name": "ContextXml",
+      "type": "xml"
+    },
+    {
+      "name": "ContextTemplate",
+      "type": "document"
+    },
+    {
+      "name": "ContextDoc",
+      "type": "document"
+    },
+    {
+      "name": "RouteXml",
+      "type": "xml",
+      "schema": "<Root><AgentFinalResponseXml><routing_review><counterparty_name/><route_legal/><legal_reason/><route_finance/><finance_reason/><route_infosec/><infosec_reason/><route_prodsec/><route_trade/><route_risk/><risk_rating/><executive_summary/></routing_review></AgentFinalResponseXml></Root>"
+    },
+    "RouteLegal",
+    "RouteFinance",
+    "RouteInfoSec",
+    "Lanes",
+    {
+      "name": "SummaryTemplate",
+      "type": "document"
+    },
+    {
+      "name": "RoutingSummary",
+      "type": "document"
+    },
+    "ReviewDocs"
+  ],
+  "paramsSchema": "<Params><Documents><Document><Id/><Name/><ParentFolderName/></Document></Documents></Params>",
+  "files": [
+    {
+      "folder": "/Agents in CLM/Vendor master",
+      "file": "third-party-paper-routed-by-an-agent/Vendor master.csv"
+    },
+    {
+      "folder": "/Agents in CLM/Templates/Vendor context",
+      "file": "third-party-paper-routed-by-an-agent/Vendor context template.docx"
+    },
+    {
+      "folder": "/Agents in CLM/Templates/Routing summary",
+      "file": "third-party-paper-routed-by-an-agent/Routing summary template.docx"
+    }
+  ],
+  "steps": [
+    {
+      "id": "master",
+      "name": "Find the vendor master",
+      "kind": "findDocumentsByFolder",
+      "folder": {
+        "path": "/Agents in CLM/Vendor master"
+      },
+      "output": "VendorMaster",
+      "on": {
+        "match": "lookup",
+        "noMatch": "logNoMaster",
+        "failure": "logNoMaster"
+      }
+    },
+    {
+      "id": "lookup",
+      "name": "Look up the supplier",
+      "kind": "updateVariableFromCsv",
+      "documents": {
+        "var": "VendorMaster"
+      },
+      "field": "vendor_name",
+      "value": "<%#XmlVariables.Params.Documents.Document.ParentFolderName%>",
+      "set": {
+        "VVendorName": "vendor_name",
+        "VErpVendorStatus": "erp_vendor_status",
+        "VErpPaymentTerms": "erp_payment_terms",
+        "VErpAnnualSpendYtd": "erp_annual_spend_ytd",
+        "VRiskTier": "risk_tier",
+        "VRiskSoc2OnFile": "risk_soc2_on_file",
+        "VTradeRpsScreening": "trade_rps_screening",
+        "VTradeOperatingCountries": "trade_operating_countries",
+        "VContractMasterNo": "contract_master_no",
+        "VContractMasterExpiration": "contract_master_expiration",
+        "VContractPaymentTerms": "contract_payment_terms",
+        "VContractLiabilityCap": "contract_liability_cap",
+        "VContractNdaExpiration": "contract_nda_expiration",
+        "VContractCoiExpiration": "contract_coi_expiration",
+        "VHistPriorAgreements": "hist_prior_agreements",
+        "VHistAvgRedlineRounds": "hist_avg_redline_rounds",
+        "VHistLastCycleDays": "hist_last_cycle_days",
+        "VHistLastLegalOwner": "hist_last_legal_owner",
+        "VHistPriorPositions": "hist_prior_positions",
+        "VHistOpenIssues": "hist_open_issues"
+      },
+      "on": {
+        "success": "contextXml",
+        "failure": "logNoVendor"
+      }
+    },
+    {
+      "id": "contextXml",
+      "name": "Vendor context data",
+      "kind": "prefillXml",
+      "output": "ContextXml",
+      "fields": {
+        "vendor_name": "VVendorName",
+        "erp_vendor_status": "VErpVendorStatus",
+        "erp_payment_terms": "VErpPaymentTerms",
+        "erp_annual_spend_ytd": "VErpAnnualSpendYtd",
+        "risk_tier": "VRiskTier",
+        "risk_soc2_on_file": "VRiskSoc2OnFile",
+        "trade_rps_screening": "VTradeRpsScreening",
+        "trade_operating_countries": "VTradeOperatingCountries",
+        "contract_master_no": "VContractMasterNo",
+        "contract_master_expiration": "VContractMasterExpiration",
+        "contract_payment_terms": "VContractPaymentTerms",
+        "contract_liability_cap": "VContractLiabilityCap",
+        "contract_nda_expiration": "VContractNdaExpiration",
+        "contract_coi_expiration": "VContractCoiExpiration",
+        "hist_prior_agreements": "VHistPriorAgreements",
+        "hist_avg_redline_rounds": "VHistAvgRedlineRounds",
+        "hist_last_cycle_days": "VHistLastCycleDays",
+        "hist_last_legal_owner": "VHistLastLegalOwner",
+        "hist_prior_positions": "VHistPriorPositions",
+        "hist_open_issues": "VHistOpenIssues"
+      },
+      "next": "contextTemplate"
+    },
+    {
+      "id": "contextTemplate",
+      "name": "Find the context template",
+      "kind": "findDocumentsByFolder",
+      "folder": {
+        "path": "/Agents in CLM/Templates/Vendor context"
+      },
+      "output": "ContextTemplate",
+      "on": {
+        "match": "contextDoc",
+        "noMatch": "logNoTemplate",
+        "failure": "logNoTemplate"
+      }
+    },
+    {
+      "id": "contextDoc",
+      "name": "Write the vendor context record",
+      "kind": "xmlMergeDocument",
+      "data": "ContextXml",
+      "template": {
+        "var": "ContextTemplate"
+      },
+      "documentName": "Vendor context <%#XmlVariables.Params.Documents.Document.ParentFolderName%>",
+      "folder": {
+        "path": "/Agents in CLM/Working/"
+      },
+      "waitForPdf": true,
+      "output": "ContextDoc",
+      "on": {
+        "success": "route",
+        "failure": "logMergeFailed",
+        "timedOut": "logMergeFailed"
+      }
+    },
+    {
+      "id": "route",
+      "name": "Route the supplier paper",
+      "kind": "useAiAgent",
+      "agent": "vendor-paper-router",
+      "message": "Review the attached supplier agreement. Its Vendor Context Record (from our vendor master): vendor_name <%#Variable.VVendorName%>; erp_vendor_status <%#Variable.VErpVendorStatus%>; erp_payment_terms <%#Variable.VErpPaymentTerms%>; erp_annual_spend_ytd <%#Variable.VErpAnnualSpendYtd%>; risk_tier <%#Variable.VRiskTier%>; risk_soc2_on_file <%#Variable.VRiskSoc2OnFile%>; trade_rps_screening <%#Variable.VTradeRpsScreening%>; trade_operating_countries <%#Variable.VTradeOperatingCountries%>; contract_master_no <%#Variable.VContractMasterNo%>; contract_master_expiration <%#Variable.VContractMasterExpiration%>; contract_payment_terms <%#Variable.VContractPaymentTerms%>; contract_liability_cap <%#Variable.VContractLiabilityCap%>; contract_nda_expiration <%#Variable.VContractNdaExpiration%>; contract_coi_expiration <%#Variable.VContractCoiExpiration%>; hist_prior_agreements <%#Variable.VHistPriorAgreements%>; hist_avg_redline_rounds <%#Variable.VHistAvgRedlineRounds%>; hist_last_cycle_days <%#Variable.VHistLastCycleDays%>; hist_last_legal_owner <%#Variable.VHistLastLegalOwner%>; hist_prior_positions <%#Variable.VHistPriorPositions%>; hist_open_issues <%#Variable.VHistOpenIssues%>. Answer with the routing_review XML only.",
+      "documents": "params",
+      "output": "RouteXml",
+      "on": {
+        "success": "lanes",
+        "failure": "logAgentFailed"
+      }
+    },
+    {
+      "id": "lanes",
+      "name": "Read the routing lanes",
+      "kind": "setVariable",
+      "set": {
+        "RouteLegal": {
+          "var": "RouteXml.AgentFinalResponseXml.routing_review.route_legal"
+        },
+        "RouteFinance": {
+          "var": "RouteXml.AgentFinalResponseXml.routing_review.route_finance"
+        },
+        "RouteInfoSec": {
+          "var": "RouteXml.AgentFinalResponseXml.routing_review.route_infosec"
+        }
+      },
+      "next": "lanePair"
+    },
+    {
+      "id": "lanePair",
+      "name": "Finance and InfoSec lanes",
+      "kind": "setVariable",
+      "set": {
+        "Lanes": {
+          "code": "return Convert.ToString(GetVariableValue(\"RouteFinance\")) + \"-\" + Convert.ToString(GetVariableValue(\"RouteInfoSec\"));"
+        }
+      },
+      "next": "summaryTemplate"
+    },
+    {
+      "id": "summaryTemplate",
+      "name": "Find the routing summary template",
+      "kind": "findDocumentsByFolder",
+      "folder": {
+        "path": "/Agents in CLM/Templates/Routing summary"
+      },
+      "output": "SummaryTemplate",
+      "on": {
+        "match": "summary",
+        "noMatch": "logNoTemplate",
+        "failure": "logNoTemplate"
+      }
+    },
+    {
+      "id": "summary",
+      "name": "Write the routing summary",
+      "kind": "xmlMergeDocument",
+      "data": "RouteXml",
+      "template": {
+        "var": "SummaryTemplate"
+      },
+      "documentName": "Routing summary <%#XmlVariables.Params.Documents.Document.ParentFolderName%>",
+      "folder": {
+        "path": "/Agents in CLM/Working/"
+      },
+      "waitForPdf": true,
+      "output": "RoutingSummary",
+      "on": {
+        "success": "reviewDocs",
+        "failure": "logMergeFailed",
+        "timedOut": "logMergeFailed"
+      }
+    },
+    {
+      "id": "reviewDocs",
+      "name": "Summary and paper for review",
+      "kind": "setVariable",
+      "set": {
+        "ReviewDocs": "<%#XmlVariables.RoutingSummary.Documents.Document.Id%>|<%#XmlVariables.Params.Documents.Document.Id%>"
+      },
+      "next": "decide"
+    },
+    {
+      "id": "decide",
+      "name": "Which approvals",
+      "kind": "decision",
+      "branches": [
+        {
+          "label": "Finance and InfoSec",
+          "when": {
+            "var": "Lanes",
+            "op": "equals",
+            "value": "YES-YES"
+          },
+          "to": "both"
+        },
+        {
+          "label": "Finance",
+          "when": {
+            "var": "Lanes",
+            "op": "equals",
+            "value": "YES-NO"
+          },
+          "to": "finance"
+        },
+        {
+          "label": "InfoSec",
+          "when": {
+            "var": "Lanes",
+            "op": "equals",
+            "value": "NO-YES"
+          },
+          "to": "infosec"
+        }
+      ],
+      "else": {
+        "label": "Legal only",
+        "to": "legal"
+      }
+    },
+    {
+      "id": "both",
+      "name": "Finance and InfoSec approval",
+      "kind": "approve",
+      "assignee": "submitter",
+      "documents": {
+        "var": "ReviewDocs"
+      },
+      "instructions": "The routing agent sent this supplier paper to Finance and InfoSec. Read your brief in the routing summary.",
+      "on": {
+        "approved": "legal",
+        "rejected": "logRejected"
+      }
+    },
+    {
+      "id": "finance",
+      "name": "Finance approval",
+      "kind": "approve",
+      "assignee": "submitter",
+      "documents": {
+        "var": "ReviewDocs"
+      },
+      "instructions": "The routing agent sent this supplier paper to Finance. Read the finance brief in the routing summary.",
+      "on": {
+        "approved": "legal",
+        "rejected": "logRejected"
+      }
+    },
+    {
+      "id": "infosec",
+      "name": "InfoSec approval",
+      "kind": "approve",
+      "assignee": "submitter",
+      "documents": {
+        "var": "ReviewDocs"
+      },
+      "instructions": "The routing agent sent this supplier paper to InfoSec. Read the InfoSec brief in the routing summary.",
+      "on": {
+        "approved": "legal",
+        "rejected": "logRejected"
+      }
+    },
+    {
+      "id": "legal",
+      "name": "Legal review",
+      "kind": "choice",
+      "assignee": "submitter",
+      "documents": {
+        "var": "ReviewDocs"
+      },
+      "instructions": "Legal holds the pen on supplier paper. Approve, hold, or route to the Office of the General Counsel.",
+      "options": [
+        {
+          "label": "Approve",
+          "to": "finish"
+        },
+        {
+          "label": "Hold",
+          "to": "logHold"
+        },
+        {
+          "label": "Route to General Counsel",
+          "to": "gc"
+        }
+      ]
+    },
+    {
+      "id": "gc",
+      "name": "General Counsel approval",
+      "kind": "approve",
+      "assignee": "submitter",
+      "documents": {
+        "var": "ReviewDocs"
+      },
+      "instructions": "Legal routed this supplier paper to you.",
+      "on": {
+        "approved": "finish",
+        "rejected": "logRejected"
+      }
+    },
+    {
+      "id": "logNoMaster",
+      "name": "Log vendor master missing",
+      "kind": "logger",
+      "message": "No vendor master CSV under /Agents in CLM/Vendor master",
+      "next": "finish"
+    },
+    {
+      "id": "logNoVendor",
+      "name": "Log supplier not in vendor master",
+      "kind": "logger",
+      "message": "The supplier is not in the vendor master",
+      "next": "finish"
+    },
+    {
+      "id": "logNoTemplate",
+      "name": "Log template missing",
+      "kind": "logger",
+      "message": "A merge template is missing under /Agents in CLM/Templates",
+      "next": "finish"
+    },
+    {
+      "id": "logMergeFailed",
+      "name": "Log merge failed",
+      "kind": "logger",
+      "message": "An XML merge failed",
+      "next": "finish"
+    },
+    {
+      "id": "logAgentFailed",
+      "name": "Log agent failed",
+      "kind": "logger",
+      "message": "The routing agent step failed",
+      "next": "finish"
+    },
+    {
+      "id": "logRejected",
+      "name": "Log rejected",
+      "kind": "logger",
+      "message": "An approver rejected the supplier paper",
+      "next": "finish"
+    },
+    {
+      "id": "logHold",
+      "name": "Log on hold",
+      "kind": "logger",
+      "message": "Legal put the supplier paper on hold",
+      "next": "finish"
+    },
+    {
+      "id": "finish",
+      "kind": "finish"
+    }
+  ]
+}

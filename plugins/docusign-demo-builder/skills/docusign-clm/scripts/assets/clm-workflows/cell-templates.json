@@ -5827,6 +5827,59 @@
      "data-error-state": false
     }
    }
+  },
+  "AIAgentActivity": {
+   "size": {
+    "width": 100,
+    "height": 100
+   },
+   "content": "",
+   "type": "springcm.Step",
+   "angle": 0,
+   "activityName": "AIAgentActivity",
+   "group": "engineActivities",
+   "icon": {
+    "path": "aiagent.svg#Dark",
+    "color": "#305CDE"
+   },
+   "attrs": {
+    ".steptext": {
+     "ref-y": ".66",
+     "y-alignment": "middle",
+     "text": "",
+     "lineHeight": "1.4em"
+    },
+    ".description": {
+     "opacity": 0,
+     "ref": ".step-container",
+     "ref-x": 0.5,
+     "ref-dy": 0
+    },
+    ".descriptionbox": {
+     "width": 0,
+     "height": 0,
+     "rx": 0,
+     "ry": 0,
+     "x": 0,
+     "y": 0
+    },
+    ".descriptiontext": {
+     "text": ""
+    },
+    "use": {
+     "xlink:href": "/clm/atlassupport/scripts/jointjs/svg/aiagent.svg#Dark"
+    },
+    "svg": {
+     "color": "#305CDE",
+     "fill": "#fff"
+    },
+    "rect": {
+     "fill": "#305CDE"
+    },
+    ".step-container": {
+     "data-error-state": false
+    }
+   }
   }
  },
  "outputs": {
@@ -6839,6 +6892,16 @@
    {
     "value": "timed out",
     "name": "Timed Out"
+   }
+  ],
+  "AIAgentActivity": [
+   {
+    "value": "success",
+    "name": "Success"
+   },
+   {
+    "value": "failure",
+    "name": "Failure"
    }
   ]
  }
