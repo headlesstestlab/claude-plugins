@@ -1,0 +1,12 @@
+{
+  "id": "starter-internal-paper",
+  "name": "Internal paper",
+  "description": "The global Actions menu's entry for a contract on our paper (CLM site starter): opens the Internal paper configuration \u2014 pick the counterparty, the agreement type and its template; the draft generates and Legal reviews it where needed.",
+  "where": "actionsMenu",
+  "does": {
+    "docGen": "Internal paper"
+  },
+  "openIn": "newTab",
+  "passUser": true,
+  "icon": "edit-document-large"
+}

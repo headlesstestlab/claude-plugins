@@ -1,0 +1,30 @@
+{
+  "id": "countries",
+  "name": "Countries.csv",
+  "folder": "/_Custom_/System Files",
+  "description": "The countries a party is in: the Demo Hydrator's region list (webapp public/src/model/customize.js REGIONS names). Feeds the Dynamic Drop Down attribute Counterparty Profile ▸ Counterparty Country, which every Doc Gen form's Country dropdown links to; Parties.csv uses the same values.",
+  "values": [
+    "United States",
+    "Canada",
+    "United Kingdom",
+    "Ireland",
+    "Germany",
+    "France",
+    "Austria",
+    "Switzerland",
+    "Netherlands",
+    "Spain",
+    "Italy",
+    "Sweden",
+    "Norway",
+    "Denmark",
+    "Finland",
+    "Australia",
+    "New Zealand",
+    "Japan",
+    "Singapore",
+    "India",
+    "Brazil",
+    "Mexico"
+  ]
+}

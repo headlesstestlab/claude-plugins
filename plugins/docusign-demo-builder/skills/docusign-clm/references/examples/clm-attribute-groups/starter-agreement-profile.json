@@ -1,0 +1,71 @@
+{
+  "id": "starter-agreement-profile",
+  "name": "Agreement Profile",
+  "fields": [
+    {
+      "name": "Agreement Type",
+      "type": "Drop Down",
+      "values": [
+        "Master Service Agreement",
+        "Statement Of Work",
+        "Non-Disclosure Agreement",
+        "Services Agreement",
+        "Order Form",
+        "Subscription",
+        "Amendment",
+        "Change Order",
+        "Privacy and Security",
+        "Purchase Order",
+        "Supply / Distribution",
+        "Lease",
+        "Engagement Letter",
+        "Miscellaneous"
+      ]
+    },
+    {
+      "name": "Line of Business",
+      "type": "Drop Down",
+      "values": [
+        "Sales",
+        "Procurement",
+        "Partners",
+        "Corporate and Legal",
+        "Real Estate",
+        "Human Resources"
+      ]
+    },
+    {
+      "name": "Department",
+      "type": "Drop Down",
+      "values": [
+        "Sales",
+        "Procurement",
+        "IT",
+        "Facilities",
+        "Marketing",
+        "Operations",
+        "Finance",
+        "Human Resources",
+        "Legal"
+      ]
+    },
+    {
+      "name": "Legal Entity",
+      "type": "String"
+    },
+    {
+      "name": "Counterparty",
+      "type": "String"
+    },
+    {
+      "name": "Information Classification",
+      "type": "Drop Down",
+      "values": [
+        "Public",
+        "Internal",
+        "Confidential",
+        "Restricted"
+      ]
+    }
+  ]
+}

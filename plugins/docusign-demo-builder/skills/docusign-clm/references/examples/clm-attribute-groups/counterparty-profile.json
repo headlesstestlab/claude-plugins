@@ -16,6 +16,16 @@
       "name": "Counterparty Type",
       "type": "Dynamic Drop Down",
       "source": "party-types"
+    },
+    {
+      "name": "Counterparty Country",
+      "type": "Dynamic Drop Down",
+      "source": "countries"
+    },
+    {
+      "name": "Counterparty State",
+      "type": "Dynamic Drop Down",
+      "source": "states"
     }
   ]
 }

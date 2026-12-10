@@ -8,14 +8,79 @@
       "label": "Customer"
     },
     {
-      "kind": "text",
-      "label": "Customer Legal Name",
+      "kind": "radio",
+      "label": "Counterparty Source",
+      "options": [
+        "From the party list",
+        "New party"
+      ],
       "required": true
     },
     {
-      "kind": "text",
-      "label": "Customer Address",
-      "required": true
+      "kind": "csvDropdown",
+      "label": "Pick the Customer",
+      "csv": "Parties.csv",
+      "show": "Customer Legal Name",
+      "required": true,
+      "columns": [
+        {
+          "label": "Customer Legal Name",
+          "column": "Counterparty_Legal_Name"
+        },
+        {
+          "label": "Customer Address",
+          "column": "Counterparty_Address"
+        },
+        {
+          "label": "Customer Signer Name",
+          "column": "Counterparty_Signer_Name"
+        },
+        {
+          "label": "Customer Signer Email",
+          "column": "Counterparty_Signer_Email"
+        }
+      ],
+      "help": "From Parties.csv in CLM (_Custom_/System Files): picking a party fills its legal name, address and signer.",
+      "mergeIf": [
+        {
+          "field": "Counterparty Source",
+          "op": "equals",
+          "value": "From the party list"
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "label": "New Customer",
+      "fields": [
+        {
+          "kind": "text",
+          "label": "Customer Legal Name",
+          "required": true
+        },
+        {
+          "kind": "text",
+          "label": "Customer Address",
+          "required": true
+        },
+        {
+          "kind": "text",
+          "label": "Customer Signer Name",
+          "required": true
+        },
+        {
+          "kind": "text",
+          "label": "Customer Signer Email",
+          "required": true
+        }
+      ],
+      "mergeIf": [
+        {
+          "field": "Counterparty Source",
+          "op": "equals",
+          "value": "New party"
+        }
+      ]
     },
     {
       "kind": "text",
@@ -166,16 +231,6 @@
     },
     {
       "kind": "text",
-      "label": "Customer Signer Name",
-      "required": true
-    },
-    {
-      "kind": "text",
-      "label": "Customer Signer Email",
-      "required": true
-    },
-    {
-      "kind": "text",
       "label": "Company Signer Name",
       "required": true,
       "help": "Signing authority: the VP of Sales up to 1,000,000; the CFO above; Marcus Chen for Fontara UK Ltd, Fontara Europe Ltd and Fontara GmbH."
@@ -254,8 +309,6 @@
     "Signed for {{Legal Entity}}: {{Company Signer Name}}"
   ],
   "sample": {
-    "Customer Legal Name": "ClimbTech Financial",
-    "Customer Address": "800 Finance Street, Boston, MA 02110",
     "Master Agreement": "ClimbTech Financial Platform MSA",
     "Legal Entity": "Fontara, Inc.",
     "Order Number": "OF-0301",
@@ -267,8 +320,6 @@
     "Payment Terms Days": "45",
     "Order Effective Date": "12/04/2026",
     "Covered by an Existing DPA": "Yes",
-    "Customer Signer Name": "Mina Collier",
-    "Customer Signer Email": "climbtech-financial.mina.collier@example.com",
     "Company Signer Name": "Corey Ikso",
     "Company Signer Email": "fontara.corey.ikso@example.com"
   },

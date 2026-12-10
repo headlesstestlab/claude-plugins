@@ -1,0 +1,1079 @@
+{
+  "id": "starter-internal-paper",
+  "name": "Internal paper",
+  "description": "Company-neutral contract on our paper (CLM site starter): ONE form and configuration holding the five contract templates (Mutual NDA, MSA, SOW, Order Form, Amendment), as Docusign's own Contract - CREATE holds its MSA and Lease (CLM 194506). Our entity and the counterparty come from CSV files (Legal Entities.csv, Parties.csv; a new party is typed with dropdowns fed by the shared lists through the Counterparty Profile attributes); Agreement Type shows that kind's fields; the MSA's Term Type shows the term, renewal and notice fields and picks the term clause; Business Unit and Information Classification are CLM attributes. Launches 'Generated draft review' (files the draft in In negotiation/<counterparty>; Legal approves where the kind says so).",
+  "fields": [
+    {
+      "kind": "heading",
+      "label": "Our company"
+    },
+    {
+      "kind": "csvDropdown",
+      "label": "Pick Our Entity",
+      "csv": "Legal Entities.csv",
+      "show": "Legal Entity",
+      "required": true,
+      "help": "From Legal Entities.csv in CLM (_Custom_/System Files): our contracting entity, its address and signer.",
+      "columns": [
+        {
+          "label": "Legal Entity",
+          "column": "Legal_Entity"
+        },
+        {
+          "label": "Company Address",
+          "column": "Company_Address"
+        },
+        {
+          "label": "Company Signer Name",
+          "column": "Company_Signer_Name"
+        },
+        {
+          "label": "Company Signer Title",
+          "column": "Company_Signer_Title",
+          "hidden": true
+        },
+        {
+          "label": "Company Signer Email",
+          "column": "Company_Signer_Email"
+        }
+      ]
+    },
+    {
+      "kind": "dropdown",
+      "label": "Governing Law",
+      "options": [
+        "the State of Delaware",
+        "the State of New York",
+        "the State of California",
+        "England and Wales",
+        "Ireland",
+        "the Federal Republic of Germany"
+      ],
+      "required": true
+    },
+    {
+      "kind": "text",
+      "label": "Contract Owner",
+      "required": true,
+      "help": "The person in your company who owns this agreement."
+    },
+    {
+      "kind": "heading",
+      "label": "Counterparty"
+    },
+    {
+      "kind": "radio",
+      "label": "Counterparty Source",
+      "options": [
+        "From the party list",
+        "New party"
+      ],
+      "required": true
+    },
+    {
+      "kind": "csvDropdown",
+      "label": "Pick the Counterparty",
+      "csv": "Parties.csv",
+      "show": "Counterparty Legal Name",
+      "required": true,
+      "help": "From Parties.csv in CLM (_Custom_/System Files): picking a party fills its details. Not there? Choose New party.",
+      "columns": [
+        {
+          "label": "Counterparty Legal Name",
+          "column": "Counterparty_Legal_Name"
+        },
+        {
+          "label": "Counterparty Address",
+          "column": "Counterparty_Address"
+        },
+        {
+          "label": "Counterparty Type",
+          "column": "Counterparty_Type",
+          "hidden": true
+        },
+        {
+          "label": "Counterparty Industry",
+          "column": "Counterparty_Industry",
+          "hidden": true
+        },
+        {
+          "label": "Counterparty Region",
+          "column": "Counterparty_Region",
+          "hidden": true
+        },
+        {
+          "label": "Counterparty State",
+          "column": "Counterparty_State",
+          "hidden": true
+        },
+        {
+          "label": "Counterparty Country",
+          "column": "Counterparty_Country",
+          "hidden": true
+        },
+        {
+          "label": "Counterparty Registration Number",
+          "column": "Counterparty_Registration_Number",
+          "hidden": true
+        },
+        {
+          "label": "Counterparty Signer Name",
+          "column": "Counterparty_Signer_Name"
+        },
+        {
+          "label": "Counterparty Signer Title",
+          "column": "Counterparty_Signer_Title"
+        },
+        {
+          "label": "Counterparty Signer Email",
+          "column": "Counterparty_Signer_Email"
+        },
+        {
+          "label": "Counterparty Signer Phone",
+          "column": "Counterparty_Signer_Phone",
+          "hidden": true
+        }
+      ],
+      "mergeIf": [
+        {
+          "field": "Counterparty Source",
+          "op": "equals",
+          "value": "From the party list"
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "label": "New Counterparty",
+      "fields": [
+        {
+          "kind": "text",
+          "label": "Counterparty Legal Name",
+          "required": true,
+          "help": "Their legal name as it signs."
+        },
+        {
+          "kind": "attributeDropdown",
+          "label": "Counterparty Type",
+          "attribute": "Counterparty Type",
+          "required": true
+        },
+        {
+          "kind": "attributeDropdown",
+          "label": "Counterparty Industry",
+          "attribute": "Counterparty Industry"
+        },
+        {
+          "kind": "attributeDropdown",
+          "label": "Counterparty Region",
+          "attribute": "Counterparty Region"
+        },
+        {
+          "kind": "text",
+          "label": "Counterparty Registration Number",
+          "help": "Company or tax registration number, where the contract names one."
+        },
+        {
+          "kind": "text",
+          "label": "Counterparty Address",
+          "required": true,
+          "help": "Street, city and postal code, as the contract prints it."
+        },
+        {
+          "kind": "attributeDropdown",
+          "label": "Counterparty State",
+          "attribute": "Counterparty State",
+          "help": "US parties."
+        },
+        {
+          "kind": "attributeDropdown",
+          "label": "Counterparty Country",
+          "attribute": "Counterparty Country",
+          "required": true
+        },
+        {
+          "kind": "text",
+          "label": "Counterparty Signer Name",
+          "required": true
+        },
+        {
+          "kind": "text",
+          "label": "Counterparty Signer Title"
+        },
+        {
+          "kind": "text",
+          "label": "Counterparty Signer Email",
+          "required": true
+        },
+        {
+          "kind": "text",
+          "label": "Counterparty Signer Phone"
+        }
+      ],
+      "mergeIf": [
+        {
+          "field": "Counterparty Source",
+          "op": "equals",
+          "value": "New party"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "label": "Agreement"
+    },
+    {
+      "kind": "dropdown",
+      "label": "Agreement Type",
+      "options": [
+        "Non-Disclosure Agreement",
+        "Master Service Agreement",
+        "Statement Of Work",
+        "Order Form",
+        "Amendment"
+      ],
+      "required": true,
+      "help": "Pick the template of the same kind on the next step."
+    },
+    {
+      "kind": "section",
+      "label": "Mutual NDA",
+      "fields": [
+        {
+          "kind": "text",
+          "label": "Purpose",
+          "required": true,
+          "help": "The relationship the information is shared for."
+        },
+        {
+          "kind": "date",
+          "label": "Effective Date",
+          "format": "MMMM d, yyyy",
+          "required": true,
+          "today": true
+        },
+        {
+          "kind": "text",
+          "label": "Document Title",
+          "hidden": true,
+          "default": "Mutual NDA"
+        },
+        {
+          "kind": "text",
+          "label": "Line of Business",
+          "hidden": true,
+          "default": "Corporate and Legal"
+        },
+        {
+          "kind": "text",
+          "label": "Filing Folder",
+          "hidden": true,
+          "default": "In negotiation"
+        },
+        {
+          "kind": "text",
+          "label": "Needs Approval",
+          "hidden": true,
+          "default": "No"
+        }
+      ],
+      "mergeIf": [
+        {
+          "field": "Agreement Type",
+          "op": "equals",
+          "value": "Non-Disclosure Agreement"
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "label": "MSA",
+      "fields": [
+        {
+          "kind": "text",
+          "label": "Agreement Number",
+          "required": true
+        },
+        {
+          "kind": "date",
+          "label": "Effective Date",
+          "format": "MMMM d, yyyy",
+          "required": true,
+          "today": true
+        },
+        {
+          "kind": "dropdown",
+          "label": "Term Type",
+          "options": [
+            "Fixed term",
+            "Automatic renewal",
+            "Evergreen"
+          ],
+          "required": true
+        },
+        {
+          "kind": "number",
+          "label": "Initial Term in Months",
+          "required": true,
+          "mergeIf": [
+            {
+              "field": "Term Type",
+              "op": "notEquals",
+              "value": "Evergreen"
+            }
+          ]
+        },
+        {
+          "kind": "number",
+          "label": "Renewal Term in Months",
+          "required": true,
+          "default": "12",
+          "mergeIf": [
+            {
+              "field": "Term Type",
+              "op": "equals",
+              "value": "Automatic renewal"
+            }
+          ]
+        },
+        {
+          "kind": "number",
+          "label": "Renewal Notice Days",
+          "required": true,
+          "default": "90",
+          "mergeIf": [
+            {
+              "field": "Term Type",
+              "op": "equals",
+              "value": "Automatic renewal"
+            }
+          ]
+        },
+        {
+          "kind": "number",
+          "label": "Termination Notice Days",
+          "required": true,
+          "default": "90",
+          "help": "Either party may end it on this much written notice.",
+          "mergeIf": [
+            {
+              "field": "Term Type",
+              "op": "equals",
+              "value": "Evergreen"
+            }
+          ]
+        },
+        {
+          "kind": "currency",
+          "label": "Annual Fee",
+          "decimals": 2,
+          "required": true
+        },
+        {
+          "kind": "number",
+          "label": "Total Contract Value",
+          "required": true,
+          "help": "Over 1,000,000 goes to the VP of Sales and the CFO."
+        },
+        {
+          "kind": "dropdown",
+          "label": "Currency",
+          "options": [
+            "USD",
+            "GBP",
+            "EUR"
+          ],
+          "required": true
+        },
+        {
+          "kind": "dropdown",
+          "label": "Payment Terms Days",
+          "options": [
+            "30",
+            "45",
+            "60",
+            "90"
+          ],
+          "required": true,
+          "help": "Net 45 and Net 60 are standard; beyond Net 60 goes to the Finance Director."
+        },
+        {
+          "kind": "radio",
+          "label": "Covered by an Existing DPA",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "required": true
+        },
+        {
+          "kind": "text",
+          "label": "Document Title",
+          "hidden": true,
+          "default": "MSA"
+        },
+        {
+          "kind": "text",
+          "label": "Line of Business",
+          "hidden": true,
+          "default": "Sales"
+        },
+        {
+          "kind": "text",
+          "label": "Filing Folder",
+          "hidden": true,
+          "default": "In negotiation"
+        },
+        {
+          "kind": "text",
+          "label": "Needs Approval",
+          "hidden": true,
+          "default": "Yes"
+        }
+      ],
+      "mergeIf": [
+        {
+          "field": "Agreement Type",
+          "op": "equals",
+          "value": "Master Service Agreement"
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "label": "SOW",
+      "fields": [
+        {
+          "kind": "text",
+          "label": "Master Agreement",
+          "required": true
+        },
+        {
+          "kind": "text",
+          "label": "SOW Number",
+          "required": true
+        },
+        {
+          "kind": "date",
+          "label": "SOW Effective Date",
+          "format": "MMMM d, yyyy",
+          "required": true,
+          "today": true
+        },
+        {
+          "kind": "text",
+          "label": "Project Name",
+          "required": true
+        },
+        {
+          "kind": "text",
+          "label": "Scope of Services",
+          "required": true
+        },
+        {
+          "kind": "number",
+          "label": "Duration in Weeks",
+          "required": true
+        },
+        {
+          "kind": "dropdown",
+          "label": "Currency",
+          "options": [
+            "USD",
+            "GBP",
+            "EUR"
+          ],
+          "required": true
+        },
+        {
+          "kind": "radio",
+          "label": "Fee Model",
+          "options": [
+            "Fixed fee",
+            "Time and materials"
+          ],
+          "required": true
+        },
+        {
+          "kind": "currency",
+          "label": "Fixed Fee",
+          "decimals": 2,
+          "mergeIf": [
+            {
+              "field": "Fee Model",
+              "op": "equals",
+              "value": "Fixed fee"
+            }
+          ]
+        },
+        {
+          "kind": "currency",
+          "label": "Day Rate",
+          "decimals": 2,
+          "mergeIf": [
+            {
+              "field": "Fee Model",
+              "op": "equals",
+              "value": "Time and materials"
+            }
+          ]
+        },
+        {
+          "kind": "number",
+          "label": "Estimated Days",
+          "mergeIf": [
+            {
+              "field": "Fee Model",
+              "op": "equals",
+              "value": "Time and materials"
+            }
+          ]
+        },
+        {
+          "kind": "dropdown",
+          "label": "Intellectual Property Position",
+          "options": [
+            "Standard",
+            "Acceptable",
+            "Fallback"
+          ],
+          "required": true,
+          "help": "Standard: sign. Acceptable: legal operations reviews. Fallback: the furthest we go, general counsel's approval. Wording from the Clause Library (sell side)."
+        },
+        {
+          "kind": "text",
+          "label": "Document Title",
+          "hidden": true,
+          "default": "SOW"
+        },
+        {
+          "kind": "text",
+          "label": "Line of Business",
+          "hidden": true,
+          "default": "Sales"
+        },
+        {
+          "kind": "text",
+          "label": "Filing Folder",
+          "hidden": true,
+          "default": "In negotiation"
+        },
+        {
+          "kind": "text",
+          "label": "Needs Approval",
+          "hidden": true,
+          "default": "Yes"
+        }
+      ],
+      "mergeIf": [
+        {
+          "field": "Agreement Type",
+          "op": "equals",
+          "value": "Statement Of Work"
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "label": "Order Form",
+      "fields": [
+        {
+          "kind": "text",
+          "label": "Master Agreement",
+          "required": true,
+          "help": "The master agreement this order is placed under, with its date, e.g. Platform MSA dated 14 March 2023."
+        },
+        {
+          "kind": "text",
+          "label": "Order Number",
+          "required": true
+        },
+        {
+          "kind": "number",
+          "label": "Users",
+          "required": true
+        },
+        {
+          "kind": "currency",
+          "label": "Price per User per Month",
+          "required": true,
+          "decimals": 2
+        },
+        {
+          "kind": "number",
+          "label": "Term in Months",
+          "required": true
+        },
+        {
+          "kind": "number",
+          "label": "Total Order Value",
+          "required": true,
+          "help": "Users x price x term. Over 1,000,000 goes to the VP of Sales and the CFO."
+        },
+        {
+          "kind": "dropdown",
+          "label": "Currency",
+          "options": [
+            "USD",
+            "GBP",
+            "EUR"
+          ],
+          "required": true
+        },
+        {
+          "kind": "dropdown",
+          "label": "Payment Terms Days",
+          "options": [
+            "30",
+            "45",
+            "60",
+            "90"
+          ],
+          "required": true,
+          "help": "Net 45 and Net 60 are standard; beyond Net 60 goes to the Finance Director."
+        },
+        {
+          "kind": "date",
+          "label": "Order Effective Date",
+          "format": "MMMM d, yyyy",
+          "required": true,
+          "today": true
+        },
+        {
+          "kind": "radio",
+          "label": "Covered by an Existing DPA",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "required": true
+        },
+        {
+          "kind": "radio",
+          "label": "One-Time Implementation Fee",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "help": "Yes adds a dated one-time fee for onboarding the users above (Agreement Manager's AI tracks it as a one-time payment obligation)."
+        },
+        {
+          "kind": "number",
+          "label": "Implementation Fee",
+          "mergeIf": [
+            {
+              "field": "One-Time Implementation Fee",
+              "op": "equals",
+              "value": "Yes"
+            }
+          ]
+        },
+        {
+          "kind": "date",
+          "label": "Implementation Fee Due Date",
+          "format": "MMMM d, yyyy",
+          "mergeIf": [
+            {
+              "field": "One-Time Implementation Fee",
+              "op": "equals",
+              "value": "Yes"
+            }
+          ],
+          "help": "A business day; with Net 90, 90 days after the Order Effective Date."
+        },
+        {
+          "kind": "radio",
+          "label": "Customer Termination for Convenience",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "help": "Yes lets the customer end this order on 90 days' written notice."
+        },
+        {
+          "kind": "text",
+          "label": "Document Title",
+          "hidden": true,
+          "default": "Order Form"
+        },
+        {
+          "kind": "text",
+          "label": "Line of Business",
+          "hidden": true,
+          "default": "Sales"
+        },
+        {
+          "kind": "text",
+          "label": "Filing Folder",
+          "hidden": true,
+          "default": "In negotiation"
+        },
+        {
+          "kind": "text",
+          "label": "Needs Approval",
+          "hidden": true,
+          "default": "Yes"
+        }
+      ],
+      "mergeIf": [
+        {
+          "field": "Agreement Type",
+          "op": "equals",
+          "value": "Order Form"
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "label": "Amendment",
+      "fields": [
+        {
+          "kind": "text",
+          "label": "Original Agreement",
+          "required": true
+        },
+        {
+          "kind": "text",
+          "label": "Amendment Number",
+          "required": true
+        },
+        {
+          "kind": "date",
+          "label": "Amendment Effective Date",
+          "format": "MMMM d, yyyy",
+          "required": true,
+          "today": true
+        },
+        {
+          "kind": "checkbox",
+          "label": "Extend the Term"
+        },
+        {
+          "kind": "date",
+          "label": "New Expiration Date",
+          "format": "MMMM d, yyyy",
+          "mergeIf": [
+            {
+              "field": "Extend the Term",
+              "op": "equals",
+              "value": "true"
+            }
+          ]
+        },
+        {
+          "kind": "checkbox",
+          "label": "Change the Fees"
+        },
+        {
+          "kind": "dropdown",
+          "label": "Currency",
+          "options": [
+            "USD",
+            "GBP",
+            "EUR"
+          ],
+          "mergeIf": [
+            {
+              "field": "Change the Fees",
+              "op": "equals",
+              "value": "true"
+            }
+          ]
+        },
+        {
+          "kind": "currency",
+          "label": "New Annual Fee",
+          "decimals": 2,
+          "mergeIf": [
+            {
+              "field": "Change the Fees",
+              "op": "equals",
+              "value": "true"
+            }
+          ]
+        },
+        {
+          "kind": "dropdown",
+          "label": "Liability Position",
+          "options": [
+            "No change",
+            "Standard",
+            "Acceptable",
+            "Fallback"
+          ],
+          "required": true,
+          "help": "Pick a new limitation of liability only if it changes. Standard: sign. Acceptable: legal operations reviews. Fallback: the furthest we go, general counsel's approval. Wording from the Clause Library (sell side)."
+        },
+        {
+          "kind": "text",
+          "label": "Document Title",
+          "hidden": true,
+          "default": "Amendment"
+        },
+        {
+          "kind": "text",
+          "label": "Line of Business",
+          "hidden": true,
+          "default": "Sales"
+        },
+        {
+          "kind": "text",
+          "label": "Filing Folder",
+          "hidden": true,
+          "default": "In negotiation"
+        },
+        {
+          "kind": "text",
+          "label": "Needs Approval",
+          "hidden": true,
+          "default": "Yes"
+        }
+      ],
+      "mergeIf": [
+        {
+          "field": "Agreement Type",
+          "op": "equals",
+          "value": "Amendment"
+        }
+      ]
+    },
+    {
+      "kind": "heading",
+      "label": "Record"
+    },
+    {
+      "kind": "attributeDropdown",
+      "label": "Business Unit",
+      "attribute": "Department",
+      "tag": "Department",
+      "required": true,
+      "help": "The department that owns it (Agreement Profile ▸ Department)."
+    },
+    {
+      "kind": "attributeDropdown",
+      "label": "Information Classification",
+      "attribute": "Information Classification",
+      "required": true
+    },
+    {
+      "kind": "date",
+      "label": "Submission Date",
+      "hidden": true,
+      "readOnly": true,
+      "today": true,
+      "format": "MMMM d, yyyy"
+    }
+  ],
+  "templates": [
+    {
+      "name": "Standard Mutual NDA Template",
+      "paragraphs": [
+        "MUTUAL NON-DISCLOSURE AGREEMENT",
+        "This Mutual Non-Disclosure Agreement is made on {{Effective Date}} between {{Legal Entity}}, {{Company Address}} (\"Company\"), and {{Counterparty Legal Name}}, {{Counterparty Address}} (\"Counterparty\"). The parties share information for the purpose of {{Purpose}} (the \"Purpose\").",
+        "1. Confidential Information. Information either party discloses that is marked or identified as confidential, or that a reasonable person would understand to be confidential. Oral disclosures are confirmed in writing within 30 days.",
+        "2. Exclusions. Information that is public, already known to the recipient, independently developed, or received from a third party without restriction is not Confidential Information.",
+        "3. Use. Each party uses the other's Confidential Information only for the Purpose and shares it only with people who need to know it and are bound by duties at least as protective.",
+        "4. Compelled disclosure. A party may disclose what the law requires, with prompt notice to the other where the law permits, and no more than the law requires.",
+        "5. Term. This Agreement lasts two years from the Effective Date. Confidentiality obligations survive for three years after it ends; trade secrets stay protected while they remain trade secrets.",
+        "6. Return or destruction. On request, each party returns or destroys the other's Confidential Information and confirms it in writing. Copies kept in backups or by law stay confidential.",
+        "7. Remedies. Either party may seek injunctive relief. No licence is granted, and information is provided as is.",
+        "8. Governing law. This Agreement is governed by the laws of {{Governing Law}}.",
+        "Signed for {{Counterparty Legal Name}}: {{Counterparty Signer Name}}",
+        "Signed for {{Legal Entity}}: {{Company Signer Name}}"
+      ]
+    },
+    {
+      "name": "Standard MSA Template",
+      "paragraphs": [
+        "MASTER SERVICES AGREEMENT {{Agreement Number}}",
+        "This Master Services Agreement is made on {{Effective Date}} between {{Legal Entity}}, {{Company Address}} (\"Company\"), and {{Counterparty Legal Name}}, {{Counterparty Address}} (\"Customer\").",
+        "1. Services. Company provides its platform and the services described in each Order Form or Statement of Work under this Agreement.",
+        {
+          "text": "2. Term. This Agreement begins on the Effective Date and continues for an Initial Term of {{Initial Term in Months}} months, then ends unless the parties renew it in writing.",
+          "when": {
+            "field": "Term Type",
+            "is": "Fixed term"
+          }
+        },
+        {
+          "text": "2. Term. This Agreement begins on the Effective Date and continues for an Initial Term of {{Initial Term in Months}} months. It renews automatically for successive {{Renewal Term in Months}}-month periods unless either party gives written notice of non-renewal at least {{Renewal Notice Days}} days before the end of the then-current term.",
+          "when": {
+            "field": "Term Type",
+            "is": "Automatic renewal"
+          }
+        },
+        {
+          "text": "2. Term. This Agreement begins on the Effective Date and continues until either party ends it by giving at least {{Termination Notice Days}} days' written notice.",
+          "when": {
+            "field": "Term Type",
+            "is": "Evergreen"
+          }
+        },
+        "3. Fees and payment. Customer pays {{Currency}} {{Annual Fee}} a year, {{Currency}} {{Total Contract Value}} over the Initial Term, invoiced annually in advance. Each invoice is payable {{Payment Terms Days}} days from the invoice date.",
+        "4. Limitation of liability. Company's aggregate liability is capped at fees paid in the prior 3 months. Company is not liable for any indirect, incidental, special or consequential damages, including lost profits, lost data and lost revenue, even if Company was advised of the possibility of such loss. Company's IP indemnity obligations are subject to the separate cap the Indemnification clause states, and no other claim is excluded from the cap.",
+        "5. Indemnification. Company shall defend Customer against third-party claims that the platform, used as documented, infringes a third party's intellectual property rights, and shall pay the damages finally awarded on such a claim. Company's total liability under this indemnity is capped at the fees paid in the prior 12 months, and the indemnity does not cover claims arising from Customer's modifications, combinations with third-party products, or use outside the documented purpose. Customer shall defend and indemnify Company against any claim arising from Customer data, Customer's industry-specific regulatory obligations, or Customer's breach of this Agreement.",
+        "6. Intellectual property. Company owns all deliverables, including custom-built features, and Customer assigns to Company any rights it acquires in them; Customer receives only a limited license to use them. Company may reuse, productize and commercialize any improvement, idea or feedback Customer provides, without compensation or attribution.",
+        "7. Confidentiality. Customer shall keep Company's Confidential Information confidential during the term and for three (3) years after termination. Company's personnel may use information they retain in unaided memory, including technical know-how, without breaching this clause. Company may disclose Confidential Information to its affiliates and subcontractors who are bound by written confidentiality obligations.",
+        "8. Data privacy and security. Company shall process Customer data in accordance with its published privacy policy, which Company may update on 30 days' notice. The parties shall enter into a DPA only if Customer requests one in writing. Company may use aggregated, anonymized data derived from Customer data to improve its products and services.",
+        {
+          "text": "9. Data processing addendum. The parties will sign Company's Data Processing Addendum before any Customer Personal Data is processed under this Agreement.",
+          "when": {
+            "field": "Covered by an Existing DPA",
+            "is": "No"
+          }
+        },
+        {
+          "text": "9. Data processing addendum. Customer Personal Data is processed under the Data Processing Addendum the parties have already signed.",
+          "when": {
+            "field": "Covered by an Existing DPA",
+            "is": "Yes"
+          }
+        },
+        "10. Assignment. Company may assign this Agreement to its affiliates, successors or financing parties without Customer's consent. Customer may not assign it without Company's prior written consent, which Company may withhold in its discretion. A change of control at Customer, including an acquisition or a majority-stake investment, requires Company's consent, and if Company does not consent it may terminate this Agreement by written notice within 60 days after the change.",
+        "11. Insurance. Company shall maintain commercial general liability insurance and professional liability (errors and omissions) insurance of at least $1,000,000 each. Customer is not named as an additional insured, and Company provides certificates of insurance at signing only.",
+        "12. Governing law. This Agreement is governed by the laws of {{Governing Law}}.",
+        "13. Entire agreement. Company's standard online terms of service and acceptable use policy are incorporated by reference and may be updated by Company with 30 days' notice. Company's click-through terms in the platform interface govern day-to-day usage. In a conflict, Company's most current published terms take precedence over this Agreement for operational matters.",
+        "Signed for {{Counterparty Legal Name}}: {{Counterparty Signer Name}}",
+        "Signed for {{Legal Entity}}: {{Company Signer Name}}"
+      ]
+    },
+    {
+      "name": "Standard SOW Template",
+      "paragraphs": [
+        "STATEMENT OF WORK {{SOW Number}}",
+        "This Statement of Work is made on {{SOW Effective Date}} between {{Legal Entity}}, {{Company Address}} (\"Company\"), and {{Counterparty Legal Name}}, {{Counterparty Address}} (\"Customer\"), under the {{Master Agreement}}. If this SOW and the master agreement conflict, the master agreement governs except where this SOW expressly says otherwise.",
+        "1. Project. {{Project Name}}. Company performs the following services over about {{Duration in Weeks}} weeks: {{Scope of Services}}",
+        {
+          "text": "2. Fees. Customer pays a fixed fee of {{Currency}} {{Fixed Fee}}, invoiced 50% on signature and 50% on acceptance of the final deliverable.",
+          "when": {
+            "field": "Fee Model",
+            "is": "Fixed fee"
+          }
+        },
+        {
+          "text": "2. Fees. Customer pays {{Currency}} {{Day Rate}} per consultant day, invoiced monthly in arrears for the days worked. The estimate is {{Estimated Days}} days; Company tells Customer in writing before it exceeds the estimate by more than 10%.",
+          "when": {
+            "field": "Fee Model",
+            "isNot": "Fixed fee"
+          }
+        },
+        "3. Acceptance. Customer has 10 business days after delivery to accept a deliverable or to describe in writing how it fails the agreed specification; a deliverable not rejected in that time is accepted.",
+        "4. Changes. Any change to the scope, fees or schedule needs a change order signed by both parties.",
+        {
+          "text": "5. Intellectual property. Company owns all deliverables, including custom-built features, and Customer assigns to Company any rights it acquires in them; Customer receives only a limited license to use them. Company may reuse, productize and commercialize any improvement, idea or feedback Customer provides, without compensation or attribution.",
+          "when": {
+            "field": "Intellectual Property Position",
+            "is": "Standard"
+          }
+        },
+        {
+          "text": "5. Intellectual property. Company retains ownership of its pre-existing IP and the platform. Customer owns its data. Deliverables created under SOWs default to Company ownership unless the SOW explicitly designates them as \"custom development\" and Customer pays a premium; in that case Customer owns those deliverables.",
+          "when": {
+            "field": "Intellectual Property Position",
+            "is": "Acceptable"
+          }
+        },
+        {
+          "text": "5. Intellectual property. All deliverables created specifically for Customer under a SOW are owned by Customer upon payment. Company's background IP is licensed (not assigned) to Customer on a perpetual, irrevocable basis for any purpose reasonably related to Customer's use of the deliverables. No feedback license is granted without a separate signed agreement.",
+          "when": {
+            "field": "Intellectual Property Position",
+            "is": "Fallback"
+          }
+        },
+        "6. Governing law. This SOW is governed by the laws of {{Governing Law}}.",
+        "Signed for {{Counterparty Legal Name}}: {{Counterparty Signer Name}}",
+        "Signed for {{Legal Entity}}: {{Company Signer Name}}"
+      ]
+    },
+    {
+      "name": "Standard Order Form Template",
+      "paragraphs": [
+        "ORDER FORM {{Order Number}}",
+        "This Order Form is entered into by {{Legal Entity}}, {{Company Address}} (\"Company\") and {{Counterparty Legal Name}}, {{Counterparty Address}} (\"Customer\"), under the {{Master Agreement}} (the \"Agreement\"). Terms not defined here have the meanings given in the Agreement.",
+        "1. Subscription. Company grants Customer access to its platform for {{Users}} named users for {{Term in Months}} months from {{Order Effective Date}} (the \"Subscription Term\").",
+        "2. Fees. The fee is {{Currency}} {{Price per User per Month}} per user per month, {{Currency}} {{Total Order Value}} for the Subscription Term, invoiced annually in advance.",
+        "3. Payment. Each invoice is payable {{Payment Terms Days}} days from the invoice date. Undisputed amounts more than 30 days overdue accrue interest at 1% per month.",
+        "4. Additional users. If Customer's active users exceed the number above for three consecutive months, Customer will place an order for the higher quantity at the same price per user.",
+        {
+          "text": "5. Data protection. Company will process Customer Personal Data only under a Data Processing Addendum signed by the parties before any Customer Personal Data is processed under this Order Form.",
+          "when": {
+            "field": "Covered by an Existing DPA",
+            "is": "No"
+          }
+        },
+        {
+          "text": "5. Data protection. Company processes Customer Personal Data under the Data Processing Addendum the parties have already signed.",
+          "when": {
+            "field": "Covered by an Existing DPA",
+            "is": "Yes"
+          }
+        },
+        "6. Order of precedence. This Order Form is subject to the Agreement. If they conflict, this Order Form governs for the subscription it describes.",
+        {
+          "text": "7. One-Time Implementation Fee. Customer will pay Company a one-time implementation fee of {{Currency}} {{Implementation Fee}}, due on {{Implementation Fee Due Date}}, for onboarding the users above. This fee is payable once and is separate from the recurring subscription fees in section 2.",
+          "when": {
+            "field": "One-Time Implementation Fee",
+            "is": "Yes"
+          }
+        },
+        {
+          "text": "8. Termination for Convenience — Notice. Customer may terminate this Order Form for convenience by giving Company 90 days' written notice before the end of the Subscription Term.",
+          "when": {
+            "field": "Customer Termination for Convenience",
+            "is": "Yes"
+          }
+        },
+        "9. Governing law. This Order Form is governed by the laws of {{Governing Law}}.",
+        "Signed for {{Counterparty Legal Name}}: {{Counterparty Signer Name}}",
+        "Signed for {{Legal Entity}}: {{Company Signer Name}}"
+      ]
+    },
+    {
+      "name": "Standard Amendment Template",
+      "paragraphs": [
+        "AMENDMENT {{Amendment Number}} TO THE {{Original Agreement}}",
+        "This Amendment is made on {{Amendment Effective Date}} between {{Legal Entity}}, {{Company Address}} (\"Company\"), and {{Counterparty Legal Name}}, {{Counterparty Address}} (\"Customer\"), and amends the {{Original Agreement}} (the \"Agreement\").",
+        {
+          "text": "Term. The Agreement's term is extended to {{New Expiration Date}}. The renewal and notice provisions apply to the extended term.",
+          "when": {
+            "field": "Extend the Term",
+            "is": "true"
+          }
+        },
+        {
+          "text": "Fees. From the Amendment Effective Date the annual fee is {{Currency}} {{New Annual Fee}}, invoiced as the Agreement provides.",
+          "when": {
+            "field": "Change the Fees",
+            "is": "true"
+          }
+        },
+        {
+          "text": "Limitation of liability. The Agreement's limitation of liability clause is replaced with: Company's aggregate liability is capped at fees paid in the prior 3 months. Company is not liable for any indirect, incidental, special or consequential damages, including lost profits, lost data and lost revenue, even if Company was advised of the possibility of such loss. Company's IP indemnity obligations are subject to the separate cap the Indemnification clause states, and no other claim is excluded from the cap.",
+          "when": {
+            "field": "Liability Position",
+            "is": "Standard"
+          }
+        },
+        {
+          "text": "Limitation of liability. The Agreement's limitation of liability clause is replaced with: Each party's total aggregate liability is capped at fees paid in the prior 12 months. Neither party is liable for indirect, incidental, or consequential damages including lost profits. Confidentiality breaches, IP infringement, and fraud are excluded from the cap and consequential damages waiver.",
+          "when": {
+            "field": "Liability Position",
+            "is": "Acceptable"
+          }
+        },
+        {
+          "text": "Limitation of liability. The Agreement's limitation of liability clause is replaced with: Company's aggregate liability is capped at 2 times the fees paid in the prior 12 months. Neither party is liable for indirect, incidental or consequential damages, except as this clause provides. Liability for breach of confidentiality obligations, for data breaches, under indemnification obligations and for IP infringement is excluded from both the cap and that exclusion of damages. Company is liable for direct lost profits caused by service outages that exceed the agreed service level thresholds.",
+          "when": {
+            "field": "Liability Position",
+            "is": "Fallback"
+          }
+        },
+        "Everything else in the Agreement stays in force. If this Amendment and the Agreement conflict, this Amendment governs.",
+        "Governing law. This Amendment is governed by the laws of {{Governing Law}}.",
+        "Signed for {{Counterparty Legal Name}}: {{Counterparty Signer Name}}",
+        "Signed for {{Legal Entity}}: {{Company Signer Name}}"
+      ]
+    }
+  ],
+  "templateOnly": true
+}

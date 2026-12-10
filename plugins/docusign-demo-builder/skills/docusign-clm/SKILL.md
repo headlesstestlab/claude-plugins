@@ -2,7 +2,7 @@
 name: docusign-clm
 description: Builds Docusign CLM (Contract Lifecycle Management, formerly SpringCM) assets as files - Advanced Workflows as the designer's Import JSON (approvals, decisions, external review, signature, doc generation, child workflows, XPath on Params, attribute updates, folder moves), Doc Gen forms with their Word template, and classic eForms as HTML with attributes, show-if rules and the workflow each submit starts. Use it for anything that runs inside CLM - a CLM workflow, CLM intake or eForm, Doc Launcher or doc-gen form, a contract request, filing or metadata update in CLM - even if they only describe the process. Not for Workflow Builder (IAM) or Agreement Desk - use docusign-solution, docusign-workflow or docusign-request-type.
 metadata:
-  version: "v2026.12.10.3"
+  version: "v2026.12.10.5"
 ---
 
 # Docusign CLM builder
@@ -107,6 +107,17 @@ classification are attributes; free text, notes and one-off questions are custom
 
 **Doc Gen form rules:** merge tags have no spaces or special characters; a dropdown tag does not end in
 `Dropdown`; at most 50 options and 16 table columns; a condition's source is a dropdown, radio or checkbox.
+**Parties on Doc Gen forms come from a CSV, never typed fields:** the counterparty's legal name, address and signer
+are a radio *Counterparty Source* (`From the party list` / `New party`) + a `csvDropdown` on `Parties.csv` shown for the
+first + a section of typed fields shown for the second, both filling the same merge tags; our company's entity, address
+and signer a `csvDropdown` on `Legal Entities.csv`. The CSV column ids are the merge tags (`Counterparty_Legal_Name`,
+`Counterparty_Address`, `Counterparty_Signer_Name`, `Counterparty_Signer_Email`, `Legal_Entity`, `Company_Address`,
+`Company_Signer_Name`, `Company_Signer_Email`), so one file in `/_Custom_/System Files` feeds every form, sell- and
+buy-side (`Counterparty_Type`). A new party's Type/Industry/Region/Country/State are dropdowns linked to the
+Counterparty Profile attributes (Dynamic Drop Downs on one CSV list each), never per-form option lists. Contracts on our
+paper: ONE configuration with several templates (`templates`); their paper: an upload configuration (`upload: true`).
+Every section needs a merge tag (the compiler gives one). Examples: `clm-docgen-forms/starter-internal-paper`,
+`starter-external-paper`, `clm-data-files/parties`.
 
 **Site setup: menu entries, CSV lists and row choosers** (`references/workflow-format.md`, *Data files* and *Custom
 actions*; examples in `clm-custom-actions/`, `clm-data-files/`, `clm-attribute-groups/`,

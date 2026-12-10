@@ -1,0 +1,12 @@
+{
+  "id": "starter-external-paper",
+  "name": "External paper",
+  "description": "The global Actions menu's entry for the counterparty's own paper (CLM site starter): opens the External paper configuration \u2014 pick the counterparty, upload their document and supporting documents; Legal reviews it.",
+  "where": "actionsMenu",
+  "does": {
+    "docGen": "External paper"
+  },
+  "openIn": "newTab",
+  "passUser": true,
+  "icon": "edit-document-large"
+}

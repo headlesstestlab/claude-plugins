@@ -8,15 +8,30 @@
       "label": "Our company"
     },
     {
-      "kind": "text",
-      "label": "Legal Entity",
+      "kind": "csvDropdown",
+      "label": "Pick Our Entity",
+      "csv": "Legal Entities.csv",
+      "show": "Legal Entity",
       "required": true,
-      "help": "Your company's employing entity, e.g. Acme Software, Inc."
-    },
-    {
-      "kind": "text",
-      "label": "Company Address",
-      "required": true
+      "help": "From Legal Entities.csv in CLM (_Custom_/System Files): our contracting entity, its address and signer.",
+      "columns": [
+        {
+          "label": "Legal Entity",
+          "column": "Legal_Entity"
+        },
+        {
+          "label": "Company Address",
+          "column": "Company_Address"
+        },
+        {
+          "label": "Company Signer Name",
+          "column": "Company_Signer_Name"
+        },
+        {
+          "label": "Company Signer Title",
+          "column": "Company_Signer_Title"
+        }
+      ]
     },
     {
       "kind": "text",
@@ -56,7 +71,8 @@
       "kind": "date",
       "label": "Offer Date",
       "format": "d MMMM yyyy",
-      "required": true
+      "required": true,
+      "today": true
     },
     {
       "kind": "text",
@@ -102,29 +118,35 @@
     },
     {
       "kind": "heading",
-      "label": "Signer"
+      "label": "Record"
     },
     {
-      "kind": "text",
-      "label": "Company Signer Name",
+      "kind": "attributeDropdown",
+      "label": "Business Unit",
+      "attribute": "Department",
+      "tag": "Department",
+      "required": true,
+      "help": "The department that owns it (Agreement Profile ▸ Department)."
+    },
+    {
+      "kind": "attributeDropdown",
+      "label": "Information Classification",
+      "attribute": "Information Classification",
       "required": true
     },
     {
-      "kind": "text",
-      "label": "Company Signer Title",
-      "required": true
+      "kind": "date",
+      "label": "Submission Date",
+      "hidden": true,
+      "readOnly": true,
+      "today": true,
+      "format": "MMMM d, yyyy"
     },
     {
       "kind": "text",
       "label": "Document Title",
       "hidden": true,
       "default": "Offer Letter"
-    },
-    {
-      "kind": "text",
-      "label": "Agreement Type",
-      "hidden": true,
-      "default": ""
     },
     {
       "kind": "text",
@@ -170,8 +192,6 @@
     "Name: {{Candidate Name}}"
   ],
   "sample": {
-    "Legal Entity": "Acme Software, Inc.",
-    "Company Address": "100 Main Street, Austin, TX 78701",
     "Contract Owner": "Maya Patel",
     "Candidate Name": "Emma Li",
     "Candidate First Name": "Emma",
@@ -185,9 +205,7 @@
     "Annual Base Salary": "190000",
     "Target Bonus Percent": "20",
     "Paid Time Off Days": "20",
-    "Offer Expires": "12/16/2026",
-    "Company Signer Name": "Marcus Chen",
-    "Company Signer Title": "Chief Financial Officer"
+    "Offer Expires": "12/16/2026"
   },
   "templateOnly": true
 }

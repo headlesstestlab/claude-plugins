@@ -1,0 +1,40 @@
+{
+  "id": "legal-entities",
+  "name": "Legal Entities.csv",
+  "folder": "/_Custom_/System Files",
+  "description": "Our company's signing entities for the CLM site starter's Doc Gen forms (head office, UK, Europe), company-neutral until the demo company is set: Demo Hydrator's Make it look like the customer writes the company's own rows as a new version of this document (the forms keep its uid). Column ids are the merge tags the forms fill (Legal_Entity → Agreement Profile ▸ Legal Entity). Company-neutral rows name the neutral cast signers (src/cast.ts NEUTRAL_STAFF) with their lab inboxes; the Demo Hydrator writes the company's own rows.",
+  "columns": [
+    "Legal_Entity",
+    "Company_Address",
+    "Company_Country",
+    "Company_Signer_Name",
+    "Company_Signer_Title",
+    "Company_Signer_Email"
+  ],
+  "rows": [
+    [
+      "Your Company, Inc.",
+      "200 Market Street, Suite 400, Chicago, IL 60606, United States",
+      "United States",
+      "Rowan Hale",
+      "Chief Executive Officer",
+      "your-company.rowan.hale@example.com"
+    ],
+    [
+      "Your Company UK Ltd",
+      "1 Exchange Square, London EC2A 2BQ, United Kingdom",
+      "United Kingdom",
+      "Sasha Mercer",
+      "Chief Financial Officer",
+      "your-company.sasha.mercer@example.com"
+    ],
+    [
+      "Your Company Europe Ltd",
+      "10 Harcourt Street, Dublin 2, Ireland",
+      "Ireland",
+      "Sasha Mercer",
+      "Chief Financial Officer",
+      "your-company.sasha.mercer@example.com"
+    ]
+  ]
+}

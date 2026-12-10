@@ -1,8 +1,8 @@
 {
   "id": "starter-generated-draft",
   "name": "Generated draft review",
-  "description": "CLM site starter (company-neutral). Launched by the starter's six Document Generation configurations (Standard Mutual NDA, MSA, SOW, Order Form, Amendment, Offer Letter). Reads the form's hidden fields (Agreement Type, Line of Business, Filing Folder, Needs Approval) and the counterparty (or the candidate on an offer letter); files the draft's attributes (Agreement Profile: type, line of business, legal entity, counterparty; Contract Process: Status Draft, Contract Number from the form), names it '<counterparty> <Document Title>.docx' and files it in <Filing Folder>/<counterparty> (made if missing), then, where the form says Needs Approval = Yes, Legal approves it: approved -> In Negotiation, rejected -> stays Draft. Without approval the draft is marked In Negotiation. Never Executed, so a CLM with IAM site keeps it In progress. Task groups by name (portable).",
-  "paramsSchema": "<Params><Documents><Document><Id/><Name/></Document></Documents><TemplateFieldData><Counterparty_Legal_Name/><Candidate_Name/><Legal_Entity/><Contract_Owner/><Agreement_Type/><Line_of_Business/><Filing_Folder/><Needs_Approval/><Document_Title/><Agreement_Number/><SOW_Number/><Order_Number/><Amendment_Number/></TemplateFieldData></Params>",
+  "description": "CLM site starter (company-neutral). Launched by the starter's six Document Generation configurations (Standard Mutual NDA, MSA, SOW, Order Form, Amendment, Offer Letter). Reads the form's fields wherever the form keeps them (top level, a CSV chooser's container, the New party section or the agreement kind's section: TemplateFieldData nests them, Test 7/EC 2026-12-10), the hidden ones (Agreement Type, Line of Business, Filing Folder, Needs Approval) and the counterparty (or the candidate on an offer letter); files the draft's attributes (Agreement Profile: type, line of business, legal entity, counterparty; Contract Process: Status Draft, Contract Number from the form), names it '<counterparty> <Document Title>.docx' and files it in <Filing Folder>/<counterparty> (made if missing), then, where the form says Needs Approval = Yes, Legal approves it: approved -> In Negotiation, rejected -> stays Draft. Without approval the draft is marked In Negotiation. Never Executed, so a CLM with IAM site keeps it In progress. Files Department and Information Classification, and the CLM Agreement Details dates from the form's term (Effective Date; Expiration = effective + Initial Term months for a fixed or auto-renewing term, none for evergreen; renewal term and notice). Task groups by name (portable).",
+  "paramsSchema": "<Params><Documents><Document><Id/><Name/></Document></Documents><TemplateFieldData><Counterparty_Legal_Name/><Candidate_Name/><Legal_Entity/><Contract_Owner/><Agreement_Type/><Line_of_Business/><Filing_Folder/><Needs_Approval/><Document_Title/><Agreement_Number/><SOW_Number/><Order_Number/><Amendment_Number/><Department/><Information_Classification/><Term_Type/><Effective_Date/><Order_Effective_Date/><SOW_Effective_Date/><Amendment_Effective_Date/><Initial_Term_in_Months/><Renewal_Term_in_Months/><Renewal_Notice_Days/><Termination_Notice_Days/><Term_in_Months/><Pick_Our_Entity_Container><Legal_Entity/><Company_Address/><Company_Signer_Name/><Company_Signer_Title/><Company_Signer_Email/></Pick_Our_Entity_Container><Pick_the_Counterparty_Container><Counterparty_Legal_Name/><Counterparty_Address/></Pick_the_Counterparty_Container><New_Counterparty><Counterparty_Legal_Name/><Counterparty_Address/></New_Counterparty><Mutual_NDA><Document_Title/><Line_of_Business/><Filing_Folder/><Needs_Approval/><Agreement_Number/><SOW_Number/><Order_Number/><Amendment_Number/><Effective_Date/><Order_Effective_Date/><SOW_Effective_Date/><Amendment_Effective_Date/><Term_Type/><Initial_Term_in_Months/><Renewal_Term_in_Months/><Renewal_Notice_Days/><Termination_Notice_Days/><Term_in_Months/></Mutual_NDA><MSA><Document_Title/><Line_of_Business/><Filing_Folder/><Needs_Approval/><Agreement_Number/><SOW_Number/><Order_Number/><Amendment_Number/><Effective_Date/><Order_Effective_Date/><SOW_Effective_Date/><Amendment_Effective_Date/><Term_Type/><Initial_Term_in_Months/><Renewal_Term_in_Months/><Renewal_Notice_Days/><Termination_Notice_Days/><Term_in_Months/></MSA><SOW><Document_Title/><Line_of_Business/><Filing_Folder/><Needs_Approval/><Agreement_Number/><SOW_Number/><Order_Number/><Amendment_Number/><Effective_Date/><Order_Effective_Date/><SOW_Effective_Date/><Amendment_Effective_Date/><Term_Type/><Initial_Term_in_Months/><Renewal_Term_in_Months/><Renewal_Notice_Days/><Termination_Notice_Days/><Term_in_Months/></SOW><Order_Form><Document_Title/><Line_of_Business/><Filing_Folder/><Needs_Approval/><Agreement_Number/><SOW_Number/><Order_Number/><Amendment_Number/><Effective_Date/><Order_Effective_Date/><SOW_Effective_Date/><Amendment_Effective_Date/><Term_Type/><Initial_Term_in_Months/><Renewal_Term_in_Months/><Renewal_Notice_Days/><Termination_Notice_Days/><Term_in_Months/></Order_Form><Amendment><Document_Title/><Line_of_Business/><Filing_Folder/><Needs_Approval/><Agreement_Number/><SOW_Number/><Order_Number/><Amendment_Number/><Effective_Date/><Order_Effective_Date/><SOW_Effective_Date/><Amendment_Effective_Date/><Term_Type/><Initial_Term_in_Months/><Renewal_Term_in_Months/><Renewal_Notice_Days/><Termination_Notice_Days/><Term_in_Months/></Amendment></TemplateFieldData></Params>",
   "taskGroupsByName": true,
   "variables": [
     "Counterparty",
@@ -14,8 +14,22 @@
     {
       "name": "FillClmVersion",
       "type": "text",
-      "description": "4"
-    }
+      "description": "5"
+    },
+    "EffectiveDate",
+    "ExpirationDate",
+    "RenewalTerm",
+    "RenewalNotice",
+    "LegalEntity",
+    "LineOfBusiness",
+    "AgreementType",
+    "FilingFolder",
+    "DocumentTitle",
+    "NeedsApproval",
+    "ContractOwner",
+    "Department",
+    "InformationClassification",
+    "CounterpartyFolder"
   ],
   "steps": [
     {
@@ -24,10 +38,52 @@
       "kind": "setVariable",
       "set": {
         "Counterparty": {
-          "code": "var c = Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.Counterparty_Legal_Name\")).Trim();\nif (c != \"\") return c;\nreturn Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.Candidate_Name\")).Trim();"
+          "code": "var pre = new[] { \"\", \"Pick_Our_Entity_Container.\", \"Pick_the_Counterparty_Container.\", \"New_Counterparty.\", \"Mutual_NDA.\", \"MSA.\", \"SOW.\", \"Order_Form.\", \"Amendment.\" };\nforeach (var n in new[] { \"Counterparty_Legal_Name\", \"Candidate_Name\" }) foreach (var p in pre) { var v = Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + p + n)).Trim(); if (v != \"\") return v; }\nreturn \"\";"
         },
         "ContractNumber": {
-          "code": "foreach (var n in new[] { \"Agreement_Number\", \"SOW_Number\", \"Order_Number\", \"Amendment_Number\" }) { var v = Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + n)).Trim(); if (v != \"\") return v; }\nreturn \"\";"
+          "code": "var pre = new[] { \"\", \"Pick_Our_Entity_Container.\", \"Pick_the_Counterparty_Container.\", \"New_Counterparty.\", \"Mutual_NDA.\", \"MSA.\", \"SOW.\", \"Order_Form.\", \"Amendment.\" };\nforeach (var n in new[] { \"Agreement_Number\", \"SOW_Number\", \"Order_Number\", \"Amendment_Number\" }) foreach (var p in pre) { var v = Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + p + n)).Trim(); if (v != \"\") return v; }\nreturn \"\";"
+        },
+        "LegalEntity": {
+          "code": "var pre = new[] { \"\", \"Pick_Our_Entity_Container.\", \"Pick_the_Counterparty_Container.\", \"New_Counterparty.\", \"Mutual_NDA.\", \"MSA.\", \"SOW.\", \"Order_Form.\", \"Amendment.\" };\nforeach (var n in new[] { \"Legal_Entity\" }) foreach (var p in pre) { var v = Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + p + n)).Trim(); if (v != \"\") return v; }\nreturn \"\";"
+        },
+        "LineOfBusiness": {
+          "code": "var pre = new[] { \"\", \"Pick_Our_Entity_Container.\", \"Pick_the_Counterparty_Container.\", \"New_Counterparty.\", \"Mutual_NDA.\", \"MSA.\", \"SOW.\", \"Order_Form.\", \"Amendment.\" };\nforeach (var n in new[] { \"Line_of_Business\" }) foreach (var p in pre) { var v = Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + p + n)).Trim(); if (v != \"\") return v; }\nreturn \"\";"
+        },
+        "AgreementType": {
+          "code": "var pre = new[] { \"\", \"Pick_Our_Entity_Container.\", \"Pick_the_Counterparty_Container.\", \"New_Counterparty.\", \"Mutual_NDA.\", \"MSA.\", \"SOW.\", \"Order_Form.\", \"Amendment.\" };\nforeach (var n in new[] { \"Agreement_Type\" }) foreach (var p in pre) { var v = Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + p + n)).Trim(); if (v != \"\") return v; }\nreturn \"\";"
+        },
+        "FilingFolder": {
+          "code": "var pre = new[] { \"\", \"Pick_Our_Entity_Container.\", \"Pick_the_Counterparty_Container.\", \"New_Counterparty.\", \"Mutual_NDA.\", \"MSA.\", \"SOW.\", \"Order_Form.\", \"Amendment.\" };\nforeach (var n in new[] { \"Filing_Folder\" }) foreach (var p in pre) { var v = Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + p + n)).Trim(); if (v != \"\") return v; }\nreturn \"\";"
+        },
+        "DocumentTitle": {
+          "code": "var pre = new[] { \"\", \"Pick_Our_Entity_Container.\", \"Pick_the_Counterparty_Container.\", \"New_Counterparty.\", \"Mutual_NDA.\", \"MSA.\", \"SOW.\", \"Order_Form.\", \"Amendment.\" };\nforeach (var n in new[] { \"Document_Title\" }) foreach (var p in pre) { var v = Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + p + n)).Trim(); if (v != \"\") return v; }\nreturn \"\";"
+        },
+        "NeedsApproval": {
+          "code": "var pre = new[] { \"\", \"Pick_Our_Entity_Container.\", \"Pick_the_Counterparty_Container.\", \"New_Counterparty.\", \"Mutual_NDA.\", \"MSA.\", \"SOW.\", \"Order_Form.\", \"Amendment.\" };\nforeach (var n in new[] { \"Needs_Approval\" }) foreach (var p in pre) { var v = Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + p + n)).Trim(); if (v != \"\") return v; }\nreturn \"\";"
+        },
+        "ContractOwner": {
+          "code": "var pre = new[] { \"\", \"Pick_Our_Entity_Container.\", \"Pick_the_Counterparty_Container.\", \"New_Counterparty.\", \"Mutual_NDA.\", \"MSA.\", \"SOW.\", \"Order_Form.\", \"Amendment.\" };\nforeach (var n in new[] { \"Contract_Owner\" }) foreach (var p in pre) { var v = Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + p + n)).Trim(); if (v != \"\") return v; }\nreturn \"\";"
+        },
+        "Department": {
+          "code": "var pre = new[] { \"\", \"Pick_Our_Entity_Container.\", \"Pick_the_Counterparty_Container.\", \"New_Counterparty.\", \"Mutual_NDA.\", \"MSA.\", \"SOW.\", \"Order_Form.\", \"Amendment.\" };\nforeach (var n in new[] { \"Department\" }) foreach (var p in pre) { var v = Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + p + n)).Trim(); if (v != \"\") return v; }\nreturn \"\";"
+        },
+        "InformationClassification": {
+          "code": "var pre = new[] { \"\", \"Pick_Our_Entity_Container.\", \"Pick_the_Counterparty_Container.\", \"New_Counterparty.\", \"Mutual_NDA.\", \"MSA.\", \"SOW.\", \"Order_Form.\", \"Amendment.\" };\nforeach (var n in new[] { \"Information_Classification\" }) foreach (var p in pre) { var v = Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + p + n)).Trim(); if (v != \"\") return v; }\nreturn \"\";"
+        },
+        "EffectiveDate": {
+          "code": "var ci = System.Globalization.CultureInfo.InvariantCulture;\nvar pre = new[] { \"\", \"Pick_Our_Entity_Container.\", \"Pick_the_Counterparty_Container.\", \"New_Counterparty.\", \"Mutual_NDA.\", \"MSA.\", \"SOW.\", \"Order_Form.\", \"Amendment.\" };\nforeach (var n in new[] { \"Effective_Date\", \"Order_Effective_Date\", \"SOW_Effective_Date\", \"Amendment_Effective_Date\" }) foreach (var p in pre) { var v = Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + p + n)).Trim(); DateTime d; if (v != \"\" && DateTime.TryParse(v, ci, System.Globalization.DateTimeStyles.None, out d)) return d.ToString(\"yyyy-MM-dd\"); }\nreturn \"\";"
+        },
+        "ExpirationDate": {
+          "code": "var ci = System.Globalization.CultureInfo.InvariantCulture;\nvar t = \"\"; foreach (var p in new[] { \"\", \"Pick_Our_Entity_Container.\", \"Pick_the_Counterparty_Container.\", \"New_Counterparty.\", \"Mutual_NDA.\", \"MSA.\", \"SOW.\", \"Order_Form.\", \"Amendment.\" }) { var v = Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + p + \"Term_Type\")).Trim(); if (v != \"\") { t = v; break; } }\nvar m1 = \"\"; foreach (var p in new[] { \"\", \"Pick_Our_Entity_Container.\", \"Pick_the_Counterparty_Container.\", \"New_Counterparty.\", \"Mutual_NDA.\", \"MSA.\", \"SOW.\", \"Order_Form.\", \"Amendment.\" }) { var v = Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + p + \"Initial_Term_in_Months\")).Trim(); if (v != \"\") { m1 = v; break; } }\nvar m2 = \"\"; foreach (var p in new[] { \"\", \"Pick_Our_Entity_Container.\", \"Pick_the_Counterparty_Container.\", \"New_Counterparty.\", \"Mutual_NDA.\", \"MSA.\", \"SOW.\", \"Order_Form.\", \"Amendment.\" }) { var v = Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + p + \"Term_in_Months\")).Trim(); if (v != \"\") { m2 = v; break; } }\nif (t == \"Evergreen\") return \"\";\nint m = 0; if (!int.TryParse(m1, out m) || m <= 0) int.TryParse(m2, out m);\nif (m <= 0) return \"\";\nforeach (var n in new[] { \"Effective_Date\", \"Order_Effective_Date\", \"SOW_Effective_Date\", \"Amendment_Effective_Date\" }) foreach (var p in new[] { \"\", \"Pick_Our_Entity_Container.\", \"Pick_the_Counterparty_Container.\", \"New_Counterparty.\", \"Mutual_NDA.\", \"MSA.\", \"SOW.\", \"Order_Form.\", \"Amendment.\" }) { DateTime d; var v = Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + p + n)).Trim(); if (v != \"\" && DateTime.TryParse(v, ci, System.Globalization.DateTimeStyles.None, out d)) return d.AddMonths(m).AddDays(-1).ToString(\"yyyy-MM-dd\"); }\nreturn \"\";"
+        },
+        "RenewalTerm": {
+          "code": "var t = \"\"; foreach (var p in new[] { \"\", \"Pick_Our_Entity_Container.\", \"Pick_the_Counterparty_Container.\", \"New_Counterparty.\", \"Mutual_NDA.\", \"MSA.\", \"SOW.\", \"Order_Form.\", \"Amendment.\" }) { var v = Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + p + \"Term_Type\")).Trim(); if (v != \"\") { t = v; break; } }\nvar r = \"\"; foreach (var p in new[] { \"\", \"Pick_Our_Entity_Container.\", \"Pick_the_Counterparty_Container.\", \"New_Counterparty.\", \"Mutual_NDA.\", \"MSA.\", \"SOW.\", \"Order_Form.\", \"Amendment.\" }) { var v = Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + p + \"Renewal_Term_in_Months\")).Trim(); if (v != \"\") { r = v; break; } }\nreturn t == \"Automatic renewal\" ? r : \"\";"
+        },
+        "RenewalNotice": {
+          "code": "var t = \"\"; foreach (var p in new[] { \"\", \"Pick_Our_Entity_Container.\", \"Pick_the_Counterparty_Container.\", \"New_Counterparty.\", \"Mutual_NDA.\", \"MSA.\", \"SOW.\", \"Order_Form.\", \"Amendment.\" }) { var v = Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + p + \"Term_Type\")).Trim(); if (v != \"\") { t = v; break; } }\nvar a = \"\"; foreach (var p in new[] { \"\", \"Pick_Our_Entity_Container.\", \"Pick_the_Counterparty_Container.\", \"New_Counterparty.\", \"Mutual_NDA.\", \"MSA.\", \"SOW.\", \"Order_Form.\", \"Amendment.\" }) { var v = Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + p + \"Renewal_Notice_Days\")).Trim(); if (v != \"\") { a = v; break; } }\nvar e = \"\"; foreach (var p in new[] { \"\", \"Pick_Our_Entity_Container.\", \"Pick_the_Counterparty_Container.\", \"New_Counterparty.\", \"Mutual_NDA.\", \"MSA.\", \"SOW.\", \"Order_Form.\", \"Amendment.\" }) { var v = Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + p + \"Termination_Notice_Days\")).Trim(); if (v != \"\") { e = v; break; } }\nif (t == \"Automatic renewal\") return a;\nif (t == \"Evergreen\") return e;\nreturn \"\";"
+        },
+        "CounterpartyFolder": {
+          "code": "var pre = new[] { \"\", \"Pick_Our_Entity_Container.\", \"Pick_the_Counterparty_Container.\", \"New_Counterparty.\", \"Mutual_NDA.\", \"MSA.\", \"SOW.\", \"Order_Form.\", \"Amendment.\" };\nforeach (var n in new[] { \"Counterparty_Legal_Name\", \"Candidate_Name\" }) foreach (var p in pre) { var v = Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + p + n)).Trim(); if (v != \"\") { foreach (var c in new[] { \"\\\\\", \"/\", \":\", \"*\", \"?\", \"\\\"\", \"<\", \">\", \"|\" }) v = v.Replace(c, \" \"); return v.Trim().TrimEnd('.').Trim(); } }\nreturn \"\";"
         }
       },
       "next": "name"
@@ -49,11 +105,11 @@
       "set": [
         {
           "attribute": "Agreement Profile.Line of Business",
-          "value": "<%#XmlVariables.Params.TemplateFieldData.Line_of_Business%>"
+          "value": "<%#Variable.LineOfBusiness%>"
         },
         {
           "attribute": "Agreement Profile.Legal Entity",
-          "value": "<%#XmlVariables.Params.TemplateFieldData.Legal_Entity%>"
+          "value": "<%#Variable.LegalEntity%>"
         },
         {
           "attribute": "Agreement Profile.Counterparty",
@@ -66,6 +122,14 @@
         {
           "attribute": "Contract Process.Contract Number",
           "value": "<%#Variable.ContractNumber%>"
+        },
+        {
+          "attribute": "Agreement Profile.Department",
+          "value": "<%#Variable.Department%>"
+        },
+        {
+          "attribute": "Agreement Profile.Information Classification",
+          "value": "<%#Variable.InformationClassification%>"
         }
       ],
       "on": {
@@ -78,7 +142,7 @@
       "name": "Has an agreement type?",
       "kind": "rule",
       "condition": {
-        "left": "<%#XmlVariables.Params.TemplateFieldData.Agreement_Type%>",
+        "left": "<%#Variable.AgreementType%>",
         "op": "notEquals",
         "right": ""
       },
@@ -94,7 +158,7 @@
       "set": [
         {
           "attribute": "Agreement Profile.Agreement Type",
-          "value": "<%#XmlVariables.Params.TemplateFieldData.Agreement_Type%>"
+          "value": "<%#Variable.AgreementType%>"
         }
       ],
       "on": {
@@ -106,7 +170,7 @@
       "id": "owner",
       "name": "Describe it",
       "kind": "updateDocumentKeywords",
-      "keywords": "Generated draft. Contract owner: <%#XmlVariables.Params.TemplateFieldData.Contract_Owner%>",
+      "keywords": "Generated draft. Contract owner: <%#Variable.ContractOwner%>",
       "on": {
         "success": "rename",
         "failure": "rename"
@@ -116,7 +180,7 @@
       "id": "rename",
       "name": "Name the draft",
       "kind": "renameDocument",
-      "newName": "<%#Variable.Counterparty%> <%#XmlVariables.Params.TemplateFieldData.Document_Title%>.docx",
+      "newName": "<%#Variable.Counterparty%> <%#Variable.DocumentTitle%>.docx",
       "on": {
         "success": "folder",
         "failure": "folder"
@@ -126,9 +190,9 @@
       "id": "folder",
       "name": "Counterparty folder",
       "kind": "createFolder",
-      "folderName": "<%#Variable.Counterparty%>",
+      "folderName": "<%#Variable.CounterpartyFolder%>",
       "parent": {
-        "path": "/<%#XmlVariables.Params.TemplateFieldData.Filing_Folder%>"
+        "path": "/<%#Variable.FilingFolder%>"
       },
       "reuse": true,
       "output": "Filed",
@@ -146,16 +210,95 @@
         "var": "Filed"
       },
       "on": {
-        "success": "needsApproval",
+        "success": "hasDates",
         "failure": "logFailed"
       }
+    },
+    {
+      "id": "hasDates",
+      "name": "Has an effective date?",
+      "kind": "rule",
+      "condition": {
+        "left": "<%#Variable.EffectiveDate%>",
+        "op": "notEquals",
+        "right": ""
+      },
+      "on": {
+        "true": "lock",
+        "false": "needsApproval"
+      }
+    },
+    {
+      "id": "lock",
+      "name": "Check out",
+      "kind": "checkOutDocument",
+      "user": "submitter",
+      "on": {
+        "success": "dates",
+        "failure": "datesLocked"
+      }
+    },
+    {
+      "id": "dates",
+      "name": "Set the agreement dates",
+      "kind": "editClmAgreementAttributes",
+      "set": {
+        "effectiveDate": "<%#Variable.EffectiveDate%>",
+        "expirationDate": "<%#Variable.ExpirationDate%>",
+        "renewalTermCount": "<%#Variable.RenewalTerm%>",
+        "renewalTermUnit": "Months",
+        "renewalNoticePeriodCount": "<%#Variable.RenewalNotice%>",
+        "renewalNoticePeriodUnit": "Days",
+        "noticePeriodCount": "<%#Variable.RenewalNotice%>",
+        "noticePeriodUnit": "Days"
+      },
+      "on": {
+        "success": "unlock",
+        "failure": "logDates"
+      }
+    },
+    {
+      "id": "datesLocked",
+      "name": "Set the agreement dates (already checked out)",
+      "kind": "editClmAgreementAttributes",
+      "set": {
+        "effectiveDate": "<%#Variable.EffectiveDate%>",
+        "expirationDate": "<%#Variable.ExpirationDate%>",
+        "renewalTermCount": "<%#Variable.RenewalTerm%>",
+        "renewalTermUnit": "Months",
+        "renewalNoticePeriodCount": "<%#Variable.RenewalNotice%>",
+        "renewalNoticePeriodUnit": "Days",
+        "noticePeriodCount": "<%#Variable.RenewalNotice%>",
+        "noticePeriodUnit": "Days"
+      },
+      "on": {
+        "success": "needsApproval",
+        "failure": "logDates"
+      }
+    },
+    {
+      "id": "unlock",
+      "name": "Cancel the check out",
+      "kind": "checkOutDocumentCancellation",
+      "user": "submitter",
+      "on": {
+        "success": "needsApproval",
+        "failure": "needsApproval"
+      }
+    },
+    {
+      "id": "logDates",
+      "name": "Log: dates not set",
+      "kind": "logger",
+      "message": "Failed: Edit CLM Agreement Attributes (dates)",
+      "next": "needsApproval"
     },
     {
       "id": "needsApproval",
       "name": "Needs approval?",
       "kind": "rule",
       "condition": {
-        "left": "<%#XmlVariables.Params.TemplateFieldData.Needs_Approval%>",
+        "left": "<%#Variable.NeedsApproval%>",
         "op": "equals",
         "right": "Yes"
       },

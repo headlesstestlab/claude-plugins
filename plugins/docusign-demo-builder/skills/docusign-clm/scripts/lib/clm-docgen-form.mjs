@@ -38,13 +38,28 @@ const COND = {
 /** The editor's default merge tag for a label. */
 export const defaultTag = (label) => label.trim().replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '');
 const TAG_OK = /^[A-Za-z_][A-Za-z0-9_]*$/;
+const branchOf = (f) => {
+    const cs = f.mergeIf;
+    return cs?.length === 1 && cs[0].op === 'equals' && cs[0].value !== undefined ? { field: cs[0].field, value: cs[0].value } : undefined;
+};
 const NAME_OK = /^[A-Za-z0-9 _'-]+$/;
 export function validateDocgenForm(spec) {
     const errs = [];
     if (!NAME_OK.test(spec.name) || spec.name.length > 100)
         errs.push(`name "${spec.name}": letters, numbers, spaces, - _ ' only, at most 100 characters`);
-    const tags = new Set();
-    const walk = (fs_, inTable = false) => {
+    // A merge tag may be used twice only by fields on opposite branches of one choice: each under a container (or itself)
+    // shown when the same dropdown or radio equals a different option, as Docusign's own 'Contract - CREATE' form has a
+    // CSV chooser for an existing party and a section for a new one filling the same tags (harvest, CLM 194506).
+    // A field's branches: its own and every container's above it; two are apart when one pair tests the same field for different values.
+    const tags = new Map();
+    const apart = (a, b) => a.some((x) => b.some((y) => x.field === y.field && x.value !== y.value));
+    const useTag = (tag, branch, what) => {
+        const seen = tags.get(tag) ?? [];
+        if (seen.some((b) => !apart(b, branch)))
+            errs.push(`${what}: merge tag "${tag}" twice`);
+        tags.set(tag, [...seen, branch]);
+    };
+    const walk = (fs_, inTable = false, branch = []) => {
         for (const f of fs_) {
             if (!(f.kind in TEMPLATE_ID)) {
                 errs.push(`${f.label}: unknown kind "${f.kind}"`);
@@ -52,16 +67,18 @@ export function validateDocgenForm(spec) {
             }
             if (!f.label.trim() || f.label.length > 200)
                 errs.push(`"${f.label}": a label has 1–200 characters (the editor's counter)`);
+            const own = branchOf(f);
+            const here = own ? [...branch, own] : branch;
             if (f.kind === 'section') {
-                walk(f.fields, inTable);
+                useTag(defaultTag(f.label), here, f.label);
+                walk(f.fields, inTable, here);
                 continue;
             }
             const tag = f.tag ?? defaultTag(f.label);
             if (!TAG_OK.test(tag))
                 errs.push(`${f.label}: merge tag "${tag}" must be letters, digits and _ (no spaces or special characters, help task-9489)`);
-            if (!inTable && tags.has(tag))
-                errs.push(`${f.label}: merge tag "${tag}" twice`);
-            tags.add(tag);
+            if (!inTable)
+                useTag(tag, here, f.label);
             if ((f.kind === 'dropdown' || f.kind === 'radio') && (!f.options.length || f.options.length > 50))
                 errs.push(`${f.label}: 1–50 options`);
             const c = f;
@@ -94,9 +111,7 @@ export function validateDocgenForm(spec) {
                         const ct = c.tag ?? defaultTag(c.label);
                         if (!TAG_OK.test(ct))
                             errs.push(`${f.label} / ${c.label}: merge tag "${ct}" must be letters, digits and _`);
-                        if (tags.has(ct))
-                            errs.push(`${f.label} / ${c.label}: merge tag "${ct}" twice`);
-                        tags.add(ct);
+                        useTag(ct, here, `${f.label} / ${c.label}`);
                     }
                 }
             }
@@ -117,6 +132,12 @@ export function validateDocgenForm(spec) {
         }
     };
     walk(spec.fields);
+    if (spec.upload && (spec.template || spec.templates))
+        errs.push('an upload configuration takes the person\'s document: no template');
+    if (spec.template && spec.templates)
+        errs.push('template or templates, not both');
+    if (spec.templates && new Set(spec.templates.map((t) => t.name)).size !== spec.templates.length)
+        errs.push('two templates with one name');
     const top = new Map();
     const index = (fs_) => { for (const f of fs_) {
         top.set(f.label, f);
@@ -240,9 +261,11 @@ export function compileDocgenForm(spec, opts = {}) {
         }
     };
     const field = (f, inTable = false) => {
+        // A section's merge tag is its name to CLM: blank, the Doc Launcher refuses the form ("The Name for a field may not be
+        // blank", lab Test 7 2026-12-10), though the editor saves and opens it.
         if (f.kind === 'section') {
             const t = structuredClone(TPL.fields.section);
-            Object.assign(t, { displayName: f.label, trackId: track(), Items: f.fields.map((x) => field(x)) });
+            Object.assign(t, { displayName: f.label, trackId: track(), TargetIdentifier: defaultTag(f.label), Items: f.fields.map((x) => field(x)) });
             built.set(f.label, t);
             return t;
         }
@@ -261,6 +284,8 @@ export function compileDocgenForm(spec, opts = {}) {
         }
         if (f.kind === 'date' && f.format)
             t.formatString = f.format;
+        if (f.kind === 'date' && f.today)
+            t.type = 'ADEXS.Etl.CalculatedFields.AccountCurrentDateTimeCalculatedField, ADEXS.Etl';
         if (f.kind === 'dropdown' || f.kind === 'radio')
             t.Items = f.options.map((o) => ({ displayName: o, SourceIdentifier: o, TargetIdentifier: o, ContainerType: 'Field', objectType: 'Option' }));
         if (!inTable)
@@ -326,7 +351,7 @@ export function docgenMergeTags(config) {
         }
     };
     walk(config.RootContainer.Items, false);
-    return out;
+    return [...new Set(out)];
 }
 const xmlEsc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const para = (text, bold = false) => `<w:p><w:r>${bold ? '<w:rPr><w:b/></w:rPr>' : ''}<w:t xml:space="preserve">${xmlEsc(text)}</w:t></w:r></w:p>`;
