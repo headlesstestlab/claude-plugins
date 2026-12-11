@@ -1,8 +1,9 @@
 {
   "id": "third-party-paper-routed-by-an-agent",
   "name": "Third party paper routed by an agent",
-  "description": "A supplier sends its own paper. The workflow starts on that document, filed in a folder named after the supplier. It looks the supplier up in the vendor master (a CSV in CLM), merges a one-page vendor context record from that row, and runs the Vendor Paper Router (Use AI Agent) on the supplier's agreement, with the context record's values in the starting message. The agent answers with a fixed XML contract (routing_review): YES or NO for Legal, Finance, InfoSec, ProdSec, Trade and Risk, with reasons, briefs and flags. Set Variable steps read the lanes, XML Merge Document writes the routing summary sheet, and a Decision sends the summary and the paper to Finance, InfoSec, both, or straight to Legal, which approves, holds or routes to the General Counsel. Every task goes to the starter (replace with your task groups); nothing is bound to one account.",
+  "description": "A supplier sends its own paper. The workflow starts on that document: filed in a folder named after the supplier, or launched by the CLM site starter's External paper form (Document Generation), whose counterparty names the supplier. It looks the supplier up in the vendor master (a CSV in CLM), merges a one-page vendor context record from that row (a supplier not in the vendor master gets a record with only its name), and runs the Vendor Paper Router (Use AI Agent) on the supplier's agreement, with the context record's values in the starting message. The agent answers with a fixed XML contract (routing_review): YES or NO for Legal, Finance, InfoSec, ProdSec, Trade and Risk, with reasons, briefs and flags. Set Variable steps read the lanes, XML Merge Document writes the routing summary sheet, and a Decision sends the summary and the paper to Finance, InfoSec, both, or straight to Legal, which approves, holds or routes to the General Counsel. Every task goes to the starter (replace with your task groups); nothing is bound to one account.",
   "variables": [
+    "Vendor",
     {
       "name": "VendorMaster",
       "type": "document"
@@ -58,7 +59,7 @@
     },
     "ReviewDocs"
   ],
-  "paramsSchema": "<Params><Documents><Document><Id/><Name/><ParentFolderName/></Document></Documents></Params>",
+  "paramsSchema": "<Params><Documents><Document><Id/><Name/><ParentFolderName/></Document></Documents><TemplateFieldData><Counterparty_Legal_Name/><Pick_the_Counterparty_Container><Counterparty_Legal_Name/></Pick_the_Counterparty_Container><New_Counterparty><Counterparty_Legal_Name/></New_Counterparty></TemplateFieldData></Params>",
   "files": [
     {
       "folder": "/Agents in CLM/Vendor master",
@@ -74,6 +75,20 @@
     }
   ],
   "steps": [
+    {
+      "id": "vendor",
+      "name": "Name the supplier",
+      "kind": "setVariable",
+      "set": {
+        "Vendor": {
+          "code": "var pre = new[] { \"\", \"Pick_the_Counterparty_Container.\", \"New_Counterparty.\" };\nforeach (var p in pre) { var v = Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + p + \"Counterparty_Legal_Name\")).Trim(); if (v != \"\") return v; }\nreturn Convert.ToString(GetVariableValue(\"Params.Params.Documents.Document.ParentFolderName\")).Trim();"
+        },
+        "VVendorName": {
+          "code": "var pre = new[] { \"\", \"Pick_the_Counterparty_Container.\", \"New_Counterparty.\" };\nforeach (var p in pre) { var v = Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + p + \"Counterparty_Legal_Name\")).Trim(); if (v != \"\") return v; }\nreturn Convert.ToString(GetVariableValue(\"Params.Params.Documents.Document.ParentFolderName\")).Trim();"
+        }
+      },
+      "next": "master"
+    },
     {
       "id": "master",
       "name": "Find the vendor master",
@@ -96,7 +111,7 @@
         "var": "VendorMaster"
       },
       "field": "vendor_name",
-      "value": "<%#XmlVariables.Params.Documents.Document.ParentFolderName%>",
+      "value": "<%#Variable.Vendor%>",
       "set": {
         "VVendorName": "vendor_name",
         "VErpVendorStatus": "erp_vendor_status",
@@ -121,7 +136,7 @@
       },
       "on": {
         "success": "contextXml",
-        "failure": "logNoVendor"
+        "failure": "contextXml"
       }
     },
     {
@@ -175,7 +190,7 @@
       "template": {
         "var": "ContextTemplate"
       },
-      "documentName": "Vendor context <%#XmlVariables.Params.Documents.Document.ParentFolderName%>",
+      "documentName": "Vendor context <%#Variable.Vendor%>",
       "folder": {
         "path": "/Agents in CLM/Working/"
       },
@@ -250,7 +265,7 @@
       "template": {
         "var": "SummaryTemplate"
       },
-      "documentName": "Routing summary <%#XmlVariables.Params.Documents.Document.ParentFolderName%>",
+      "documentName": "Routing summary <%#Variable.Vendor%>",
       "folder": {
         "path": "/Agents in CLM/Working/"
       },
@@ -394,13 +409,6 @@
       "name": "Log vendor master missing",
       "kind": "logger",
       "message": "No vendor master CSV under /Agents in CLM/Vendor master",
-      "next": "finish"
-    },
-    {
-      "id": "logNoVendor",
-      "name": "Log supplier not in vendor master",
-      "kind": "logger",
-      "message": "The supplier is not in the vendor master",
       "next": "finish"
     },
     {

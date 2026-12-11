@@ -419,6 +419,25 @@ export function templateForms(spec) {
                 description: `${spec.name}, ${part.label}: ${by} is ${t.type}. Its other parts are the same on every ${spec.name} form.`, fields } };
     });
 }
+/**
+ * The spec's shared parts as ONE CLM Forms Library (Admin ▸ Document Generation ▸ Forms Library, a form saved with
+ * LibraryForm on): a section per heading, holding the fields up to the next heading; the heading group with the type
+ * field (the per-type parts) is left out. An admin adds a whole section to a new form with Add Field ▸ Library Field
+ * (CLM inserts a copy: help alr1674677850687); the starter's own forms are compiled from the spec, not from the library.
+ */
+export function libraryForm(spec, name) {
+    const groups = [];
+    for (const f of spec.fields) {
+        if (f.kind === 'heading')
+            groups.push({ label: f.label, fields: [] });
+        else if (groups.length)
+            groups.at(-1).fields.push(f);
+    }
+    const fields = groups.filter((g) => g.fields.length && !g.fields.some((f) => f.label === spec.typeField))
+        .map((g) => ({ kind: 'section', label: g.label, fields: g.fields }));
+    const { templates: _t, typeField: _b, paper: _p, template: _x, ...rest } = spec;
+    return { ...rest, id: `${spec.id}-library`, name, description: `The parts every ${spec.name} form shares (${fields.map((f) => f.label).join(', ')}), to add to a new form as Library Fields.`, fields };
+}
 export function docgenTemplateDocx(spec, body = []) {
     const config = compileDocgenForm(spec);
     const tagOf = new Map();

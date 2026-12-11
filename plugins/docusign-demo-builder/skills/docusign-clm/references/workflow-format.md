@@ -590,6 +590,15 @@ compiles a spec `{ id, name, folder, clauses: [{ name, options: [{ name, text, n
 `ZZ Lab · <clause>.sxterm`, reads it back in the Terms editor and deletes it; `--deploy` loads the real names and keeps them.
 A doc-gen form's Term field lists a library's options (row clm-form.field.term-sxterm).
 
+The specs are generated, not written by hand (the owner 12-11, one source for clause language): `npm run clause-library`
+writes one spec per category of the IAM clause library (`assets/clause-library/clause_library.json`, the agreements
+webapp's `public/clause_library.json`, which the factory builds from the notes vault's *Playbook clause language*), in
+the folder `Clause Library/<category>`, one clause per AI-Assisted Review rule with the same name, the options Standard and
+Acceptable with the same text, and the IAM notes (the red line is guidance there; no Fallback option). After the webapp's
+file changes, copy it with `npm run clause-library -- --from <webapp>/public/clause_library.json`.
+`test/clause-language.test.ts` fails when a spec differs from the library, or when a paragraph of the company's own Doc
+Gen templates that says a library clause (`TEMPLATE_CLAUSES` in `src/clause-language.ts`) differs from the option's text.
+
 ## Parties (`assets/clm-parties`)
 
 `src/clm-parties.ts` writes the CSV of CLM Admin ▸ Party Management ▸ Parties ▸ Actions ▸ Upload Parties List, with the
