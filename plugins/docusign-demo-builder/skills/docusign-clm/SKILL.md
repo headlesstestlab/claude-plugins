@@ -2,7 +2,7 @@
 name: docusign-clm
 description: Builds Docusign CLM (Contract Lifecycle Management, formerly SpringCM) assets as files - Advanced Workflows as the designer's Import JSON (approvals, decisions, external review, signature, doc generation, child workflows, XPath on Params, attribute updates, folder moves), Doc Gen forms with their Word template, and classic eForms as HTML with attributes, show-if rules and the workflow each submit starts. Use it for anything that runs inside CLM - a CLM workflow, CLM intake or eForm, Doc Launcher or doc-gen form, a contract request, filing or metadata update in CLM - even if they only describe the process. Not for Workflow Builder (IAM) or Agreement Desk - use docusign-solution, docusign-workflow or docusign-request-type.
 metadata:
-  version: "v2026.12.11.2"
+  version: "v2026.12.11.3"
 ---
 
 # Docusign CLM builder
@@ -115,7 +115,9 @@ and signer a `csvDropdown` on `Legal Entities.csv`. The CSV column ids are the m
 `Company_Signer_Name`, `Company_Signer_Email`), so one file in `/_Custom_/System Files` feeds every form, sell- and
 buy-side (`Counterparty_Type`). A new party's Type/Industry/Region/Country/State are dropdowns linked to the
 Counterparty Profile attributes (Dynamic Drop Downs on one CSV list each), never per-form option lists. Contracts on our
-paper: ONE configuration with several templates (`templates`); their paper: an upload configuration (`upload: true`).
+paper: ONE configuration with several templates (`templates`), each with its own form: `typeField` names the
+Agreement Type dropdown and each template its `type`, so the picked template sets the type (hidden) and its form asks
+only that kind's fields, the shared parts written once; their paper: an upload configuration (`upload: true`).
 Every section needs a merge tag (the compiler gives one). Examples: `clm-docgen-forms/starter-internal-paper`,
 `starter-external-paper`, `clm-data-files/parties`.
 

@@ -390,6 +390,35 @@ export function docgenSheet(f, tags) {
  * (PAPER): its document is kept whole, each {{Label}} becomes the field's tag and each `[when <Label> = <value>] `
  * paragraph is wrapped in a Conditional / EndConditional pair on that dropdown, radio or checkbox.
  */
+/**
+ * The forms of a spec with `typeField`: one per template, named `<spec name> - <its part's label>`, the type field hidden
+ * at the template's `type`, a part shown only for one type kept (without that condition) on its type's form alone.
+ */
+export function templateForms(spec) {
+    const by = spec.typeField;
+    if (!by)
+        return [];
+    const only = (f) => {
+        const m = 'mergeIf' in f ? f.mergeIf : undefined;
+        return m?.length === 1 && m[0].field === by && m[0].op === 'equals' ? m[0].value : undefined;
+    };
+    return (spec.templates ?? []).map((t) => {
+        if (!t.type)
+            throw new Error(`${spec.id}: template "${t.name}" has no type`);
+        const fields = spec.fields.flatMap((f) => {
+            if (f.label === by)
+                return [{ kind: 'text', label: by, ...('tag' in f && f.tag ? { tag: f.tag } : {}), hidden: true, readOnly: true, default: t.type }];
+            const v = only(f);
+            return v === undefined ? [f] : v === t.type ? [{ ...f, mergeIf: undefined }] : [];
+        });
+        const part = spec.fields.find((f) => only(f) === t.type);
+        if (!part)
+            throw new Error(`${spec.id}: no part for ${by} = ${t.type}`);
+        const { templates: _t, typeField: _b, ...rest } = spec;
+        return { template: t, form: { ...rest, id: `${spec.id}-${defaultTag(part.label).toLowerCase()}`, name: `${spec.name} - ${part.label}`,
+                description: `${spec.name}, ${part.label}: ${by} is ${t.type}. Its other parts are the same on every ${spec.name} form.`, fields } };
+    });
+}
 export function docgenTemplateDocx(spec, body = []) {
     const config = compileDocgenForm(spec);
     const tagOf = new Map();
