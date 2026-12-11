@@ -2,7 +2,7 @@
 name: docusign-solution
 description: Plans and builds a complete Docusign solution from a short business-process description - the full set of uploadable files (Workflow Builder workflows, web forms, Agreement Desk request types, document templates, eSignature templates, AI agents, CLM workflows, CLM doc-gen forms and eForms) with the upload order, the upload path per file, the account prerequisites and an honest list of what cannot be built. Use it when the request needs more than one kind of asset, which is most business processes - a document filled with per-deal data (names, amounts, terms) and sent for signature, anything started from Salesforce, HubSpot, an ERP, a form, a request, a schedule or an event that also needs its document or form built, approvals plus an agreement, an AI step - a demo build, or whether Docusign can do a process at all. When unsure whether one asset is enough, use this skill; it hands single assets to the per-asset skills. Not for a request that clearly asks for one asset only - use that docusign-* skill.
 metadata:
-  version: "v2026.12.10.5"
+  version: "v2026.12.11"
 ---
 
 # Docusign solution builder
@@ -33,7 +33,7 @@ is wanted, who is told at the end, the platform (IAM or CLM), languages and curr
 **A region or a language** ("Region: Germany — currency EUR, dates DD.MM.YYYY, documents in German", "make this demo
 in German"): write the manifest's `region` (`{ "country": "Germany", "currency": "EUR", "dateFormat": "dd/MM/yyyy",
 "numberFormat": "1.234,56" }`; Docusign has no dd.MM.yyyy) and, for a language other than English, its `language`
-(`"German"`, `"Spanish"`, `"Portuguese (Brazil)"`). Then follow `references/planning.md` §8 *Region* and *Language*: every
+(`"German"`, `"French"`, `"Japanese"` …, list in planning §8). Then follow `references/planning.md` §8 *Region* and *Language*: every
 currency, date and number field takes the region's formats (a document template's amount in a 1.234,56 region is a number
 with `"numberFormat": "1.234,56"`, not `money`); every text a customer reads is in the language, and each web form's
 `locale`, each eSignature recipient's language and each document's `signBlockLabels` follow it. The compile refuses a field,

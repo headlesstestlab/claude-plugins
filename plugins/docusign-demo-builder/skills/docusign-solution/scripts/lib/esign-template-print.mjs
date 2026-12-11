@@ -13,7 +13,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
-import { buildEsignTemplate, esignPdfPath } from './esign-template-spec.mjs';
+import { buildEsignTemplate, esignPdfPath, JAPANESE_TEXT } from './esign-template-spec.mjs';
+/** A Mac and Windows have Japanese fonts; elsewhere (claude.ai's Linux sandbox) fontconfig must list one. */
+const hasJapaneseFont = () => process.platform === 'darwin' || process.platform === 'win32'
+    || !!spawnSync('fc-list', [':lang=ja', 'family'], { encoding: 'utf8' }).stdout?.trim();
 const BROWSERS = ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Chromium.app/Contents/MacOS/Chromium',
     'google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser', 'chrome'];
 /** Headless Chrome or Chromium: `$CHROME`, then the usual places. */
@@ -55,6 +58,11 @@ export function printEsignPdfs(project, o = {}) {
             fs.writeFileSync(html, withMarginText(d.html, d.header, d.footer));
             if (browser === undefined)
                 browser = findBrowser() ?? null;
+            if (browser && JAPANESE_TEXT.test(d.html) && !hasJapaneseFont()) {
+                console.warn(`${path.basename(pdf)}: this machine has no Japanese font, so its PDF would print empty boxes: print the HTML beside it on a Mac or Windows machine (or install fonts-noto-cjk)`);
+                missing.push(pdf);
+                continue;
+            }
             if (browser)
                 spawnSync(browser, ['--headless', '--disable-gpu', '--no-pdf-header-footer', `--print-to-pdf=${pdf}`, pathToFileURL(html).href], { encoding: 'utf8' });
             (fs.existsSync(pdf) ? printed : missing).push(pdf);

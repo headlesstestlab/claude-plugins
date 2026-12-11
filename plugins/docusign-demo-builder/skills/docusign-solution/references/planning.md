@@ -368,9 +368,11 @@ Both bulk lists are proven (`esign-template.setting.powerforms-bulk`, `doc-templ
     Docusign language), Agent Studio (documented for North America and English), and Docusign's own screens (the user's
     My Preferences ▸ Regional Settings). Pass that on in the hand-off.
 - **Language** ("make this demo in German", "auf Deutsch", "in Spanish for Mexico", a region whose language is not
-  English): write the manifest's `language` (`"German"`, `"Spanish"`, `"Portuguese (Brazil)"`; a list when the bundle
-  holds assets in several, one language per asset). A language with no country takes its first region (German:
-  Germany; Spanish: Spain; Portuguese: Brazil): set `region` too. Ask only "Spain or Mexico?", "Brazil or Portugal?".
+  English): write the manifest's `language` (`"German"`, `"Spanish"`, `"Portuguese (Brazil)"`, `"French"`,
+  `"French (Canada)"`, `"Italian"`, `"Dutch"`, `"Japanese"`; a list when the bundle holds assets in several, one language
+  per asset). A language with no country takes its first region (German: Germany; Spanish: Spain; Portuguese: Brazil;
+  French: France; Italian: Italy; Dutch: the Netherlands; Japanese: Japan): set `region` too. Ask only "Spain or
+  Mexico?", "Brazil or Portugal?", "France or Canada?".
   The compile refuses each text and setting that is not in the language, by name:
   - write in the language everything a customer, signer, requester or approver reads: documents, labels, help texts,
     options the bundle owns, email subjects and bodies, step and task names, agent instructions and starter prompts;
@@ -378,17 +380,20 @@ Both bulk lists are proven (`esign-template.setting.powerforms-bulk`, `doc-templ
     keys, quoted Docusign screen words, and what the account shares by name (request statuses, a library field's
     dropdown options, groups). What the SC reads stays in the language the SC writes in: the manifest's description,
     prerequisites and gaps (the README), the build sheets, your questions, the summary and the hand-off;
-  - a web form: `"locale"` (`de`, `es`, `pt_BR`), so its Next and Submit follow the form;
-  - an eSignature template: every recipient role in `messages` with `"language"` (`de`, `es`, `pt_BR`) and the subject
+  - a web form: `"locale"` (`de`, `es`, `pt_BR`, `fr`, `it`, `nl`, `ja`; French for Canada too is `fr`), so its Next
+    and Submit follow the form;
+  - an eSignature template: every recipient role in `messages` with `"language"` (`de`, `es`, `pt_BR`, `fr`, `fr_CA`
+    for Canada, `it`, `nl`, `ja`) and the subject
     and body in the language: Docusign's emails and signing page follow it;
   - a document template, and each document of an eSignature template, that has signature blocks: `signBlockLabels` in
     the language (German `{ "signature": "Unterschrift", "name": "Name", "title": "Position", "company": "Firma", "email":
-    "E-Mail", "date": "Datum" }`; the compile prints the set for Spanish and Portuguese);
-  - documents write dates long-form ("7. März 2026", "7 de marzo de 2026"): Docusign's AI reads numeric day-first dates
-    US-style; the company's legal form and law are the country's (GmbH, S.L., Ltda.);
+    "E-Mail", "date": "Datum" }`; the compile prints the set for each other language);
+  - documents write dates long-form ("7. März 2026", "7 de marzo de 2026", "7 mars 2026", "2026年3月7日"): Docusign's AI
+    reads numeric day-first dates US-style; the company's legal form and law are the country's (GmbH, S.L., Ltda., SAS,
+    S.r.l., B.V., 株式会社);
   - a run sheet: the lines the SC says in the language; the click steps keep Docusign's English screen words.
-  Other languages (French, Italian, Dutch, Japanese …): leave `language` out, write the texts in the language, and say
-  that the language is not checked.
+  Other languages (Swedish, Danish, Polish …): leave `language` out, write the texts in the language, and say that the
+  language is not checked.
 - **Name objects for what they are, not for the company**: folders (`/Contracts`), attributes (`Legal Entity`),
   groups and signing groups (`Legal`, `Finance Approvers`), permission profiles, web forms (`NDA Request`), workflows,
   rules and reports. The company's name goes only in content: document text, email wording, field values. A bundle

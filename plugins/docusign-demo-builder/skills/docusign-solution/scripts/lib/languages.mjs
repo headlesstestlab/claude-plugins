@@ -25,24 +25,42 @@ export const LANGUAGES = [
         signBlock: { signature: 'Assinatura', name: 'Nome', title: 'Cargo', company: 'Empresa', email: 'E-mail', date: 'Data' },
         words: 'os do da dos das e em na nos nas é são um uma com não ao aos pelo pela seu sua você mais mas quando deve também até após já onde assinatura será pode tem ser cliente pelos pelas seus suas entre sobre desde'.split(' '),
     },
-    // Wave 2 (French, Italian, Dutch): known so that their texts are not taken for Spanish or Portuguese.
-    { names: ['French'], detectOnly: true, esign: 'fr', webform: 'fr', signBlock: { signature: 'Signature', name: 'Nom', title: 'Fonction', company: 'Société', email: 'E-mail', date: 'Date' },
-        words: 'le les des et est sont pour avec ce cette vous votre nous notre au aux du un une pas dans sur par qui ou être sera peut doit chaque après avant entre'.split(' ') },
-    { names: ['Italian'], detectOnly: true, esign: 'it', webform: 'it', signBlock: { signature: 'Firma', name: 'Nome', title: 'Ruolo', company: 'Società', email: 'E-mail', date: 'Data' },
-        words: 'il gli della delle dei degli di che è sono con non una nel nella alla al ai lo questo questa ogni deve può essere sarà tra dopo prima'.split(' ') },
-    { names: ['Dutch'], detectOnly: true, esign: 'nl', webform: 'nl', signBlock: { signature: 'Handtekening', name: 'Naam', title: 'Functie', company: 'Bedrijf', email: 'E-mail', date: 'Datum' },
-        words: 'het een van en is zijn voor met dit deze niet op aan bij uw wij onze wordt worden of als ook naar door elke moet kan na'.split(' ') },
+    {
+        names: ['French', 'French (Canada)'],
+        esign: 'fr', esignFor: { 'French (Canada)': 'fr_CA' }, webform: 'fr',
+        signBlock: { signature: 'Signature', name: 'Nom', title: 'Fonction', company: 'Société', email: 'Courriel', date: 'Date' },
+        words: 'le les des et est sont pour avec ce cette vous votre nous notre au aux du un une pas dans sur par qui ou être sera peut doit chaque après avant entre'.split(' '),
+    },
+    {
+        names: ['Italian'],
+        esign: 'it', webform: 'it',
+        signBlock: { signature: 'Firma', name: 'Nome', title: 'Ruolo', company: 'Società', email: 'E-mail', date: 'Data' },
+        words: 'il gli della delle dei degli di che è sono con non una nel nella alla alle al ai lo questo questa questi ogni deve può essere sarà tra dopo prima entro prega anche più già nostro nostra vostro vostra perché sul sulla'.split(' '),
+    },
+    {
+        names: ['Dutch'],
+        esign: 'nl', webform: 'nl',
+        signBlock: { signature: 'Handtekening', name: 'Naam', title: 'Functie', company: 'Bedrijf', email: 'E-mail', date: 'Datum' },
+        words: 'het een van en is zijn voor met dit deze niet op aan bij uw wij onze wordt worden of als ook naar door elke moet kan na'.split(' '),
+    },
+    // Japanese has no spaces between words: it is told by its script (kana), not by a word list.
+    {
+        names: ['Japanese'],
+        esign: 'ja', webform: 'ja',
+        signBlock: { signature: '署名', name: '氏名', title: '役職', company: '会社名', email: 'メールアドレス', date: '日付' },
+        words: [],
+    },
 ];
 /** A word two languages here share says nothing: each list keeps only its own. */
 const OWN = new Map(LANGUAGES.map((l) => [l, new Set(l.words.filter((w) => LANGUAGES.every((o) => o === l || !o.words.includes(w))))]));
 export const languageName = (l) => l.names[0];
-export const findLanguage = (name) => LANGUAGES.find((l) => !l.detectOnly && l.names.some((n) => n.toLowerCase() === name.trim().toLowerCase()));
+export const findLanguage = (name) => LANGUAGES.find((l) => l.names.some((n) => n.toLowerCase() === name.trim().toLowerCase()));
 /** The manifest's `language`: one name, or several when the bundle holds assets in more than one (one language each). */
 export function languageProblems(v) {
     const names = Array.isArray(v) ? v : [v];
     if (!names.length || names.some((n) => typeof n !== 'string'))
         return ['language: a language name, or a list of them'];
-    return names.filter((n) => !findLanguage(n)).map((n) => `language: "${n}" is not one the skills check (${LANGUAGES.filter((l) => !l.detectOnly).map(languageName).join(', ')}). For another language, leave "language" out, write the texts in it and say it is not checked`);
+    return names.filter((n) => !findLanguage(n)).map((n) => `language: "${n}" is not one the skills check (${LANGUAGES.map(languageName).join(', ')}). For another language, leave "language" out, write the texts in it and say it is not checked`);
 }
 /** Product names, merge tags, quoted words, addresses: text that stays as it is in any language. */
 const KEEP = [
@@ -55,6 +73,9 @@ export function detectLanguage(text) {
     let t = text;
     for (const re of KEEP)
         t = t.replace(re, ' ');
+    const kana = (t.match(/[\p{Script=Hiragana}\p{Script=Katakana}]/gu) ?? []).length;
+    if (kana >= 2 && (t.match(/[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/gu) ?? []).length >= 5)
+        return JAPANESE;
     const words = t.toLowerCase().match(/\p{L}+/gu) ?? [];
     if (words.length < 5)
         return undefined;
@@ -93,6 +114,7 @@ export function specTexts(spec) {
 }
 const snip = (t) => (t.length > 70 ? `${t.slice(0, 67)}…` : t).replace(/\s+/g, ' ');
 const ENGLISH = LANGUAGES[0];
+const JAPANESE = LANGUAGES.find((l) => l.names[0] === 'Japanese');
 /** The document-template specs an eSignature template prints (its own `from` objects; a library one by name is not the bundle's). */
 const esignDocuments = (spec) => [spec.from, ...(spec.documents ?? []).map((d) => d.from)].filter((d) => d && typeof d === 'object');
 const hasSignBlock = (dt) => JSON.stringify(dt.body ?? []).includes('"sign":');
@@ -107,6 +129,9 @@ export function languageErrors(language, used, own) {
     if (!allowed.length)
         return r;
     const main = allowed[0];
+    const names = (Array.isArray(language) ? language : [language]).map((x) => x.trim().toLowerCase());
+    /** The recipient language code: a regional name's own ("French (Canada)": fr_CA), else the language's. */
+    const esignOf = (l) => Object.entries(l.esignFor ?? {}).find(([n]) => names.includes(n.toLowerCase()))?.[1] ?? l.esign;
     const say = allowed.map(languageName).join(' or ');
     for (const u of used) {
         if (u.dir === 'rules')
@@ -135,10 +160,10 @@ export function languageErrors(language, used, own) {
         if (u.dir === 'esign-templates') {
             const dts = esignDocuments(spec);
             const roles = [...new Set([...dts.flatMap((d) => d.signers ?? []), ...(spec.carbonCopies ?? []).map((c) => c.role), ...(spec.viewers ?? []).map((c) => c.role)])];
-            const off = roles.filter((role) => (spec.messages?.[role]?.language ?? 'en') !== lang.esign);
+            const off = roles.filter((role) => (spec.messages?.[role]?.language ?? 'en') !== esignOf(lang));
             const was = String(spec.messages?.[off[0]]?.language ?? 'en');
             if (off.length && lang !== ENGLISH)
-                r.errors.push(`${at}: ${off.map((x) => `"${x}"`).join(', ')} get${off.length > 1 ? '' : 's'} Docusign's emails and signing page in ${languageName(LANGUAGES.find((l) => l.esign === was) ?? ENGLISH)}: set "messages": { ${off.map((x) => `"${x}": { "language": "${lang.esign}" }`).join(', ')} } (with the subject and body in ${languageName(lang)})`);
+                r.errors.push(`${at}: ${off.map((x) => `"${x}"`).join(', ')} get${off.length > 1 ? '' : 's'} Docusign's emails and signing page in ${languageName(LANGUAGES.find((l) => l.esign === was || Object.values(l.esignFor ?? {}).includes(was)) ?? ENGLISH)}: set "messages": { ${off.map((x) => `"${x}": { "language": "${esignOf(lang)}" }`).join(', ')} } (with the subject and body in ${languageName(lang)})`);
             for (const dt of dts)
                 r.errors.push(...captionErrors(`${at} (${dt.name ?? 'document'})`, dt, lang));
         }
