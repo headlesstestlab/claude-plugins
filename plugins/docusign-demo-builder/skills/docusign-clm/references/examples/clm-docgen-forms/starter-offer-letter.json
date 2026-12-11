@@ -167,30 +167,6 @@
       "default": "No"
     }
   ],
-  "template": [
-    "{{Legal Entity}}",
-    "{{Company Address}}",
-    "{{Offer Date}}",
-    "By email: {{Candidate Email}}",
-    "{{Candidate Name}}",
-    "{{Candidate Address}}",
-    "Re: Offer of employment, {{Job Title}}",
-    "Dear {{Candidate First Name}},",
-    "On behalf of {{Legal Entity}} (the \"Company\"), I am pleased to offer you full-time employment in the position of {{Job Title}}, reporting to {{Reports To}}. Your work location will be {{Work Location}}. Your start date and date of hire will be {{Start Date}}, subject to the conditions below.",
-    "Compensation. Your annual base salary will be ${{Annual Base Salary}}, paid in accordance with the Company's regular payroll schedule and subject to applicable withholdings. This position is classified as exempt under federal and state wage and hour law. You will be eligible to participate in the Company's annual incentive plan with a target bonus of {{Target Bonus Percent}}% of base salary, subject to the terms of the plan as in effect from time to time and to your employment on the payment date.",
-    "Benefits. You will be eligible for the Company's benefit programs, including medical, dental and vision coverage, a 401(k) plan with Company match, life and disability insurance, and {{Paid Time Off Days}} days of paid time off per year, on the terms of the governing plan documents, which control in the event of any conflict with this letter.",
-    "Conditions. This offer is contingent on (a) satisfactory completion of a background check under the separate disclosure and authorization you have received, (b) your providing documentation of your identity and authorization to work in the United States within three business days of your start date, as federal law requires, (c) satisfactory references, and (d) your signing the Company's Employee Confidentiality Agreement and Employee Invention Assignment Agreement on or before your start date.",
-    "At-will employment. Your employment with the Company is at will. Either you or the Company may end it at any time, with or without cause or advance notice. Nothing in this letter, in any Company policy or in any oral statement creates a contract of employment for any fixed term, and your at-will status may be changed only by a written agreement signed by the Company's Chief Executive Officer.",
-    "Other obligations. By accepting, you confirm that you are not bound by any agreement that would prevent you from performing this role, and that you will not bring to the Company or use in your work any confidential information or property of a former employer.",
-    "This letter is the complete offer and supersedes any prior discussions or representations. It will expire if not accepted by {{Offer Expires}}. To accept, please sign below and return a copy.",
-    "We look forward to working with you.",
-    "Sincerely,",
-    "{{Legal Entity}}",
-    "Name: {{Company Signer Name}}",
-    "Title: {{Company Signer Title}}",
-    "ACCEPTED AND AGREED",
-    "Name: {{Candidate Name}}"
-  ],
   "sample": {
     "Contract Owner": "Maya Patel",
     "Candidate Name": "Emma Li",
@@ -207,5 +183,6 @@
     "Paid Time Off Days": "20",
     "Offer Expires": "12/16/2026"
   },
-  "templateOnly": true
+  "templateOnly": true,
+  "paper": "starter-offer-letter"
 }

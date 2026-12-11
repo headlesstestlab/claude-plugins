@@ -13,8 +13,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { makeZip } from './zip.mjs';
+import { makeZip, readZip } from './zip.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+/**
+ * House-style papers: the notes vault's portfolio generator writes them (tools/portfolio/docgen_templates.py: the same
+ * clause notes, Planned terms and signature blocks as every loaded agreement, a `{{Label}}` merge field where a loaded
+ * agreement has a value, a paragraph a choice picks starting `[when <Label> = <value>] `) and the agreements factory
+ * renders them like the loaded documents (source/lib/docgen_templates.js). Regenerate, don't edit: see docs/ASSET-FORMATS.md.
+ */
+const PAPER = path.join(ROOT, 'assets', 'clm-docgen-forms', 'paper');
 const TPL = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets', 'clm-docgen-forms', 'field-templates.json'), 'utf8'));
 const TEMPLATE_ID = {
     text: 'textfield', textBox: 'textbox', number: 'numberfield', currency: 'currencyfield', date: 'date-field', checkbox: 'checkbox', attachment: 'attachment', heading: 'heading',
@@ -134,8 +141,14 @@ export function validateDocgenForm(spec) {
     walk(spec.fields);
     if (spec.upload && (spec.template || spec.templates))
         errs.push('an upload configuration takes the person\'s document: no template');
-    if (spec.template && spec.templates)
-        errs.push('template or templates, not both');
+    if ([spec.template, spec.paper, spec.templates].filter(Boolean).length > 1)
+        errs.push('one of template, paper or templates');
+    for (const t of spec.templates ?? [])
+        if (!t.paragraphs === !t.paper)
+            errs.push(`template "${t.name}": paragraphs or paper, one of them`);
+    for (const id of [spec.paper, ...(spec.templates ?? []).map((t) => t.paper)])
+        if (id && !fs.existsSync(path.join(PAPER, `${id}.docx`)))
+            errs.push(`paper "${id}": no ${id}.docx in assets/clm-docgen-forms/paper`);
     if (spec.templates && new Set(spec.templates.map((t) => t.name)).size !== spec.templates.length)
         errs.push('two templates with one name');
     const top = new Map();
@@ -373,7 +386,9 @@ export function docgenSheet(f, tags) {
  * A Word (.docx) template for the form: a title, then each field as "Label: <its merge tag>", sections as bold
  * headings, a custom table as a Word table whose second row carries the TableRow tag and the ./column tags.
  * Tags are the ones the compiled form offers (docgenMergeTags), so the template and the form cannot drift.
- * `body` paragraphs may name fields as {{Label}}; each becomes that field's Content tag.
+ * `body` paragraphs may name fields as {{Label}}; each becomes that field's Content tag. A string `body` names a paper
+ * (PAPER): its document is kept whole, each {{Label}} becomes the field's tag and each `[when <Label> = <value>] `
+ * paragraph is wrapped in a Conditional / EndConditional pair on that dropdown, radio or checkbox.
  */
 export function docgenTemplateDocx(spec, body = []) {
     const config = compileDocgenForm(spec);
@@ -398,6 +413,8 @@ export function docgenTemplateDocx(spec, body = []) {
     const out = spec.templateOnly ? [] : [para(spec.name, true)];
     const tag = (l) => { const t = tagOf.get(l.trim()); if (!t)
         throw new Error(`template body names unknown field "${l}"`); return t; };
+    if (typeof body === 'string')
+        return paperDocx(spec, body, tag, content);
     for (const line of body) {
         const text = (typeof line === 'string' ? line : line.text).replace(/\{\{([^}]+)\}\}/g, (_m, l) => content(tag(l)));
         if (typeof line === 'string') {
@@ -445,4 +462,40 @@ export function docgenTemplateDocx(spec, body = []) {
         { path: '_rels/.rels', data: '<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>' },
         { path: 'word/document.xml', data: doc },
     ], new Date('2026-10-21T00:00:00Z')); // fixed, so a bundle compiles to the same bytes every time
+}
+const xmlText = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
+const WHEN = /^\[when (.+?) = (.+?)\] /;
+/** A paper (PAPER) as the form's Word template: docgenTemplateDocx with a string body. */
+function paperDocx(spec, id, tag, content) {
+    const entries = readZip(fs.readFileSync(path.join(PAPER, `${id}.docx`)));
+    const docEntry = entries.find((e) => e.path === 'word/document.xml');
+    if (!docEntry)
+        throw new Error(`paper ${id}: no word/document.xml`);
+    const top = new Map();
+    const index = (fs_) => { for (const f of fs_) {
+        top.set(f.label, f);
+        if (f.kind === 'section')
+            index(f.fields);
+    } };
+    index(spec.fields);
+    const condition = (label, value) => {
+        const f = top.get(label);
+        const ok = f && (f.kind === 'checkbox' ? ['true', 'false'].includes(value) : (f.kind === 'dropdown' || f.kind === 'radio') && f.options.includes(value));
+        if (!ok)
+            throw new Error(`paper ${id}: [when ${label} = ${value}] needs a dropdown, radio or checkbox "${label}" with that value`);
+        return `<# <Conditional Select="//${tag(label)}" Match="${value}"/> #>`;
+    };
+    const fields = (xml) => xml.replace(/(<w:t(?: [^>]*)?>)([^<]*)(<\/w:t>)/g, (_m, open, text, close) => open + xmlEsc(xmlText(text).replace(/\{\{([^}]+)\}\}/g, (_x, l) => content(tag(l)))) + close);
+    const doc = String(docEntry.data).replace(/<w:p>[\s\S]*?<\/w:p>/g, (p) => {
+        const first = /(<w:t(?: [^>]*)?>)([^<]*)(<\/w:t>)/.exec(p);
+        const m = first && WHEN.exec(xmlText(first[2]));
+        if (!first || !m)
+            return fields(p);
+        const rest = p.slice(0, first.index) + first[1] + xmlEsc(xmlText(first[2]).slice(m[0].length)) + first[3] + p.slice(first.index + first[0].length);
+        return para(condition(m[1], m[2])) + fields(rest) + para('<# <EndConditional/> #>');
+    });
+    const left = /\{\{|\[when /.exec(xmlText(doc.replace(/<[^>]+>/g, '')));
+    if (left)
+        throw new Error(`paper ${id}: a merge field or condition split across runs`);
+    return makeZip(entries.map((e) => (e === docEntry ? { path: e.path, data: doc } : e)), new Date('2026-10-21T00:00:00Z'));
 }

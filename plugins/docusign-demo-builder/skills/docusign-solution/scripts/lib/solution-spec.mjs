@@ -790,13 +790,13 @@ function compile(s, v, root, builtBy, caps = []) {
         const config = compileDocgenForm(fs_);
         add('CLM doc-gen form', fs_.name, HOW.clmDocgenForm, [[`clm-docgen-form-${fs_.id}.clm-form.json`, json(config)], [`clm-docgen-form-${fs_.id}.md`, Buffer.from(docgenSheet(fs_, docgenMergeTags(config)))],
             // The Word template the form's merge tags fill (docgenTemplateDocx), when the spec writes one.
-            ...(fs_.template ? [[`clm-docgen-form-${fs_.id}.docx`, docgenTemplateDocx(fs_, fs_.template)]] : [])], ['A Document Generation configuration (or a CLM workflow) uses the form; its Word template reads the merge tags listed in the build sheet.']);
+            ...(fs_.template || fs_.paper ? [[`clm-docgen-form-${fs_.id}.docx`, docgenTemplateDocx(fs_, fs_.paper ?? fs_.template)]] : [])], ['A Document Generation configuration (or a CLM workflow) uses the form; its Word template reads the merge tags listed in the build sheet.']);
     }
     for (const c of s.clmDocgenConfigs ?? []) {
         if (!(s.clmDocgenForms ?? []).map(refId).includes(c.form))
             throw new Error(`${s.id}: clmDocgenConfigs: form "${c.form}" is not in clmDocgenForms`);
         const fs_ = read('clm-docgen-forms', c.form);
-        if (!fs_.template?.length)
+        if (!fs_.template?.length && !fs_.paper)
             throw new Error(`${s.id}: clmDocgenConfigs ${c.form}: the form has no \`template\` — a configuration needs the Word template it fills`);
         const name = c.name ?? `${fs_.name} Config`;
         // A launch that names one of this bundle's clmWorkflows is that workflow (the bundle brings and publishes it).
