@@ -2,7 +2,7 @@
 name: docusign-clm
 description: Builds Docusign CLM (Contract Lifecycle Management, formerly SpringCM) assets as files - Advanced Workflows as the designer's Import JSON (approvals, decisions, external review, signature, doc generation, child workflows, XPath on Params, attribute updates, folder moves), Doc Gen forms with their Word template, and classic eForms as HTML with attributes, show-if rules and the workflow each submit starts. Use it for anything that runs inside CLM - a CLM workflow, CLM intake or eForm, Doc Launcher or doc-gen form, a contract request, filing or metadata update in CLM - even if they only describe the process. Not for Workflow Builder (IAM) or Agreement Desk - use docusign-solution, docusign-workflow or docusign-request-type.
 metadata:
-  version: "v2026.12.11.5"
+  version: "v2026.12.11.6"
 ---
 
 # Docusign CLM builder
@@ -174,6 +174,10 @@ it): it is their checklist of task groups, people, attribute values and CLM sett
   management and the updated task page are on;
 - external review: completion by email is on;
 - Use Docusign AI: the AI Data Insights step and Agreement Summarization (ask Docusign if not offered);
+  Use AI Data Insights needs Account Settings ▸ AI Settings ▸ Enable "Use AI Data Insights" Workflow Step. To fill
+  attributes from an uploaded counterparty paper, copy `starter-generated-draft` (the form's Read With AI = Yes; the
+  form's values win, the AI fills only the empty ones). A doc-gen field's `ai` (AI Detection) stays off: Docusign has
+  not turned Intelligent Doc Launcher Forms on for our sites;
 - party steps: party management is on;
 - a child workflow: Next Workflow Step Wait Time ≤ 90 s, and Delay purge for workflows with sub-workflows on.
 

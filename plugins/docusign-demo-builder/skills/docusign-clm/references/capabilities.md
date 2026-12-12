@@ -111,7 +111,7 @@ Every product capability and whether the compilers build it: **proven** (a live 
 | `clm-workflow.step.update-variable-from-csv` | Update Variable From CSV step | proven | `steps[].kind: "updateVariableFromCsv"` |
 | `clm-workflow.step.update-variable-from-xml` | Update Variable From XML step | proven | `steps[].kind: "updateVariableFromXml"` |
 | `clm-workflow.step.update-variable-value` | Update Variable Value step | proven | `steps[].kind: "setVariable"` |
-| `clm-workflow.step.use-ai-data-insights` | Use AI Data Insights step | not-modelled |  |
+| `clm-workflow.step.use-ai-data-insights` | Use AI Data Insights step | proven | `steps[].kind: "useAiDataInsights"` |
 | `clm-workflow.step.use-docusign-ai` | Use Docusign AI step | proven | `steps[].kind: "useDocusignAi"` |
 | `clm-workflow.step.use-obligation-data` | Use Obligation Data step | not-modelled |  |
 | `clm-workflow.step.wait-for-external-review` | Wait for External Review step | proven | `steps[].kind: "waitExternalReview"` |
@@ -242,7 +242,7 @@ Every product capability and whether the compilers build it: **proven** (a live 
 | `clm-workflow.limit.xpath-text-output` | Evaluate an XPath into a Text variable | refused |  |
 | `clm-workflow.limit.duplicate-name` | Workflow name must be unique in account | refused |  |
 | `clm-workflow.recipe.ai-agent-step` | Recipe: agent produces data, Doc Gen makes the document (Use AI Agent with a fixed XML output contract → XML Merge Document; Set Variable/Decision read the agent's elements) | proven |  |
-| `clm-workflow.recipe.iris-extract-write-route` | Recipe: Iris extract → write attributes → route (Use AI Data Insights → Update Document Metadata Value → Decision on TCV) | not-modelled |  |
+| `clm-workflow.recipe.iris-extract-write-route` | Recipe: Iris extract → write attributes → route (Use AI Data Insights → Update Document Metadata Value → Decision on TCV) | proven |  |
 | `clm-workflow.limit.email-document` | Email Document step: at most 50 recipients and 20.48 MB of attachments | not-modelled |  |
 | `clm-workflow.limit.combine-documents` | Combine Documents step: at most 250 files, 200 MB result | not-modelled |  |
 | `clm-workflow.limit.folder-document-names` | Folder and document names: folder ≤100 (description ≤255), document ≤255 characters; no / \ : * ? " < > /; no leading or trailing space, no trailing period | refused |  |
@@ -275,6 +275,7 @@ Every product capability and whether the compilers build it: **proven** (a live 
 | `clm-form.field-setting.required` | Required | proven |  |
 | `clm-form.field-setting.visible` | Visible / hidden but merged | proven | `fields[].hidden` |
 | `clm-form.field-setting.read-only` | Read Only | proven | `fields[].readOnly` |
+| `clm-form.field-setting.ai-detection` | AI Detection (Intelligent Doc Launcher Forms: the Doc Launcher fills the field from the uploaded paper) | compiled-unproven |  |
 | `clm-form.field-setting.allow-edit` | Allow User to Edit (prepopulated) | proven | `fields[].readOnly (false = Allow User to Edit)` |
 | `clm-form.field-setting.field-validation` | Field validation (date vs other date) | proven | `fields[].after: "<date field label>" (date)` |
 | `clm-form.field-setting.source-identifier` | Source Identifier (XPath / SF field / attribute) | proven | `fields[].kind: attributeDropdown / attributeMultiselect / user / term / csvDropdown` |

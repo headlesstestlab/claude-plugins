@@ -2,7 +2,8 @@
   "id": "starter-external-paper",
   "name": "External paper",
   "upload": true,
-  "description": "Company-neutral intake of the counterparty's own paper (CLM site starter): an UPLOAD configuration like Docusign's own Contract - UPLOAD (CLM 194506) — the person uploads their document in the Doc Launcher's second step, with supporting documents; the same party, term and record fields as Internal paper. Launches 'Generated draft review', which reads the same form fields: files the attributes and dates, names it '<counterparty> Their Paper.docx' in In negotiation/<counterparty>, and Legal reviews it (approved → In Negotiation). The agent-routed third-party review (agents-in-clm) can take over as its launch workflow when it ships.",
+  "aiDetection": false,
+  "description": "Company-neutral intake of the counterparty's own paper (CLM site starter): an UPLOAD configuration like Docusign's own Contract - UPLOAD (CLM 194506) — the person uploads their document in the Doc Launcher's second step, with supporting documents; the same party, term and record fields as Internal paper. Launches 'Generated draft review', which reads the same form fields (v7: the term fields are optional, and the hidden Read With AI = Yes makes the workflow run Use AI Data Insights on the uploaded paper and fill what the form left empty: effective and expiration dates, renewal term and notice, total value): files the attributes and dates, names it '<counterparty> Their Paper.docx' in In negotiation/<counterparty>, and Legal reviews it (approved → In Negotiation). The agent-routed third-party review (agents-in-clm) can take over as its launch workflow when it ships.",
   "fields": [
     {
       "kind": "heading",
@@ -50,7 +51,8 @@
         "Ireland",
         "the Federal Republic of Germany"
       ],
-      "required": true
+      "required": true,
+      "ai": true
     },
     {
       "kind": "text",
@@ -141,7 +143,8 @@
           "op": "equals",
           "value": "From the party list"
         }
-      ]
+      ],
+      "ai": true
     },
     {
       "kind": "section",
@@ -151,7 +154,8 @@
           "kind": "text",
           "label": "Counterparty Legal Name",
           "required": true,
-          "help": "Their legal name as it signs."
+          "help": "Their legal name as it signs.",
+          "ai": true
         },
         {
           "kind": "attributeDropdown",
@@ -178,7 +182,8 @@
           "kind": "text",
           "label": "Counterparty Address",
           "required": true,
-          "help": "Street, city and postal code, as the contract prints it."
+          "help": "Street, city and postal code, as the contract prints it.",
+          "ai": true
         },
         {
           "kind": "attributeDropdown",
@@ -195,11 +200,13 @@
         {
           "kind": "text",
           "label": "Counterparty Signer Name",
-          "required": true
+          "required": true,
+          "ai": true
         },
         {
           "kind": "text",
-          "label": "Counterparty Signer Title"
+          "label": "Counterparty Signer Title",
+          "ai": true
         },
         {
           "kind": "text",
@@ -228,7 +235,8 @@
       "label": "Agreement Type",
       "attribute": "Agreement Type",
       "required": true,
-      "help": "What they sent (Agreement Profile ▸ Agreement Type)."
+      "help": "What they sent (Agreement Profile ▸ Agreement Type).",
+      "ai": true
     },
     {
       "kind": "attributeDropdown",
@@ -239,9 +247,9 @@
     {
       "kind": "date",
       "label": "Effective Date",
-      "today": true,
       "format": "MMMM d, yyyy",
-      "required": true
+      "help": "Leave it blank and AI reads it from their paper after you submit.",
+      "ai": true
     },
     {
       "kind": "dropdown",
@@ -251,24 +259,25 @@
         "Automatic renewal",
         "Evergreen"
       ],
-      "required": true
+      "help": "Leave it blank and AI reads it from their paper after you submit.",
+      "ai": true
     },
     {
       "kind": "number",
       "label": "Term in Months",
-      "required": true,
       "mergeIf": [
         {
           "field": "Term Type",
           "op": "notEquals",
           "value": "Evergreen"
         }
-      ]
+      ],
+      "help": "Leave it blank and AI reads it from their paper after you submit.",
+      "ai": true
     },
     {
       "kind": "number",
       "label": "Renewal Term in Months",
-      "required": true,
       "default": "12",
       "mergeIf": [
         {
@@ -276,12 +285,13 @@
           "op": "equals",
           "value": "Automatic renewal"
         }
-      ]
+      ],
+      "help": "Leave it blank and AI reads it from their paper after you submit.",
+      "ai": true
     },
     {
       "kind": "number",
       "label": "Renewal Notice Days",
-      "required": true,
       "default": "90",
       "mergeIf": [
         {
@@ -289,21 +299,23 @@
           "op": "equals",
           "value": "Automatic renewal"
         }
-      ]
+      ],
+      "help": "Leave it blank and AI reads it from their paper after you submit.",
+      "ai": true
     },
     {
       "kind": "number",
       "label": "Termination Notice Days",
-      "required": true,
       "default": "90",
-      "help": "Either party may end it on this much written notice.",
+      "help": "Leave it blank and AI reads it from their paper after you submit.",
       "mergeIf": [
         {
           "field": "Term Type",
           "op": "equals",
           "value": "Evergreen"
         }
-      ]
+      ],
+      "ai": true
     },
     {
       "kind": "attachment",
@@ -356,6 +368,12 @@
     {
       "kind": "text",
       "label": "Needs Approval",
+      "hidden": true,
+      "default": "Yes"
+    },
+    {
+      "kind": "text",
+      "label": "Read With AI",
       "hidden": true,
       "default": "Yes"
     }

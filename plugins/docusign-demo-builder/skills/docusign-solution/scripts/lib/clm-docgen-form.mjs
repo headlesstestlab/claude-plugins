@@ -100,6 +100,10 @@ export function validateDocgenForm(spec) {
                 errs.push(`${f.label}: help text is 1–300 characters`);
             if (c.hidden && c.required && c.default === undefined)
                 errs.push(`${f.label}: a hidden required field needs a default (no one can fill it)`);
+            if (c.ai && (c.hidden || ['heading', 'attachment', 'section', 'table'].includes(f.kind)))
+                errs.push(`${f.label}: AI Detection fills a field the person sees (not hidden, a heading, an attachment, a section or a table)`);
+            if (c.ai && !spec.upload)
+                errs.push(`${f.label}: AI Detection reads the uploaded paper: upload configurations only`);
             if (SOURCED.includes(f.kind)) {
                 const s = f;
                 if (inTable)
@@ -210,6 +214,8 @@ export function compileDocgenForm(spec, opts = {}) {
             t.SourceIdentifier = f.default;
         if (f.help)
             t.helpText = f.help;
+        if (spec.aiDetection && f.ai)
+            t.AIDetection = true;
         if (f.tag)
             t.hasCustomMergeTag = true;
         if (f.decimals !== undefined) {

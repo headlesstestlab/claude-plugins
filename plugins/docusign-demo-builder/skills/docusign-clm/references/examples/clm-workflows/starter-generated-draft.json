@@ -1,8 +1,8 @@
 {
   "id": "starter-generated-draft",
   "name": "Generated draft review",
-  "description": "CLM site starter (company-neutral). Launched by the starter's six Document Generation configurations (Standard Mutual NDA, MSA, SOW, Order Form, Amendment, Offer Letter). Reads the form's fields wherever the form keeps them (top level, a CSV chooser's container, the New party section or the agreement kind's section: TemplateFieldData nests them, Test 7/EC 2026-12-10), the hidden ones (Agreement Type, Line of Business, Filing Folder, Needs Approval) and the counterparty (or the candidate on an offer letter); files the draft's attributes (Agreement Profile: type, line of business, legal entity, counterparty; Contract Process: Status Draft, Contract Number from the form), names it '<counterparty> <Document Title>.docx' and files it in <Filing Folder>/<counterparty> (made if missing), then, where the form says Needs Approval = Yes, Legal approves it: approved -> In Negotiation, rejected -> stays Draft. Without approval the draft is marked In Negotiation. Never Executed, so a CLM with IAM site keeps it In progress. Files Department and Information Classification, and the CLM Agreement Details dates from the form's term (Effective Date; Expiration = effective + Initial Term months for a fixed or auto-renewing term, none for evergreen; renewal term and notice). Task groups by name (portable).",
-  "paramsSchema": "<Params><Documents><Document><Id/><Name/></Document></Documents><TemplateFieldData><Counterparty_Legal_Name/><Candidate_Name/><Legal_Entity/><Contract_Owner/><Agreement_Type/><Line_of_Business/><Filing_Folder/><Needs_Approval/><Document_Title/><Agreement_Number/><SOW_Number/><Order_Number/><Amendment_Number/><Department/><Information_Classification/><Term_Type/><Effective_Date/><Order_Effective_Date/><SOW_Effective_Date/><Amendment_Effective_Date/><Initial_Term_in_Months/><Renewal_Term_in_Months/><Renewal_Notice_Days/><Termination_Notice_Days/><Term_in_Months/><Pick_Our_Entity_Container><Legal_Entity/><Company_Address/><Company_Signer_Name/><Company_Signer_Title/><Company_Signer_Email/></Pick_Our_Entity_Container><Pick_the_Counterparty_Container><Counterparty_Legal_Name/><Counterparty_Address/></Pick_the_Counterparty_Container><New_Counterparty><Counterparty_Legal_Name/><Counterparty_Address/></New_Counterparty><Mutual_NDA><Document_Title/><Line_of_Business/><Filing_Folder/><Needs_Approval/><Agreement_Number/><SOW_Number/><Order_Number/><Amendment_Number/><Effective_Date/><Order_Effective_Date/><SOW_Effective_Date/><Amendment_Effective_Date/><Term_Type/><Initial_Term_in_Months/><Renewal_Term_in_Months/><Renewal_Notice_Days/><Termination_Notice_Days/><Term_in_Months/></Mutual_NDA><MSA><Document_Title/><Line_of_Business/><Filing_Folder/><Needs_Approval/><Agreement_Number/><SOW_Number/><Order_Number/><Amendment_Number/><Effective_Date/><Order_Effective_Date/><SOW_Effective_Date/><Amendment_Effective_Date/><Term_Type/><Initial_Term_in_Months/><Renewal_Term_in_Months/><Renewal_Notice_Days/><Termination_Notice_Days/><Term_in_Months/></MSA><SOW><Document_Title/><Line_of_Business/><Filing_Folder/><Needs_Approval/><Agreement_Number/><SOW_Number/><Order_Number/><Amendment_Number/><Effective_Date/><Order_Effective_Date/><SOW_Effective_Date/><Amendment_Effective_Date/><Term_Type/><Initial_Term_in_Months/><Renewal_Term_in_Months/><Renewal_Notice_Days/><Termination_Notice_Days/><Term_in_Months/></SOW><Order_Form><Document_Title/><Line_of_Business/><Filing_Folder/><Needs_Approval/><Agreement_Number/><SOW_Number/><Order_Number/><Amendment_Number/><Effective_Date/><Order_Effective_Date/><SOW_Effective_Date/><Amendment_Effective_Date/><Term_Type/><Initial_Term_in_Months/><Renewal_Term_in_Months/><Renewal_Notice_Days/><Termination_Notice_Days/><Term_in_Months/></Order_Form><Amendment><Document_Title/><Line_of_Business/><Filing_Folder/><Needs_Approval/><Agreement_Number/><SOW_Number/><Order_Number/><Amendment_Number/><Effective_Date/><Order_Effective_Date/><SOW_Effective_Date/><Amendment_Effective_Date/><Term_Type/><Initial_Term_in_Months/><Renewal_Term_in_Months/><Renewal_Notice_Days/><Termination_Notice_Days/><Term_in_Months/></Amendment></TemplateFieldData></Params>",
+  "description": "CLM site starter (company-neutral). Launched by the starter's six Document Generation configurations (Standard Mutual NDA, MSA, SOW, Order Form, Amendment, Offer Letter). Reads the form's fields wherever the form keeps them (top level, a CSV chooser's container, the New party section or the agreement kind's section: TemplateFieldData nests them, Test 7/EC 2026-12-10), the hidden ones (Agreement Type, Line of Business, Filing Folder, Needs Approval) and the counterparty (or the candidate on an offer letter); files the draft's attributes (Agreement Profile: type, line of business, legal entity, counterparty; Contract Process: Status Draft, Contract Number from the form), names it '<counterparty> <Document Title>.docx' and files it in <Filing Folder>/<counterparty> (made if missing), then, where the form says Needs Approval = Yes, Legal approves it: approved -> In Negotiation, rejected -> stays Draft. Without approval the draft is marked In Negotiation. Never Executed, so a CLM with IAM site keeps it In progress. Files Department and Information Classification, and the CLM Agreement Details dates from the form's term (Effective Date; Expiration = effective + Initial Term months for a fixed or auto-renewing term, none for evergreen; renewal term and notice). Their paper (External paper, v7: the hidden field Read With AI = Yes): after filing, Use AI Data Insights reads the uploaded paper and fills what the form left empty: effective and expiration dates, renewal term (months) and notice (days), and the total value into CLM Agreement Details (the form wins where it has a value; a failed or timed-out read files the form's values only); the run log names what the AI read and what was filed. Task groups by name (portable).",
+  "paramsSchema": "<Params><Documents><Document><Id/><Name/></Document></Documents><TemplateFieldData><Read_With_AI/><Counterparty_Legal_Name/><Candidate_Name/><Legal_Entity/><Contract_Owner/><Agreement_Type/><Line_of_Business/><Filing_Folder/><Needs_Approval/><Document_Title/><Agreement_Number/><SOW_Number/><Order_Number/><Amendment_Number/><Department/><Information_Classification/><Term_Type/><Effective_Date/><Order_Effective_Date/><SOW_Effective_Date/><Amendment_Effective_Date/><Initial_Term_in_Months/><Renewal_Term_in_Months/><Renewal_Notice_Days/><Termination_Notice_Days/><Term_in_Months/><Pick_Our_Entity_Container><Legal_Entity/><Company_Address/><Company_Signer_Name/><Company_Signer_Title/><Company_Signer_Email/></Pick_Our_Entity_Container><Pick_the_Counterparty_Container><Counterparty_Legal_Name/><Counterparty_Address/></Pick_the_Counterparty_Container><New_Counterparty><Counterparty_Legal_Name/><Counterparty_Address/></New_Counterparty><Mutual_NDA><Document_Title/><Line_of_Business/><Filing_Folder/><Needs_Approval/><Agreement_Number/><SOW_Number/><Order_Number/><Amendment_Number/><Effective_Date/><Order_Effective_Date/><SOW_Effective_Date/><Amendment_Effective_Date/><Term_Type/><Initial_Term_in_Months/><Renewal_Term_in_Months/><Renewal_Notice_Days/><Termination_Notice_Days/><Term_in_Months/></Mutual_NDA><MSA><Document_Title/><Line_of_Business/><Filing_Folder/><Needs_Approval/><Agreement_Number/><SOW_Number/><Order_Number/><Amendment_Number/><Effective_Date/><Order_Effective_Date/><SOW_Effective_Date/><Amendment_Effective_Date/><Term_Type/><Initial_Term_in_Months/><Renewal_Term_in_Months/><Renewal_Notice_Days/><Termination_Notice_Days/><Term_in_Months/></MSA><SOW><Document_Title/><Line_of_Business/><Filing_Folder/><Needs_Approval/><Agreement_Number/><SOW_Number/><Order_Number/><Amendment_Number/><Effective_Date/><Order_Effective_Date/><SOW_Effective_Date/><Amendment_Effective_Date/><Term_Type/><Initial_Term_in_Months/><Renewal_Term_in_Months/><Renewal_Notice_Days/><Termination_Notice_Days/><Term_in_Months/></SOW><Order_Form><Document_Title/><Line_of_Business/><Filing_Folder/><Needs_Approval/><Agreement_Number/><SOW_Number/><Order_Number/><Amendment_Number/><Effective_Date/><Order_Effective_Date/><SOW_Effective_Date/><Amendment_Effective_Date/><Term_Type/><Initial_Term_in_Months/><Renewal_Term_in_Months/><Renewal_Notice_Days/><Termination_Notice_Days/><Term_in_Months/></Order_Form><Amendment><Document_Title/><Line_of_Business/><Filing_Folder/><Needs_Approval/><Agreement_Number/><SOW_Number/><Order_Number/><Amendment_Number/><Effective_Date/><Order_Effective_Date/><SOW_Effective_Date/><Amendment_Effective_Date/><Term_Type/><Initial_Term_in_Months/><Renewal_Term_in_Months/><Renewal_Notice_Days/><Termination_Notice_Days/><Term_in_Months/></Amendment></TemplateFieldData></Params>",
   "taskGroupsByName": true,
   "variables": [
     "Counterparty",
@@ -14,7 +14,7 @@
     {
       "name": "FillClmVersion",
       "type": "text",
-      "description": "6"
+      "description": "7"
     },
     "EffectiveDate",
     "ExpirationDate",
@@ -29,7 +29,15 @@
     "ContractOwner",
     "Department",
     "InformationClassification",
-    "CounterpartyFolder"
+    "CounterpartyFolder",
+    "ReadWithAi",
+    {
+      "name": "AiInsights",
+      "type": "xml",
+      "schema": "<AIExtractions><FlattenedFieldCollections><effectiveDate><value><Value/></value></effectiveDate><expirationDate><value><Value/></value></expirationDate><totalValue><value><doubleValue><Value/></doubleValue><currencyCode><Value/></currencyCode></value></totalValue><renewal><term><Value/></term><noticePeriod><Value/></noticePeriod></renewal><parties><Field><displayName><Value/></displayName><role><Value/></role></Field></parties></FlattenedFieldCollections></AIExtractions>"
+    },
+    "AiValue",
+    "AiCurrency"
   ],
   "steps": [
     {
@@ -84,6 +92,9 @@
         },
         "CounterpartyFolder": {
           "code": "var pre = new[] { \"\", \"Pick_Our_Entity_Container.\", \"Pick_the_Counterparty_Container.\", \"New_Counterparty.\", \"Mutual_NDA.\", \"MSA.\", \"SOW.\", \"Order_Form.\", \"Amendment.\" };\nforeach (var n in new[] { \"Counterparty_Legal_Name\", \"Candidate_Name\" }) foreach (var p in pre) { var v = Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + p + n)).Trim(); if (v != \"\") { foreach (var c in new[] { \"\\\\\", \"/\", \":\", \"*\", \"?\", \"\\\"\", \"<\", \">\", \"|\" }) v = v.Replace(c, \" \"); return v.Trim().TrimEnd('.').Trim(); } }\nreturn \"\";"
+        },
+        "ReadWithAi": {
+          "code": "return Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.Read_With_AI\")).Trim();"
         }
       },
       "next": "name"
@@ -210,16 +221,89 @@
         "var": "Filed"
       },
       "on": {
-        "success": "hasDates",
+        "success": "paper",
         "failure": "logFailed"
       }
     },
     {
-      "id": "hasDates",
-      "name": "Has an effective date?",
+      "id": "paper",
+      "name": "Their paper: read it with AI?",
       "kind": "rule",
       "condition": {
-        "left": "<%#Variable.EffectiveDate%>",
+        "left": "<%#Variable.ReadWithAi%>",
+        "op": "equals",
+        "right": "Yes"
+      },
+      "on": {
+        "true": "ai",
+        "false": "hasDates"
+      }
+    },
+    {
+      "id": "ai",
+      "name": "Read the paper (Use AI Data Insights)",
+      "kind": "useAiDataInsights",
+      "output": "AiInsights",
+      "on": {
+        "success": "aiFill",
+        "failure": "aiFailed",
+        "timedOut": "aiFailed"
+      }
+    },
+    {
+      "id": "aiFill",
+      "name": "Fill what the form left empty",
+      "kind": "setVariable",
+      "set": {
+        "EffectiveDate": {
+          "code": "// The form's date wins; else the AI's (yyyy-MM-dd)\nvar cur = Convert.ToString(GetVariableValue(\"EffectiveDate\")).Trim();\nif (cur != \"\") return cur;\nvar ci = System.Globalization.CultureInfo.InvariantCulture;\nvar ai = Convert.ToString(GetVariableValue(\"AiInsights.AIExtractions.FlattenedFieldCollections.effectiveDate.value.Value\")).Trim();\nDateTime d; if (ai != \"\" && DateTime.TryParse(ai, ci, System.Globalization.DateTimeStyles.None, out d)) return d.ToString(\"yyyy-MM-dd\");\nreturn \"\";"
+        },
+        "RenewalTerm": {
+          "code": "// The form's renewal term wins; else the AI's in months (ISO 8601: P12M, P1Y)\nvar cur = Convert.ToString(GetVariableValue(\"RenewalTerm\")).Trim();\nif (cur != \"\") return cur;\nvar ai = Convert.ToString(GetVariableValue(\"AiInsights.AIExtractions.FlattenedFieldCollections.renewal.term.Value\")).Trim();\nif (ai.Length < 3 || !ai.StartsWith(\"P\") || ai.Contains(\"T\")) return \"\";\nvar u = ai.Substring(ai.Length - 1);\nint n; if (!int.TryParse(ai.Substring(1, ai.Length - 2), out n)) return \"\";\nif (u == \"M\") return Convert.ToString(n);\nif (u == \"Y\") return Convert.ToString(n * 12);\nreturn \"\";"
+        },
+        "RenewalNotice": {
+          "code": "// The form's notice wins; else the AI's in days (ISO 8601: P60D, P2W, P3M = 90 days)\nvar cur = Convert.ToString(GetVariableValue(\"RenewalNotice\")).Trim();\nif (cur != \"\") return cur;\nvar ai = Convert.ToString(GetVariableValue(\"AiInsights.AIExtractions.FlattenedFieldCollections.renewal.noticePeriod.Value\")).Trim();\nif (ai.Length < 3 || !ai.StartsWith(\"P\") || ai.Contains(\"T\")) return \"\";\nvar u = ai.Substring(ai.Length - 1);\nint n; if (!int.TryParse(ai.Substring(1, ai.Length - 2), out n)) return \"\";\nif (u == \"D\") return Convert.ToString(n);\nif (u == \"W\") return Convert.ToString(n * 7);\nif (u == \"M\") return Convert.ToString(n * 30);\nreturn \"\";"
+        },
+        "AiValue": {
+          "code": "// The total value the AI read (the form asks none)\nreturn Convert.ToString(GetVariableValue(\"AiInsights.AIExtractions.FlattenedFieldCollections.totalValue.value.doubleValue.Value\")).Trim();"
+        },
+        "AiCurrency": {
+          "code": "return Convert.ToString(GetVariableValue(\"AiInsights.AIExtractions.FlattenedFieldCollections.totalValue.value.currencyCode.Value\")).Trim();"
+        }
+      },
+      "next": "aiExpire"
+    },
+    {
+      "id": "aiExpire",
+      "name": "Expiration date",
+      "kind": "setVariable",
+      "set": {
+        "ExpirationDate": {
+          "code": "// The form's term wins: effective + Term in Months (not Evergreen); else the AI's expiration date (yyyy-MM-dd)\nvar ci = System.Globalization.CultureInfo.InvariantCulture;\nvar cur = Convert.ToString(GetVariableValue(\"ExpirationDate\")).Trim();\nif (cur != \"\") return cur;\nvar pre = new[] { \"\", \"Pick_Our_Entity_Container.\", \"Pick_the_Counterparty_Container.\", \"New_Counterparty.\", \"Mutual_NDA.\", \"MSA.\", \"SOW.\", \"Order_Form.\", \"Amendment.\" };\nvar t = \"\"; var m = 0;\nforeach (var p in pre) { var v = Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + p + \"Term_Type\")).Trim(); if (v != \"\") { t = v; break; } }\nforeach (var n in new[] { \"Initial_Term_in_Months\", \"Term_in_Months\" }) foreach (var p in pre) { int k; var v = Convert.ToString(GetVariableValue(\"Params.Params.TemplateFieldData.\" + p + n)).Trim(); if (m <= 0 && int.TryParse(v, out k) && k > 0) m = k; }\nDateTime d; var eff = Convert.ToString(GetVariableValue(\"EffectiveDate\")).Trim();\nif (t != \"Evergreen\" && m > 0 && eff != \"\" && DateTime.TryParse(eff, ci, System.Globalization.DateTimeStyles.None, out d)) return d.AddMonths(m).AddDays(-1).ToString(\"yyyy-MM-dd\");\nvar ai = Convert.ToString(GetVariableValue(\"AiInsights.AIExtractions.FlattenedFieldCollections.expirationDate.value.Value\")).Trim();\nif (ai != \"\" && DateTime.TryParse(ai, ci, System.Globalization.DateTimeStyles.None, out d)) return d.ToString(\"yyyy-MM-dd\");\nreturn \"\";"
+        }
+      },
+      "next": "aiLog"
+    },
+    {
+      "id": "aiLog",
+      "name": "Log what the AI read",
+      "kind": "logger",
+      "message": "AI read <%#XmlVariables.Params.Documents.Document.Name%>: effective [<%#XmlVariables.AiInsights.AIExtractions.FlattenedFieldCollections.effectiveDate.value.Value%>], expiration [<%#XmlVariables.AiInsights.AIExtractions.FlattenedFieldCollections.expirationDate.value.Value%>], value [<%#XmlVariables.AiInsights.AIExtractions.FlattenedFieldCollections.totalValue.value.doubleValue.Value%> <%#XmlVariables.AiInsights.AIExtractions.FlattenedFieldCollections.totalValue.value.currencyCode.Value%>], renewal [<%#XmlVariables.AiInsights.AIExtractions.FlattenedFieldCollections.renewal.term.Value%>], notice [<%#XmlVariables.AiInsights.AIExtractions.FlattenedFieldCollections.renewal.noticePeriod.Value%>], first party [<%#XmlVariables.AiInsights.AIExtractions.FlattenedFieldCollections.parties.Field.displayName.Value%>]. Filed (the form wins where it has a value): effective [<%#Variable.EffectiveDate%>], expiration [<%#Variable.ExpirationDate%>], value [<%#Variable.AiValue%> <%#Variable.AiCurrency%>], renewal months [<%#Variable.RenewalTerm%>], notice days [<%#Variable.RenewalNotice%>]",
+      "next": "hasDates"
+    },
+    {
+      "id": "aiFailed",
+      "name": "Log: AI did not read it",
+      "kind": "logger",
+      "message": "Use AI Data Insights failed or timed out on <%#XmlVariables.Params.Documents.Document.Name%>: only the form's values are filed",
+      "next": "hasDates"
+    },
+    {
+      "id": "hasDates",
+      "name": "Anything for the agreement details?",
+      "kind": "rule",
+      "condition": {
+        "left": "<%#Variable.EffectiveDate%><%#Variable.ExpirationDate%><%#Variable.RenewalTerm%><%#Variable.RenewalNotice%><%#Variable.AiValue%>",
         "op": "notEquals",
         "right": ""
       },
@@ -250,7 +334,8 @@
         "renewalNoticePeriodCount": "<%#Variable.RenewalNotice%>",
         "renewalNoticePeriodUnit": "Days",
         "noticePeriodCount": "<%#Variable.RenewalNotice%>",
-        "noticePeriodUnit": "Days"
+        "noticePeriodUnit": "Days",
+        "totalContractValue": "<%#Variable.AiValue%>"
       },
       "on": {
         "success": "unlock",
@@ -269,7 +354,8 @@
         "renewalNoticePeriodCount": "<%#Variable.RenewalNotice%>",
         "renewalNoticePeriodUnit": "Days",
         "noticePeriodCount": "<%#Variable.RenewalNotice%>",
-        "noticePeriodUnit": "Days"
+        "noticePeriodUnit": "Days",
+        "totalContractValue": "<%#Variable.AiValue%>"
       },
       "on": {
         "success": "needsApproval",

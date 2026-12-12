@@ -20,6 +20,7 @@
 - Data files, Dynamic Drop Downs and CSV row choosers (`assets/clm-data-files`)
 - Custom actions (`assets/clm-custom-actions`)
 - Recipe: agent produces data, Doc Gen makes the document
+- Recipe: their paper, Use AI Data Insights fills what the form left empty
 
 A **CLM workflow spec** is a small JSON file that describes a CLM Advanced Workflow: its name, its text
 variables and its steps with their outcome paths. `src/clm-workflow-spec.ts` compiles a spec into the file
@@ -671,3 +672,13 @@ An Agent Studio agent does the reading; CLM steps do the writing and the routing
 
 Worked examples: [renewal-negotiated-by-agents](../assets/clm-workflows/specs/renewal-negotiated-by-agents.json), [third-party-paper-routed-by-an-agent](../assets/clm-workflows/specs/third-party-paper-routed-by-an-agent.json); the bundle [clm-agents-in-workflows](../assets/solutions/clm-agents-in-workflows.json) carries the agents, the workflows and the templates together. A spec's `files` lists the templates and CSVs the workflow reads and the folders they go in.
 
+
+## Recipe: their paper, Use AI Data Insights fills what the form left empty
+
+Proven 2026-12-12 on Plan - IAM Enterprise + CLM (250668): `assets/clm-workflows/verify/starter-generated-draft-aidi-lab.json`. Spec: `starter-generated-draft` (v7), launched by the upload form `starter-external-paper`.
+
+1. **The form says when.** A hidden text field `Read With AI` = `Yes` on the upload form; `setVariable` copies it, a `rule` branches on it after the draft is filed. Forms that generate the paper leave it out and skip the step.
+2. **`useAiDataInsights`** on the launched document, `output` an XML variable with a `schema` of the paths you read (`<AIExtractions><FlattenedFieldCollections><effectiveDate><value><Value/></value></effectiveDate>…`). Outcomes: success, failure, timedOut; route the last two to a log step and file the form's values only.
+3. **`setVariable` with `{ code }`: the form wins.** Each value keeps the form's value and takes the AI's only when it is empty: `effectiveDate.value.Value` / `expirationDate.value.Value` (yyyy-MM-dd), `renewal.term.Value` (ISO 8601 `P12M`, `P1Y` → months), `renewal.noticePeriod.Value` (`P60D`, `P2W`, `P3M` → days), `totalValue.value.doubleValue.Value` + `currencyCode.Value`.
+4. **`editClmAgreementAttributes`** files them (CLM Agreement Details: dates, renewal term and notice, Value).
+5. **What the AI returns** (two papers): agreement type, total and annual value, term (`P24M`), renewal type/term/notice, governing law, parties with roles, payment terms, late fee, price cap, liability cap, assignment, confidentiality period. A paper that starts "on the date of the last signature" gets no effective or expiration date, and none is filed. Needs Account Settings ▸ AI Settings ▸ Enable "Use AI Data Insights" Workflow Step (Fill CLM Set up turns it on).
